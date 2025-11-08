@@ -29,7 +29,7 @@ projects =
         homepage = "https://data-ethics.tech",
         github = Just "https://github.com/JonathanReeve/data-ethics-literature-review",
         desc = "A survey of literature and curricula surrounding data science ethics.",
-        dateRange = DateRange (date 2021 01) Present,
+        dateRange = DateRange (date 2021 01) (date 2023 01),
         updates =
           [ Update
               (date 2021 12)
@@ -60,7 +60,7 @@ projects =
         homepage = "http://multilingualdh.org/",
         github = Just "https://github.com/multilingual-dh/multilingual-dh.github.io",
         desc = "A catalog of text analysis resources in, and for, languages other than English.",
-        dateRange = DateRange (date 2019 01) Present,
+        dateRange = DateRange (date 2019 01) (date 2021 01),
         updates = [
           Update (date 2019 01)
                   ( News "Website multilingualdh.org released, in Esperanto, English, German, Italian, Mandarin, Korean, Catalan, and French.")
@@ -256,7 +256,7 @@ projects =
         role = Creator,
         pypi = Nothing,
         github = Nothing,
-        dateRange = DateRange (date 2015 08) (Present),
+        dateRange = DateRange (date 2015 08) (date 2022 01),
         homepage = "https://git-lit.github.io/",
         updates =
           [ Update

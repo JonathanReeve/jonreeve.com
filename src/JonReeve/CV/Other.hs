@@ -42,12 +42,15 @@ positions =
 
     Position
       { posDateRange = DateRange (date 2023 03) Present,
-        project = "Apple Books, AI/ML",
+        project = "Apple Services Engineering, AI/ML",
         org = "Apple",
         posRole = "Research Scientist",
         posUrl = "https://www.apple.com/apple-books/",
         posUpdates =
-          [ ]
+          [ Update (date 2023 03) $ News "Apple Books, Recommendations and Content Intelligence Research"
+          , Update (date 2025 01) $ News "Apple TV, Recommendations and Content Intelligence Research"
+          , Update (date 2025 10) $ News "Apple Podcasts, Recommendations and Content Intelligence Research"
+          ]
       },
     Position
       { posDateRange = DateRange (date 2020 03) (date 2020 09),
