@@ -2,12 +2,14 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml">
   <meta name="generator" content="pandoc">
   <title></title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reveal.css">
     <style type="text/css">code{white-space: pre;}</style>
     <style type="text/css">
 table.sourceCode, tr.sourceCode, td.lineNumbers, td.sourceCode {
@@ -21,11 +23,7 @@ code > span.co { font-style: italic; }
 code > span.al { font-weight: bold; }
 code > span.er { font-weight: bold; }
     </style>
-    <link rel="stylesheet" href="reveal.js/css/theme/moon.css" id="theme">
-  <link rel="stylesheet" media="print" href="reveal.js/css/print/pdf.css" />
-  <!--[if lt IE 9]>
-  <script src="reveal.js/lib/js/html5shiv.js"></script>
-  <![endif]-->
+    <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/theme/moon.css" id="theme">
 </head>
 <body>
   <div class="reveal">
@@ -316,30 +314,29 @@ code > span.er { font-weight: bold; }
     </div>
   </div>
 
-  <script src="reveal.js/lib/js/head.min.js"></script>
-  <script src="reveal.js/js/reveal.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/notes.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/search.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/zoom.js"></script>
 
   <script>
-
-      // Full list of configuration options available here:
-      // https://github.com/hakimel/reveal.js#configuration
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
       Reveal.initialize({
         controls: true,
         progress: true,
         history: true,
         center: true,
-        theme: 'moon', // available themes are in /css/theme
-        transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
 
-        // Optional libraries used to extend on reveal.js
-        dependencies: [
-          { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-          { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-          { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } },
-	  { src: 'plugin/highlight/highlight.js', async: true, condition: function() { return !!document.querySelector( 'pre code' ); }, callback: function() { hljs.initHighlightingOnLoad(); } },
-//          { src: 'reveal.js/plugin/search/search.js', async: true, condition: function() { return !!document.body.classList; }, }
-//          { src: 'reveal.js/plugin/remotes/remotes.js', async: true, condition: function() { return !!document.body.classList; } }
-]});
+        // reveal.js plugins
+        plugins: [
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
     </script>
   </body>
 </html>

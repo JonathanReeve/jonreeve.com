@@ -2,7 +2,9 @@
 #+DATE: 2013-11-01
 #+keywords: etymology; text analysis; PHP
 
-*Note: this post refers to an older version of macro-etym, a text analysis tool [[https://github.com/JonathanReeve/macro-etym][which is now a CLI utility, here]].*
+#+begin_infobox
+*Update:* This post refers to the original PHP version of the Macro-Etymological Analyzer. The tool has since been rebuilt from the ground up with Wiktionary/Kaikki and Glottolog data at [[https://macro-etym.org][macro-etym.org]]—see my latest post, [[/2026/12/macroetymology-of-24021-novels/][Macroetymology of 108,864 Novels in the HathiTrust Dataset]], for the new architecture and three centuries of results.
+#+end_infobox
 
 Here's a sneak preview of my latest project, [[http://jonreeve.com/etym][a macro-etymological textual analyzer web app]]. It's an abstract, complete with preliminary results, which I recently prepared to submit to [[http://dh2014.org/][DH2014]]. Here's a PDF file version: Abstract: Macro-Etymological Analyzer (237K PDF), and the full text of the abstract is below the cut.
 

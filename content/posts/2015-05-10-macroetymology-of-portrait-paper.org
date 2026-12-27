@@ -2,6 +2,10 @@
 #+DATE: 2015-05-10
 #+keywords: etymology; Joyce; paper; modernism
 
+#+begin_infobox
+*Update:* This paper uses an earlier version of the Macro-Etymological Analyzer. The tool has since been rebuilt from the ground up with Wiktionary/Kaikki and Glottolog data at [[https://macro-etym.org][macro-etym.org]]—see my latest post, [[/2026/12/macroetymology-of-24021-novels/][Macroetymology of 108,864 Novels in the HathiTrust Dataset]], for the new architecture and three centuries of results.
+#+end_infobox
+
 [This is a preprint of my paper, published in [[http://www.palgrave.com/us/book/9781137595683#otherversion=9781137595690][/Reading Modernism with Machines/]], by Palgrave Macmillan in December 2016, reposted from the original draft.]
 
 The English language is a palimpsest, bearing traces of the languages it has contacted. French, Latin, Ancient Greek, and Irish are among the languages that have contributed words to English, and these ancestor languages comprise modes of expression that recall the contexts of their acquisition. When a writer chooses the word "chew" over "masticate," or "enchantment" over "spell," what does that decision indicate? How can we measure these stylistic vectors? This study uses a computational analysis of the etymologies of words in James Joyce's novel /A Portrait of the Artist as a Young Man/ in order to identify etymological registers, resonances, and levels of discourse. In particular, this study will attempt to measure the maturing language of the novel's protagonist Stephen Dedalus through his use of Latinate words, and to identify ways in which macro-etymological signals reflect structural elements of the novel.

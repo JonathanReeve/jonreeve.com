@@ -2,18 +2,16 @@
 <html>
 <head>
 <meta charset="utf-8">
+  <link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml">
 <meta name="generator" content="pandoc">
 <title></title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="stylesheet" href="../../assets/js/vendor/reveal.js/css/reveal.css"/>
+<link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reveal.css">
 <style type="text/css">code{white-space: pre;}</style>
-<link rel="stylesheet" href="../../assets/js/vendor/reveal.js/css/theme/moon.css" id="theme">
-<link rel="stylesheet" media="print" href="../../assets/js/vendor/reveal.js/css/print/pdf.css" />
-<!--[if lt IE 9]>
-  <script src="../../assets/js/vendor/reveal.js/lib/js/html5shiv.js"></script>
-  <![endif]-->
+<link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/theme/moon.css" id="theme">
 </head>
 <body>
 <div class="reveal">
@@ -110,7 +108,7 @@
 				<li>Many of these trends may also be observed in the speech of fictional characters.</li>
 				<li>The proportion of Latinate words is correlated, albeit somewhat loosely, with level of discourse, formality, militarism, and scholarly language.</li>
 				<li>Religious and scientific language, especially that of physics and geometry, are likely to have a high proportion of Hellenic words.</li>
-				<ul> 
+			</ul>
 		</section>
 		<section id="opportunities-for-further-comparison" class="slide level1">
 			<h1>Opportunities for Further Comparison</h1>
@@ -132,29 +130,29 @@
 	</div>
 </div>
 
-<script src="../../assets/js/vendor/reveal.js/lib/js/head.min.js"></script>
-<script src="../../assets/js/vendor/reveal.js/js/reveal.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/reveal.js"></script>
 
-<script>
+  <!-- reveal.js plugins -->
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/notes.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/search.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/zoom.js"></script>
 
-// Full list of configuration options available here:
-// https://github.com/hakimel/reveal.js#configuration
-Reveal.initialize({
-controls: true,
-progress: true,
-history: true,
-center: true,
-theme: 'default', // available themes are in /css/theme
-transition: Reveal.getQueryHash().transition || 'default', // default/cube/page/concave/zoom/linear/fade/none
+  <script>
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
 
-// Optional libraries used to extend on reveal.js
-dependencies: [
-{ src: '../../assets/js/vendor/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-{ src: '../../assets/js/vendor/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-{ src: '../../assets/js/vendor/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } },
-//          { src: '../../assets/js/vendor/reveal.js/plugin/search/search.js', async: true, condition: function() { return !!document.body.classList; }, }
-//          { src: '../../assets/js/vendor/reveal.js/plugin/remotes/remotes.js', async: true, condition: function() { return !!document.body.classList; } }
-]});
-</script>
-</body>
+        // reveal.js plugins
+        plugins: [
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+  </body>
 </html>

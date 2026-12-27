@@ -2,13 +2,15 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml">
   <meta name="generator" content="pandoc">
   <meta name="author" content="Jonathan Reeve" />
   <title>Corpus-DB</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="../../assets/js/vendor/reveal.js/css/reveal.css"/>
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reveal.css">
     <style type="text/css">code{white-space: pre;}</style>
     <style type="text/css">
 a.sourceLine { display: inline-block; line-height: 1.25; }
@@ -75,11 +77,7 @@ code span.va { color: #19177c; } /* Variable */
 code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
     </style>
-    <link rel="stylesheet" href="../../assets/js/vendor/reveal.js/css/theme/solarized.css" id="theme">
-  <link rel="stylesheet" media="print" href="../../assets/js/vendor/reveal.js/css/print/pdf.css" />
-  <!--[if lt IE 9]>
-  <script src="../../assets/js/vendor/reveal.js/lib/js/html5shiv.js"></script>
-  <![endif]-->
+    <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/theme/solarized.css" id="theme">
 </head>
 <body>
   <div class="reveal">
@@ -340,30 +338,29 @@ Paris: 3.8
     </div>
   </div>
 
-  <script src="../../assets/js/vendor/reveal.js/lib/js/head.min.js"></script>
-  <script src="../../assets/js/vendor/reveal.js/js/reveal.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/notes.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/search.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/zoom.js"></script>
 
   <script>
-
-      // Full list of configuration options available here:
-      // https://github.com/hakimel/reveal.js#configuration
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
       Reveal.initialize({
         controls: true,
         progress: true,
         history: true,
         center: true,
-        theme: 'solarized', // available themes are in /css/theme
-        transition: Reveal.getQueryHash().transition || 'default', // default/cube/page/concave/zoom/linear/fade/none
 
-        // Optional libraries used to extend on reveal.js
-        dependencies: [
-          { src: '../../assets/js/vendor/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-          { src: '../../assets/js/vendor/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-          { src: '../../assets/js/vendor/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } },
-	  { src: 'plugin/highlight/highlight.js', async: true, condition: function() { return !!document.querySelector( 'pre code' ); }, callback: function() { hljs.initHighlightingOnLoad(); } },
-//          { src: '../../assets/js/vendor/reveal.js/plugin/search/search.js', async: true, condition: function() { return !!document.body.classList; }, }
-//          { src: '../../assets/js/vendor/reveal.js/plugin/remotes/remotes.js', async: true, condition: function() { return !!document.body.classList; } }
-]});
+        // reveal.js plugins
+        plugins: [
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
     </script>
   </body>
 </html>

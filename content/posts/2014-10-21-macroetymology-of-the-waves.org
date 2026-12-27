@@ -2,6 +2,10 @@
 #+DATE: 2014-10-21
 #+keywords: etymology; Woolf; gender
 
+#+begin_infobox
+*Update:* This post uses an earlier version of the Macro-Etymological Analyzer. The tool has since been rebuilt from the ground up with Wiktionary/Kaikki and Glottolog data at [[https://macro-etym.org][macro-etym.org]]—see my latest post, [[/2026/12/macroetymology-of-24021-novels/][Macroetymology of 108,864 Novels in the HathiTrust Dataset]], for the new architecture and three centuries of results.
+#+end_infobox
+
 Virginia Woolf's experimental novel /The Waves/ is structured as a series of dialogues and monologues by six characters. Some of these speeches are as short as a line, but most are between a few paragraphs and a chapter in length. Their extremely regular structure takes this form:
 
 #+BEGIN_QUOTE
