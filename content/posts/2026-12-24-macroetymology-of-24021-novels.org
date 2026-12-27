@@ -1,0 +1,242 @@
+#+TITLE: The Macroetymology of 108,864 Novels from the HathiTrust Dataset
+#+DATE: 2026-12-24
+#+KEYWORDS: etymology; text analysis; hathitrust; corpora; literary history
+#+DRAFT: true
+
+[Start with an even more general introductory segment about etymological registers: include passages from the most Latinate novel and the least Latinate. Discuss the feelings of one compared to the other. This is the feeling I wanted to test with the experiments below.] 
+
+More than a decade ago, I built the first version of [[https://macro-etym.org][The Macro-Etymological Analyzer]] to test a simple idea: if you look up the etymological origin of every word in a literary text and count them by ancestor language or language family, you can trace shifts in linguistic register, tone, and historical strata across a book or a corpus. That first version ([[/2013/11/introducing-the-macro-etymological-analyzer/][2013–2014]]) was a LAMP-stack PHP web app, built on Gerard de Melo's Etymological Wordnet, that I [[/presentations/dh2014/index.html][presented at the conference Digital Humanities in 2014]]. A couple of years later, I rewrote it as a Python command-line tool ([[/2016/06/introducing-macroetym-cli/][=macroetym= v2]]), which I used for studies of [[/2015/05/macroetymology-of-portrait-paper/][James Joyce's /A Portrait of the Artist as a Young Man/]], [[/2016/07/paradise-lost-macroetymology/][Milton's /Paradise Lost/]], and [[/2017/06/macro-etymological-canterbury-tales/][Chaucer's /Canterbury Tales/]], and more. 
+
+At the time, one of the biggest corpora I was able to amass was the [[https://fedora.clarin-d.uni-saarland.de/clmet/clmet.html][Corpus of Late Modern English Texts, CLMET]], at 333 texts total. But now that I have a little bit of time over the holidays, (and now that agentic coding has made some things easier), I pointed a revised Macro-Etymological Analyzer at the HathiTrust Extracted Features dataset, as tagged and filtered into fiction by Ted Underwood, Patrick Kimutis, and Jessica Witte's [[https://github.com/tedunderwood/noveltmmeta/tree/master/metadata][NovelTM]] project.
+
+Those earlier experiments focused on single texts and single authors. Over the past year, I've rewritten most of [[https://github.com/JonathanReeve/macro-etym][=macro-etym=]] as v3, along with a new interactive web workbench at [[https://macro-etym.org][macro-etym.org]]. The goal was to overhaul its etymological database, language taxonomy, historical stopping rules, and speed so it could easily handle a hundred thousand novels. I've run this new version against two large collections: the [[https://corpus-db.org][Corpus-DB]] catalog of public-domain, Chawton House, Wikisource, and scholarly TEI editions (which I'll cover in a separate post, where we can pair macro-etymology with chapter boundaries and dialogue extraction), and the deduplicated HathiTrust Research Center (HTRC) Extracted Features 2.5 English fiction dataset paired with NovelTM metadata, which comes out to 108,864 quality-filtered novels and 8.78 billion word tokens spanning 1700 to 2009.
+
+In this post, I'll walk through how =macro-etym= v3 works under the hood, look at what those 108,864 HathiTrust novels tell us about three centuries of English prose style, and test how sensitive these findings are to corpus sampling by comparing five different NovelTM subsets—including our earlier 24,021-novel decade-balanced run.
+
+* Rewriting =macro-etym=
+
+[[http://etym.org/][Gerard de Melo's Etymological Wordnet]] was a great find, and I got a lot of mileage out of it. After macro-etym grew, though, its limits were getting hard to work around. It was a static TSV without part-of-speech disambiguation, it struggled with multi-step derivation chains, it missed thousands of inflected literary forms, and it didn't include a formal phylogenetic tree or date ranges for its donor languages. So to use it I had to make a lot of manual edits to avoid loops (words whose etymologies eventually pointed back to the words themselves, for whatever reason), erroneous etymologies, and more. 
+
+** Kaikki and Glottolog
+
+Version 3 replaces Etymological Wordnet with two actively maintained, open linguistic resources, which =macroetym init= compiles locally into an indexed SQLite database (about 2.1 GB):
+
+- *[[https://kaikki.org/][Kaikki.org]]:* Tatu Ylonen's structured JSONL extractions of Wiktionary (=raw-wiktextract-data.jsonl.gz=), which preserve full etymology entries, structured templates (=inh=, =bor=, =der=, =etymon=, =af=), and sense-level part-of-speech tags across hundreds of languages.
+- *[[https://glottolog.org/][Glottolog-CLDF]] (v5.2.1):* Built on the Cross-Linguistic Data Formats linked-open-data standard (CSVW metadata, canonical Glottocodes, ISO 639-3 cross-references, and Newick phylogenetic trees), Glottolog gives =macro-etym= a principled language phylogeny (=family_path=) along with historical attestation date spans (=first_year=, =last_year=).
+
+I also replaced NLTK with SpaCy (bundling eight medium models, plus SudachiPy for Japanese and automatic language detection). Lookups now prioritize the document's target language and map SpaCy's Universal POS tags onto Wiktionary's part-of-speech categories, so homographs like /bear/ the noun versus /bear/ the verb (or /scale/, /mean/, and /race/) resolve to their proper etymological histories. The parser also filters out Wiktionary's false-cognate templates (={{cog}}=, ={{false cognate}}=) and falls back through irregular verbs and derivational morphology. On the 108,864-novel HathiTrust corpus, that gives a 99.35% median token classification rate.
+
+** Historical Horizons
+
+One of the trickier conceptual decisions in computational etymology is deciding how far back to trace a word. Etymology is a continuous chain through time. If you follow every chain all the way to its deepest reconstructed root, then Old English, Old Norse, Old French, Classical Latin, and Ancient Greek all collapse into Proto-Indo-European (=ine-pro=), erasing the stylistic contrasts we're trying to study. On the other hand, if you stop at the immediate parent stage (Middle English, =enm=), then Anglo-Saxon /house/ and Norman French /mansion/ look identical, leaving only post-1500 loanwords visible.
+
+Rather than hard-coding a single cutoff, =macro-etym= v3 uses Glottolog-CLDF's date spans and ISO 639-3 period boundaries to expose four explicit historical horizons via =--depth=:
+
+| Horizon (=--depth=) | Approximate Era | Stopping Behavior (for English) | What It Highlights |
+|---------------------+-----------------+---------------------------------+--------------------|
+| =modern= | ca. 1100–1500+ CE | Stops at immediate parent stage (e.g., Middle English =enm=) | Post-1500 modern borrowings only |
+| =medieval= (default) | ca. 450–1350 CE | Stops at Old English (=ang=), Old Norse (=non=), Old French (=fro=) / Anglo-Norman (=xno=), or direct Latin (=la=) | Separates post-Conquest French loans from direct Renaissance/Classical Latin, and Danelaw Norse from native Old English |
+| =classical= | ca. 500 BCE–500 CE | Traces OE/ON to Proto-Germanic (=gem-pro=); traces Old French back to Classical/Vulgar Latin (=la=) | Broad Classical vs. Germanic split, stopping before PIE |
+| =deep= | ca. 3500 BCE+ | Traces to deepest reconstructed root (=ine-pro=, =sem-pro=, Sanskrit, etc.) | Deep comparative philology and non-Indo-European strata |
+
+For English literary history, the Medieval horizon is the default, and for good reason. It keeps Old French (courtly, polite, and everyday post-1066 borrowings) separate from direct Latin (Renaissance, legal, scholastic, and scientific vocabulary), while also distinguishing Old Norse (Danelaw vernacular vocabulary) from Old English. As it turns out in the HathiTrust data below, those finer strata tell a much more interesting story than a simple "Germanic vs. Latinate" binary.
+
+** Taxonomic Grouping
+
+Orthogonal to historical depth is taxonomic grouping (=--grouping=), which walks Glottolog's phylogenetic tree at three levels:
+
+- *Individual Language (=--grouping language=):* Keeps every donor language separate at the chosen horizon (Old English, Old Norse, Old French, Anglo-Norman, Latin, Ancient Greek, Middle Dutch, and so on).
+- *Language Family (=--grouping family=, default):* Groups languages into macro-branches such as Germanic, Latinate, Hellenic, Celtic, Semitic, Indo-Aryan, Sinitic, Japonic, and Indigenous American.
+- *Higher-Level Phylum (=--grouping top=):* Aggregates branches into top-level phyla (Indo-European, Afroasiatic, Sino-Tibetan, Uralic, Austronesian).
+
+For close reading of single texts, [[https://macro-etym.org][macro-etym.org]] generates interactive Plotly charts, phylogenetic word-cloud treemaps, chapter and window arcs, most and least Latinate passages, and color-coded HTML reading editions. For corpus-scale work, the same engine runs offline in batch mode over Apache Parquet.
+
+* Scaling Up with HathiTrust Extracted Features
+
+Why turn to HathiTrust when I already maintain [[https://corpus-db.org][Corpus-DB]]? Public-domain full-text archives like Project Gutenberg have two well-known blind spots in English literary history: a sharp 1929 US copyright cliff, and a thinner early nineteenth-century gap (roughly 1800 to 1850) between eighteenth-century TCP collections (which stop at 1800) and mid-Victorian digitizations.
+
+HathiTrust Research Center (HTRC) Extracted Features 2.5 gets around both problems by providing non-consumptive, page-level, part-of-speech-tagged token counts across 18.7 million digitized library volumes, including in-copyright twentieth- and twenty-first-century fiction. In their 2020 /Journal of Cultural Analytics/ report, "NovelTM Datasets for English-Language Fiction, 1700–2009," Underwood, Kimutis, and Witte organize HathiTrust's English fiction into three long lists and four smaller subsets:
+
+- *Three long lists:* [this boldface is OK, since it's a heading of sorts] =volumemeta.tsv= (210,266 volumes, including ~72,000 duplicate copies and later reprint editions—for instance, over twenty editions and multiple physical copies of George Eliot's /Middlemarch/), =recordmeta.tsv= (176,650 bibliographic records deduplicated by printing), and =titlemeta.tsv= (138,137 FRBR work-level deduplicated titles, retaining the earliest available edition of each work).
+- *Four shorter subsets (1800–2009):* a manually checked random title subset (=manual_title_subset=, with human-verified dates, nationalities, genres, and author gender), a reprint-weighted manually checked subset (=weighted_subset=), a gender-balanced subset (=gender_balanced_subset=), and an algorithmically selected list of the most frequently reprinted novels within 25 years of publication (=frequently_reprinted_subset=).
+
+To avoid over-counting canonical works that appear in dozens of library editions, I ran =macroetym htrc-batch= across the entire deduplicated =titlemeta.tsv= early-edition fiction list (=earlyedition=True=, =nonficprob < 0.5=), plus all four smaller subsets. It reads only each page's =body.tokenPosCount= (automatically leaving out running headers and footers), maps Penn Treebank POS tags to UPOS (excluding proper nouns, numbers, and punctuation to match our Corpus-DB SpaCy pipeline), and resolves each unique =(word, POS)= pair once through a shared lexicon cache. To handle eighteenth- and nineteenth-century OCR noise without mangling modern words, it applies NovelTM's =CorrectionRules.txt= and =VariantSpellings.txt= strictly as a fallback when a direct Wiktionary lookup fails, rescuing long-s OCR artifacts (/majefty/ → /majesty/, /fhe/ → /she/) and older spellings (/publick/ → /public/, /compleat/ → /complete/).
+
+After analyzing 110,578 volumes and filtering for works with at least 10,000 word tokens, at least 85% classified vocabulary, and publication dates between 1700 and 2009, the corpus comes to *108,864 deduplicated novels* [don't boldface] and *8.78 billion word tokens*—including 6,627 novels from 1800–1850, 58,518 post-1929 novels (1930–2009), and 2,440 novels from Underwood's human-verified gold subset.
+
+* Findings
+
+** Three Centuries of De-Latinization (and a Modest Postwar Rebound)
+
+The biggest pattern across all 108,864 novels is unmistakable.
+
+#+begin_chart
+/assets/charts/htrc-01-over-time.json
+Figure 1: Five-year rolling mean and interquartile range across 108,864 deduplicated HathiTrust novels (1700–2009), overlaid with Underwood's human-verified subset (dashed purple, /n/ = 2,440). Use the dropdown to switch between Latinate (all words and content words only), Old French, Direct Latin, Germanic, Old English, Old Norse, and Ancient Greek.
+#+end_chart
+
+During the second half of the eighteenth century, the Latinate share of English fiction rises, climbing from 19.71% of all words in the 1750s to a peak of 22.76% in 1805–1809. Once you remove stopwords, that peak reaches 57.29%–57.67% of all content words. This is the high-water mark of Johnsonian, sentimental, Gothic, and Regency prose: Samuel Johnson's periodic style, Ann Radcliffe's atmospheric descriptions, Frances Burney, Maria Edgeworth, Jane Porter, and Jane Austen, where moral evaluation and social judgment play out in balanced Romance abstractions like /countenance/, /sensibility/, /propriety/, /solicitude/, /affliction/, and /complacency/.
+
+Then, starting around 1815, the English novel begins a steady, 130-year retreat from Latinate diction:
+
+- *All words:* Mean Latinate density drops from 22.76% (1807) to 18.54% (1857), 17.05% (1882), and 16.16% (1932), reaching its three-century low point of *15.41%* in 1940–1944. From there, it rebounds modestly across the postwar decades to *16.30%* in 1980–1984 and plateaus near *16.19%–16.21%* through 2009.
+- *Content words only:* Excluding stopwords, the drop is even steeper, from 57.29% in 1807 down to *38.95%* in 1940–1944—an 18-percentage-point shift in the lexical core of the novel—before edging back to 39.61%–40.28% in 1980–2009.
+- *Old English:* Over the same span, Old English vocabulary climbs from a trough of 74.06% (1797) to a mid-twentieth-century peak of *79.82%* (1942), settling around 78.8% through 2009.
+
+Underwood's human-verified subset (the dashed purple line, /n/ = 2,440) tracks the full 108,864-novel curve remarkably closely, falling from 22.22% in the 1800s to 15.58% in the 1950s before rebounding to 16.36% in the 2000s (and 56.64% → 39.73% → 40.31% on content words).
+
+This curve lines up closely with two landmark findings in computational literary studies. In their 2012 Stanford Literary Lab pamphlet, /A Quantitative Literary History of 2,958 Nineteenth-Century British Novels/, Ryan Heuser and Long Le-Khac documented a nineteenth-century shift away from abstract social-moral vocabulary ("abstract values") toward concrete, physical perception ("hard seeds" like /hand/, /eye/, /door/, /look/, /dark/, and /stand/). Around the same time, Ted Underwood and Jordan Sellers ("The Emergence of Literary Diction," 2012; see also Underwood's /Why Literary Periods Mattered/, 2013, and /Distant Horizons/, 2019) showed that over two centuries, English literary prose moved steadily from generalized, abstract commentary toward perceptual immediacy—the trend often summed up in creative-writing workshops as "show, don't tell."
+
+Macro-etymology exposes the historical linguistic layer underneath that semantic shift. Because English vocabulary was stratified after 1066, the divide between abstract moral judgment and concrete sensory action maps directly onto the divide between Romance and Germanic words. Moving from an eighteenth-century essayistic narrator (the lineage Ian Watt traces in /The Rise of the Novel/ from Addison, Defoe, and Richardson) toward nineteenth-century realist dialogue, free indirect discourse, and twentieth-century minimalism means steadily trading Latinate abstractions for Germanic verbs, nouns, and idioms. It probably isn't a coincidence that the three-century nadir in Latinate diction lands in 1940–1944 (15.41%), the era of Hemingway, Hammett, Chandler, Steinbeck, and George Orwell's 1946 attack on Latinate bureaucratic prose in "Politics and the English Language."
+
+** Comparing NovelTM Subsets (and Catching a Sampling Artifact)
+
+One of the central arguments of Underwood, Kimutis, and Witte's 2020 NovelTM report—in dialogue with critiques of large-scale library sampling by Katherine Bode, Jeremy Rosen, and James F. English—is that instead of arguing in the abstract about whether a single corpus is "representative," researchers should compare differently constructed subsets side by side to test for selection bias and Simpson's paradox.
+
+Figure 2 runs that exact test across five subsets of our data from 1800 to 2009: the full deduplicated title archive (/n/ = 108,484), a decade-balanced sample capped at 1,000 novels per decade (/n/ = 23,641), Underwood's human-verified random title subset (/n/ = 2,404), the gender-balanced subset (/n/ = 1,482), and the frequently reprinted popular subset (/n/ = 2,060).
+
+#+begin_chart
+/assets/charts/htrc-08-subset-comparison.json
+Figure 2: Comparing five NovelTM subsets across 1800–2009: the full deduplicated archive (solid black, /n/ = 108,484), a 1,000/decade balanced sample (dashed orange, /n/ = 23,641), the human-verified title subset (teal, /n/ = 2,404), the gender-balanced subset (dash-dot green, /n/ = 1,482), and frequently reprinted / popular novels (purple, /n/ = 2,060). Use the dropdown to compare across all eight etymological metrics.
+#+end_chart
+
+Comparing these five lines turned up two very illuminating results:
+
+1. *The historical arc is remarkably robust:* Whether you use the full 108,484-novel archive, the manually verified subset (which removes ~9% algorithmic nonfiction/juvenile errors and corrects publication dates by hand), the gender-balanced subset (equal men and women per 5-year window), or the frequently reprinted subset, every single curve traces the same 19th-century decline from ~22% down to ~15.5% in the 1940s–1950s and the same modest postwar rebound to ~16.2%–16.4%. Neither author-gender composition nor metadata/genre noise explains away the trend.
+2. *The 1,000/decade balanced sample had a subtle classifier-sorting bias:* Notice how the dashed orange line (=Balanced 1,000/decade=) matches the full archive through 1859 (where every available novel was included) and then drifts *0.6 to 1.0 percentage points below* every other subset from 1870 to 2009 (15.19% vs. 16.21% in the 2000s, and 37.97% vs. 39.76% on content words). Why? When I built that initial 24k sample, I capped each post-1860 decade at 1,000 novels by sorting on NovelTM's =nonficprob= column first—taking the 1,000 books per decade that Underwood's classifier was /most/ confident were fiction (mean =nonficprob= = 0.05 in 1980–2009, versus 0.19 across the full archive). Because =nonficprob= correlates positively with Latinate diction (/r/ = +0.22 in 1980–2009)—novels with formal, essayistic, technical, or speculative prose look slightly more "nonfiction-like" to a lexical classifier—sorting by lowest =nonficprob= quietly skewed the balanced sample toward colloquial, dialogue-heavy fiction! Running the full 108,864-novel archive immediately brought the main curve into tight alignment with Underwood's unbiased human-verified (16.36%) and gender-balanced (16.16%) subsets.
+
+** Old French, Direct Latin, and Old Norse
+
+If we stopped at "Germanic vs. Latinate," we'd miss one of the more surprising patterns in this dataset. Because =macro-etym= v3 stops at the Medieval horizon and separates individual donor languages, we can watch Old French, Direct Latin, Old Norse, and Ancient Greek move independently across 260 years.
+
+#+begin_chart
+/assets/charts/htrc-05-etymological-layers.json
+Figure 3: Independent trajectories of four non-Old-English etymological strata across 108,833 English novels (1750–2009, 5-year bins, Medieval horizon).
+#+end_chart
+
+They don't move together at all.
+
+Almost the entire nineteenth-century Latinate drop is driven by Old French and Anglo-Norman, which fall from *18.09%* in 1807 to *11.87%* in 1942 before ticking slightly up to *12.27%–12.42%* in 1982–2007. That Norman-French layer absorbs most of the retreat from polite, sentimental, courtly, and moral-evaluative prose.
+
+Direct Latin behaves quite differently. It drops during the nineteenth century, falling from a Regency and Johnsonian peak of *3.44%* (1812) down to a late-Victorian low of *2.36%* (1897), and then climbs steadily back across the twentieth century to *2.77%* by 2007 (and 2.83% in the human-verified subset). Even as fiction left behind the polite French vocabulary of the drawing room, twentieth-century novels took in a fresh wave of direct Latin technical, psychological, bureaucratic, and institutional vocabulary—accounting for a large share of the postwar rebound in Figure 1.
+
+Meanwhile, Old Norse climbs steadily across the entire period, rising from *2.53%* in 1807 to *3.93%* in 2007—a 55% relative increase that appears across every subset. Why would twenty-first-century novels sound more Viking than Jane Austen? It makes a lot more sense once you look at what Old Norse actually gave English: colloquial, bodily, conversational, everyday words like /get/, /take/, /give/, /call/, /want/, /seem/, /look/, /guess/, /hit/, /cut/, /happen/, /smile/, /skin/, /leg/, /window/, /sky/, /kid/, /guy/, along with the pronouns /they/, /them/, and /their/. As fiction moves from formal narration toward dialogue, physical action, and casual speech, the Danelaw layer of English quietly grows.
+
+Ancient Greek, though tiny in absolute share, nearly quadruples over the same span, rising from *0.034%–0.046%* in the late eighteenth century to *0.138%* by 2007 as medical, psychiatric, scientific, and technical terms become more common in modern fiction. Think about how words like /carbohydrates/ have slowly replaced /breads./ (I've been daydreaming about writing a separate post about this process, which I'm toying with calling "The Molecularization of English.") 
+
+** British, American, and Commonwealth Fiction
+
+Grouping the full corpus by publishing region (using NovelTM's human-verified nationalities and MARC 008 place codes) lets us compare British and Irish (/n/ = 27,263), American (/n/ = 64,961), and Commonwealth (/n/ = 4,299: Canada, Australia, New Zealand, India) fiction across 260 years—with over eight times as many Commonwealth novels as our earlier run.
+
+#+begin_chart
+/assets/charts/htrc-02-uk-vs-us.json
+Figure 4: British & Irish (/n/ = 27,263), American (/n/ = 64,961), and Commonwealth (/n/ = 4,299) fiction across 1750–2009, with 95% confidence ribbons. Use the dropdown to compare across etymological layers.
+#+end_chart
+
+Throughout the nineteenth century, British and Irish novels stay noticeably more Latinate than American novels: 22.27% vs. 21.01% in the 1800s, 20.12% vs. 18.81% in the 1840s, and 19.05% vs. 18.42% in the 1850s. That transatlantic split fits well with Richard Bridgman's classic study /The Colloquial Style in America/ (1966) and histories of American vernacular realism. From frontier humor and Mark Twain through Sherwood Anderson and Ernest Hemingway, American fiction broke earlier with the Latinate periodic prose of the British triple-decker. The gap opens up again in the interwar and wartime decades—American novels hit the regional low point of *15.32%* in the 1940s compared to *16.12%* in British fiction—and by the 2000s American fiction also leads in both Old Norse (3.98% vs. 3.86% in UK fiction) and Ancient Greek (0.151% vs. 0.125%).
+
+With 4,299 Commonwealth novels now in the sample, the late-twentieth-century Commonwealth curve looks much firmer too. From the 1980s through 2009, Commonwealth fiction sits slightly above both British and American fiction in Latinate density (*16.47%* in the 1990s and *16.34%* in the 2000s, compared with 16.35%/16.14% UK and 16.04%/16.02% US). It's a modest margin, but it holds across nearly 2,000 novels from 1990–2009 and points toward an intriguing postcolonial dynamic—perhaps Anglophone literary fiction from India, Canada, Australia, and New Zealand leans slightly more toward formal, essayistic, or cosmopolitan registers than postwar American minimalism.
+
+** Author Gender
+
+On Underwood's human-verified gender subsets (Men, /n/ = 1,667; Women, /n/ = 911), there's a striking crossover right in the middle of the nineteenth century.
+
+#+begin_chart
+/assets/charts/htrc-03-gender.json
+Figure 5: Author gender and etymological register across two centuries (1800–2009) on Underwood's human-verified subsets (Men /n/ = 1,667; Women /n/ = 911), with 95% confidence ribbons.
+#+end_chart
+
+In the first half of the nineteenth century (1800–1849), women novelists are actually slightly more Latinate than men: 22.49% vs. 22.01% in the 1800s, and 57.34% vs. 56.25% on content words. This is the world of Burney, Radcliffe, Edgeworth, Austen, and the novel of manners and sensibility, the very genres that Nancy Armstrong (/Desire and Domestic Fiction/, 1987) showed were central to defining middle-class moral subjectivity through an articulate vocabulary of social conduct and interior reflection.
+
+Then, between 1850 and 1865, the two lines cross and stay separated for the next 150 years. From the mid-Victorian period through 2009, novels by women are consistently more Germanic and less Latinate than novels by men: by the 1920s, 15.16% vs. 16.20% (38.18% vs. 41.03% on content words), and by the 1980s, 15.04% vs. 16.98% (37.24% vs. 41.91% on content words).
+
+Reading this alongside Ted Underwood, David Bamman, and Sabrina Lee's "The Transformation of Gender in English-Language Fiction" (/Journal of Cultural Analytics/, 2018) and Matthew Jockers and Gabi Kirilloff's work on gendered characterization (2016) makes it clear we shouldn't jump to any essentialist explanation. Rather than a timeless difference in how men and women write, that 1850s crossover points to historical shifts in genre sorting, dialogue density, and subject matter. As nineteenth- and twentieth-century publishing markets increasingly divided domestic, relational, and dialogue-heavy fiction from institutional, military, political, and technical fiction (the genres that sit at the top of the Latinate chart below), those market divisions left a lasting etymological trace.
+
+** Frequently Reprinted Fiction vs. the General Archive
+
+Does the fiction that stays in print sound different from the forgotten bulk of the library archive? NovelTM flags 2,060 frequently reprinted novels (works reprinted repeatedly within 25 years of publication) alongside *106,424* novels in the general HathiTrust archive.
+
+#+begin_chart
+/assets/charts/htrc-04-canon-vs-archive.json
+Figure 6: Frequently reprinted / popular novels (/n/ = 2,060) versus the full general HathiTrust library archive (/n/ = 106,424), 1800–2009, with 95% confidence ribbons.
+#+end_chart
+
+Between the 1820s and 1870s, the general library archive is clearly more Latinate than frequently reprinted novels (*19.64%* vs. *18.72%* in the 1840s; *18.74%* vs. *17.87%* in the 1850s), suggesting that popular early nineteenth-century favorites (like Scott's dialogue-rich scenes or Dickens's serialized novels) were already plainer and more vernacular than the average forgotten silver-fork or didactic novel.
+
+Starting in the 1880s, the lines cross—yet compared against the full 106,424-novel archive, the twentieth-century divergence is much subtler than it appeared against our earlier =nonficprob=-filtered sample. Frequently reprinted novels sit roughly 0.2 to 0.6 percentage points above the general archive in several decades (16.89% vs. 16.31% in the 1910s, 16.54% vs. 16.00% in the 1960s, 16.70% vs. 16.19% in the 1990s, and 16.39% vs. 16.21% in the 2000s), while remaining virtually indistinguishable in the 1930s, 1940s, and 1980s. Thinking about this alongside Stanford Literary Lab Pamphlets 11 (Mark Algee-Hewitt et al., /Canon/Archive/, 2016) and 17 (J. D. Porter, /Popularity/Prestige/, 2018)—as well as Underwood, Kimutis, and Witte's own comparison of subsets in 2020—the takeaway is striking: synchronic differences between popular and obscure books are real (especially in the early nineteenth century, where bestsellers led the turn toward plainer prose), but across two centuries they are dwarfed by the broad diachronic shift sweeping the entire literary field.
+
+[Can we quote from some of these scholars and engage with them directly, rather than just call the takeway striking?]
+
+
+** Literary Genres
+
+Using the subject and genre headings bundled in NovelTM across all 108,864 novels, we can compare the macro-etymological profiles of *19 literary genres*—now with hundreds to thousands of novels per genre—and watch the rankings reshuffle depending on which ancestor language you select.
+
+#+begin_chart
+/assets/charts/htrc-07-genres-etymology.json
+Figure 7: Mean etymological proportions across 19 fiction genres (1700–2009). Use the dropdown to re-sort by Latinate (all or content words), Old French, Direct Latin, Old English, Old Norse, or Ancient Greek.
+#+end_chart
+
+The rankings make a lot of intuitive sense once you look at them:
+
+- *Most Latinate:* Political & Dystopian leads overall Latinate density (*18.47%* [no boldface] all words, *46.10%* content words; 14.21% Old French, 3.09% Direct Latin, /n/ = 298), reflecting the vocabulary of statecraft, ideology, surveillance, and bureaucracy. Spy & Espionage (*18.16%*, /n/ = 100), Science Fiction (*18.13%*, /n/ = 966), and War & Military (*17.17%*, /n/ = 2,182) follow close behind.
+- *Direct Latin and Ancient Greek:* Switch the dropdown to Direct Latin or Ancient Greek and *Science Fiction* [no boldface] jumps to #1 in both categories (*3.26%* Direct Latin and *0.176%* Ancient Greek), followed by Spy & Espionage (3.19% Direct Latin) and Political & Dystopian (3.09% Direct Latin) on the Latin axis, and Humorous & Satire (0.165%), Suspense & Thrillers (0.154%), Psychological Fiction (0.148%), and Detective & Mystery (0.147%) on the Greek axis. Science fiction's world-building leans heavily on neo-classical scientific compounds, while satirical, psychological, and detective fiction draw on diagnostic and institutional Greek and Latin terms.
+- *Most Germanic / Old English:* At the other end sit Domestic & Family (*79.98%* Old English and only *14.96%* Latinate, /n/ = 1,846), Fantasy (*79.97%* Old English, 15.42% Latinate, /n/ = 939), Christian & Religious (*79.88%* Old English, showing the long shadow of the King James Bible), and Western & Frontier (*79.71%* Old English, 15.16% Latinate). Western & Frontier (2.26%) and Fantasy (2.29%) have the lowest Direct Latin shares in the entire dataset.
+- *Highest Old Norse:* Switch to Old Norse and *Western & Frontier* takes the top spot at *4.07%* (climbing to 4.30%–4.37% in 1950–2009), followed by Domestic & Family (3.97%), Suspense & Thrillers (3.96%), War & Military (3.89%), and Bildungsroman (3.88%)—fast-paced, colloquial, dialogue- and action-heavy genres.
+
+You can also watch genres evolve over time. Science Fiction stays remarkably flat and Latinate across the entire twentieth century (17.86%–18.29%, with Direct Latin steady around 3.2%–3.3%), whereas Western & Frontier plunges from *19.48%* in the 1870s down to *13.86%–14.39%* in 1930–1970 as it shifts from James Fenimore Cooper's romantic frontier prose to terse twentieth-century pulp Westerns. Fantasy shows the opposite inflection: from 1870 through 1950 (the era of William Morris, George MacDonald, Lord Dunsany, and Tolkien's deliberate Anglo-Saxon and Old Norse philological aesthetic), Fantasy sits at just *13.29%–14.22%* Latinate and *1.49%–1.74%* Direct Latin, before climbing to *16.36%–16.38%* Latinate (2.68% Direct Latin) in 1990–2009 as urban, contemporary, and science-fantasy expand the genre beyond medievalist archaism.
+
+** Checking Against Corpus-DB
+
+Whenever you work with OCR-derived HathiTrust Extracted Features, it's fair to wonder whether historical OCR noise or page-level tokenization is skewing the numbers. To check, I compared the full HTRC NovelTM archive (*108,833* novels, 1750–2009) against a completely separate pipeline: [[https://corpus-db.org][Corpus-DB]]'s clean, proofread Project Gutenberg, scholarly TEI P5, Chawton House pre-1850, and Wikisource fiction editions parsed with full-pipeline SpaCy (*12,430* novels of at least 10,000 tokens, 1750–1930).
+
+#+begin_chart
+/assets/charts/htrc-06-htrc-vs-gutenberg.json
+Figure 8: Cross-corpus validation comparing two independent pipelines: HTRC Extracted Features 2.5 (solid orange, /n/ = 108,833) and Corpus-DB Project Gutenberg / TEI / Chawton House / Wikisource SpaCy parses (dashed blue, /n/ = 12,430), 1750–1930.
+#+end_chart
+
+From 1787 through 1930, the two completely independent pipelines now track each other with striking precision. That cross-pipeline agreement—across OCR vs. proofread text, Extracted Features vs. full SpaCy parses, and academic library holdings vs. public-domain digital editions—gives strong confirmation that these macro-etymological trajectories are real features of English literary history.
+
+* Limitations and Next Steps
+
+There are a few caveats worth keeping in mind here. First, because HTRC Extracted Features only gives us per-page =(token, POS)= counts rather than running prose, we can't separate dialogue from narration inside HathiTrust volumes, and we can't run contextual word-sense disambiguation (WSD) on same-POS homographs. Adding context-embedding WSD over Wiktionary glosses is near the top of my to-do list for =macro-etym=. Second, outside Underwood's human-verified subsets, the regional groupings rely on MARC 008 place-of-publication codes, which occasionally assign a British novel reprinted in New York (or an American novel printed in London) to the publisher's country rather than the author's.
+
+In an upcoming post, I'll look at our companion macro-etymological analysis of the [[https://corpus-db.org][Corpus-DB]] full-text catalog. Since we have full text, clean chapter boundaries, quotation marks, and SpaCy dependency parses there, we can test how much of this nineteenth-century de-Latinization comes from rising dialogue ratios versus changes inside narration itself, and follow individual authors like Austen, Dickens, James, and Woolf across their careers.
+
+In the meantime, you can try the tool interactively at [[https://macro-etym.org][macro-etym.org]], grab the code from [[https://github.com/JonathanReeve/macro-etym][GitHub]], or browse the companion catalog at [[https://corpus-db.org][corpus-db.org]]. Of course, there's much more going on in these charts than I can unpack in a single post. What patterns jump out at you, or what other questions would you want to test on this dataset? I'd love to hear your thoughts—feel free to leave comments and annotations using the sidebar to the right.
+
+[And then: let's add in some etymological extremes like we did in /home/jon/Programaroj/macro-etym/reports/english-novels-macroetymology.html, and show some of the highest- and lowest-Latinate books, and show an annotated paragraph or two from each, if we can find it. (We might not be able to, since these are page-level features and not the complete books, as with corpus-db.) If we can't find them maybe the corpus-db-based discussion is worth it.)]
+
+* Works Cited
+
+Algee-Hewitt, Mark, Sarah Allison, Marissa Gemma, Ryan Heuser, Franco Moretti, and Hannah Walser. /Canon/Archive: Large-Scale Dynamics in the Literary Field/. Pamphlets of the Stanford Literary Lab, no. 11, 2016.
+
+Armstrong, Nancy. /Desire and Domestic Fiction: A Political History of the Novel/. Oxford University Press, 1987.
+
+Bode, Katherine. /A World of Fiction: Digital Collections and the Future of Literary History/. University of Michigan Press, 2018.
+
+Bridgman, Richard. /The Colloquial Style in America/. Oxford University Press, 1966.
+
+Heuser, Ryan, and Long Le-Khac. /A Quantitative Literary History of 2,958 Nineteenth-Century British Novels: The Semantic Cohort Method/. Pamphlets of the Stanford Literary Lab, no. 4, 2012.
+
+Jockers, Matthew L., and Gabi Kirilloff. "Understanding Gender and Character Agency in the 19th Century Novel." /Journal of Cultural Analytics/, vol. 2, no. 2, 2016.
+
+Melo, Gerard de. "Etymological Wordnet: Tracing the History of Words." /Proceedings of the 9th International Conference on Language Resources and Evaluation (LREC 2014)/, ELRA, 2014.
+
+Orwell, George. "Politics and the English Language." /Horizon/, Apr. 1946.
+
+Porter, J. D. /Popularity/Prestige/. Pamphlets of the Stanford Literary Lab, no. 17, 2018.
+
+Reeve, Jonathan. "A Macro-Etymological Analysis of James Joyce's /A Portrait of the Artist as a Young Man/." /Reading Modernism with Machines: Digital Humanities and Modernist Literature/, edited by Shawna Ross and James O'Sullivan, Palgrave Macmillan, 2016, pp. 203–222.
+
+Underwood, Ted. /Why Literary Periods Mattered: Historical Contrast and the Prestige of English Studies/. Stanford University Press, 2013.
+
+---. /Distant Horizons: Digital Evidence and Literary Change/. University of Chicago Press, 2019.
+
+Underwood, Ted, David Bamman, and Sabrina Lee. "The Transformation of Gender in English-Language Fiction." /Journal of Cultural Analytics/, vol. 3, no. 2, 2018.
+
+Underwood, Ted, Patrick Kimutis, and Jessica Witte. "NovelTM Datasets for English-Language Fiction, 1700–2009." /Journal of Cultural Analytics/, vol. 5, no. 2, 2020.
+
+Underwood, Ted, and Jordan Sellers. "The Emergence of Literary Diction." /Journal of Digital Humanities/, vol. 1, no. 2, 2012.
+
+Watt, Ian. /The Rise of the Novel: Studies in Defoe, Richardson and Fielding/. University of California Press, 1957.
