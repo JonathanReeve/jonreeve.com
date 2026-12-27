@@ -1,0 +1,153 @@
+#+TITLE: Revisiting Corpus-DB: RDF Metadata, Multi-Source Enrichment, and Neural Deduplication
+#+DATE: 2026-12-24
+#+KEYWORDS: corpora; rdf; linked data; embeddings; stylometry; rust
+#+DRAFT: true
+
+Almost nine years ago, I wrote [[/2017/06/project-gutenberg-the-database/][a post introducing a structured Project Gutenberg database for text mining]], followed a few months later by [[/2017/12/similar-documents-in-project-gutenberg/][an experiment using SpaCy document vectors to find duplicates and similar books in Project Gutenberg]]. Back then, the whole thing was a messy set of Jupyter notebooks stitching together Project Gutenberg plain text, GITenberg metadata, and about 1,800 DBpedia matches so that my students in /Introduction to Computational Literary Analysis/—and my colleagues in Columbia's Literary Modeling and Visualization Lab—could assemble corpora without spending half a semester stripping boilerplate and guessing publication dates.
+
+That prototype grew into [[https://corpus-db.org][Corpus-DB]]. Over the past year, I've rebuilt it from the ground up as Corpus-DB v2 (hosted at [[https://corpus-db.org][corpus-db.org]], with the source code on [[https://github.com/JonathanReeve/corpus-db][GitHub]]). What started as a thin wrapper around Project Gutenberg is now a multi-archive literary database, an RDF linked-data store, and a pre-computed computational analysis archive built in Rust, Python, and NixOS.
+
+Here's a look at what changed in v2: moving the metadata to an IFLA LRM / BIBFRAME RDF model, bringing in and enriching texts across 65 public-domain and scholarly archives, deduplicating 115,000+ manifestations with a five-tier pipeline that combines bibliographic alignment with neural embeddings and MinHash, and what the live stats at [[https://corpus-db.org/stats][corpus-db.org/stats]] show about the collection today.
+
+* Corpus Statistics
+
+Before getting into the architecture, here is a snapshot of the live production release (=2026-12-12-pg-v3=) from [[https://corpus-db.org/stats][corpus-db.org/stats]]:
+
+| Metric | Live Count (=corpus-db.org/stats=) |
+|--------+------------------------------------|
+| Canonical Works | 106,968 |
+| Concrete Manifestations (across 65 sources) | 115,296 |
+| Gold TEI P5 Scholarly Editions | 37,285 (825.0M indexed words) |
+| Authors & Agents | 36,170 |
+| Total Indexed Words | 5,428,703,918 (~5.43 billion) |
+| WEMI RDF Quads (Oxigraph) | 22,946,459 (~22.9M) |
+| Neural Text Embeddings (=Qwen3-Embedding-0.6B=) | 63,317+ canonical works |
+| Full-Pipeline SpaCy Annotations (=en_core_web_lg=) | 15,660+ works (1.60B tokens, 56.9M named entities) |
+| POS-Disambiguated Stylometric Profiles | 15,286 works across 364,445 chapters |
+
+A couple of interactive charts from the [[https://corpus-db.org/stats][stats page]] give a good sense of the shape of the archive, including its historical blind spots.
+
+#+begin_chart
+/assets/charts/corpusdb-01-decades.json
+Figure 1: Canonical works in Corpus-DB v2 by verified original publication decade (1600s–1930s), from [[https://corpus-db.org/stats][corpus-db.org/stats]]. Notice the 1790s peak (1,825 works from ECCO-TCP and Evans-TCP), the early nineteenth-century trough (396 works in the 1810s), and the surge to 10,699 works in the 1910s.
+#+end_chart
+
+Looking at Figure 1, adding eighteenth-century TEI archives (ECCO-TCP and Evans-TCP) fills out the 1700s nicely, peaking at 1,825 works in the 1790s. Then comes the classic 1800–1830 public-domain dip (634 works in the 1800s, 396 in the 1810s), before Victorian and Edwardian digitizations surge to 10,699 works in the 1910s right ahead of the US copyright cliff of the 1920s and 1930s. That early-nineteenth-century gap is why I added Chawton House's /Novels Online/ (covering 1700–1830), and why my companion [[https://macro-etym.org][macro-etym]] study pairs Corpus-DB with HathiTrust Extracted Features.
+
+#+begin_chart
+/assets/charts/corpusdb-02-sources-and-coverage.json
+Figure 2: Live breakdown from [[https://corpus-db.org/stats][corpus-db.org/stats]]. Use the dropdown to explore the top 15 scholarly TEI P5 archives by edition count and indexed word count, metadata authority coverage across works and authors, and the top 12 languages.
+#+end_chart
+
+A few other numbers from [[https://corpus-db.org/stats][corpus-db.org/stats]] are worth noting:
+
+- *Quality tiers:* Out of 115,296 manifestations, 37,285 are scholarly =gold_tei= XML editions (from 64 TEI repositories), 77,767 are Project Gutenberg Distributed Proofreaders HTML5 (=dp_html5=), and only 244 remain legacy PG HTML.
+- *Length distribution:* The collection includes 35,290 short texts (<10k words), 31,652 novella-length works (10k–40k), 33,799 novel-length works (40k–100k), 12,250 long novels (100k–200k), and 2,305 epics or omnibus volumes (200k+ words).
+- *Languages and LCC classes:* English leads with 76,736 manifestations, followed by Hungarian (14,306, largely from ELTE Poetry's 13,552 TEI editions), French (6,881), Finnish (3,699), German (3,599), Greek (1,571), Latin (1,342), Dutch (1,341), Italian (1,288), and Spanish (1,188). By Library of Congress Classification, American literature (=PS=, 12,172), British literature (=PR=, 10,124), juvenile fiction (=PZ=, 8,813), Romance literatures (=PQ=, 4,893), and Germanic literatures (=PT=, 3,268) make up the bulk of the catalog.
+
+* Metadata in RDF and the WEMI Model
+
+In Corpus-DB v1, every Project Gutenberg book was basically a flat row in a table. That breaks down pretty fast once you combine multiple digital libraries, or even look closely inside Project Gutenberg itself. Take Jane Austen's /Pride and Prejudice/ or a play by Molière: the same intellectual work might exist simultaneously as a Project Gutenberg HTML5 file, a scholarly COST ELTeC or DraCor TEI P5 edition, an English Wikisource transcription, and a nineteenth-century translation. In a flat table, you either throw away alternate editions or accidentally double-count canonical works in your queries.
+
+In Corpus-DB v2, the catalog is modeled around the library-science IFLA LRM / BIBFRAME 2.0 WEMI hierarchy (Work → Expression → Manifestation) and stored as 22.9 million RDF quads in Oxigraph, an embedded RocksDB-backed Rust triplestore:
+
+- *Work* (=cdb:Work= / =bf:Work=): The abstract intellectual creation, ideally anchored to a Wikidata QID like =wd:Q170583= via =owl:sameAs=, carrying original publication year, creators, genres, settings, and authority IDs.
+- *Expression:* A particular linguistic realization or translation of that Work.
+- *Manifestation:* A concrete digital text from an upstream archive (such as =pg:1342= or a commit-pinned TEI P5 XML file), recording its source repository, SPDX license (under a strict US Public Domain / CC0 / CC-BY / CC-BY-SA gate), quality tier (=gold_tei= > =dp_html5= > =legacy_pg_html= > =plain_text=), word count, and SHA-256 content-addressed text blobs.
+
+Because the RDF store uses named provenance graphs (=urn:corpus:canonical=, =urn:corpus:gutenberg=, =urn:corpus:wikidata=, =urn:corpus:openlibrary=), metadata assertions keep track of where they came from. You can query the live graph through the sandboxed [[https://corpus-db.org/sparql][SPARQL endpoint]], fetch Schema.org JSON-LD via content negotiation on the REST API (documented at [[https://corpus-db.org/docs][corpus-db.org/docs]]), query locally with =corpus-cli= or the Nushell plugin (=nu_plugin_corpusdb=), or download bulk Apache Parquet and zstd-compressed N-Quads dumps. This RDF architecture also connects directly to my sibling knowledge-graph project, [[https://open-bookshelves.org][Open Bookshelves]], which uses Oxigraph alongside the INTRO, CiTO, and PROV-O ontologies to map how books connect through writers' recommendations, personal libraries, and intertextual citations.
+
+** Paratext Separated, Never Deleted
+
+The other big change in v2 is how texts themselves are cleaned, segmented, and stored. This builds directly on my work years ago with [[https://github.com/JonathanReeve/chapterize][Chapterize]] ([[/2016/08/chapterize/][2016]]), a command-line tool I wrote to strip metatext and split novels into chapter files, and my subsequent post on chapter structure, [[/2018/03/fingerprinting-the-chapter/][Fingerprinting the Chapter]] (2018). The goal now, as then, is to make it easy to analyze a novel across its narrative time, and specifically across its chapters, without tables of contents, editorial introductions, indices, appendices, or Project Gutenberg legalese getting in the way.
+
+In Corpus-DB v2, boilerplate legal headers and footers are stripped at ingestion time, while literary paratext (prefaces, title pages, dedications, tables of contents, epilogues, footnotes, and appendices) is separated into =frontmatter= and =backmatter= rather than deleted. Hierarchical headings (=Act 1, Scene 2=; =Part I, Chapter 1=), verse stanzas, and dramatic speaker tags are preserved. Every work's clean =bodymatter= is immediately ready for chapter-by-chapter or corpus-wide quantitative analysis without paratext contaminating word frequencies, embeddings, or stylometry. At the same time, keeping the paratext intact lets scholars study those frames directly, and handles the interesting exceptions where paratext bleeds into the fiction itself—as with Herman Melville's /Moby-Dick/ and its prefatory "Etymology" and "Extracts."
+
+* Enriching Texts and Metadata Across Sources
+
+Project Gutenberg's catalog metadata has always been frustrating for literary history: it tells you when an ebook was uploaded to Gutenberg rather than when the book was first published, and its genre and author fields are inconsistent. Corpus-DB v2 tackles both textual coverage and bibliographic metadata.
+
+** Integrated Literary Archives
+
+Alongside Project Gutenberg, Corpus-DB v2 ingests 64 commit-pinned scholarly TEI P5 repositories, including:
+
+- *DraCor* ([[https://dracor.org/][dracor.org]]): 18 European, American, and classical drama corpora with encoded acts, scenes, speeches, and Wikidata QIDs.
+- *COST ELTeC:* Curated nineteenth-century European novel collections across 16+ languages.
+- *ECCO-TCP and Evans-TCP:* Over 8,000 eighteenth-century British and early American TEI texts (3,100 ECCO and 4,978 Evans, totaling ~174M words).
+- *Wright American Fiction, Indiana Authors, and VWWP:* 2,876 Wright American Fiction TEI novels (235.2M words, the largest TEI archive in the database by word count), alongside Indiana Authors and the Victorian Women Writers Project.
+- *English Wikisource Literature and Chawton House's /Novels Online/:* 1,789 English Wikisource TEI works (94.9M words) and 77 proofread early women's novels from 1700–1830.
+- *Classical, poetic, and author-focused archives:* Perseus Digital Library, First1KGreek, the Walt Whitman Archive, ELTE Poetry, and [[https://github.com/open-editions][Open Editions]].
+
+** Provenance-Tracked Enrichment
+
+To reconstruct original publication dates, author biographies, genres, and narrative settings across those 107k canonical Works, the enrichment pipeline reconciles seven public-domain and scholarly authorities and records exact =pub_year_source= provenance on every work:
+
+1. *Wikidata:* Works, authors, genres, settings, birth and death years, gender, nationality, and portraits.
+2. *Open Library:* Work dumps and first-publication years.
+3. *Wikipedia:* Author bibliographies and infoboxes.
+4. *Early Novels Database (END):* Eighteenth- and early-nineteenth-century novel records from UPenn and Swarthmore.
+5. *At the Circulating Library (ATCL v14.0):* Victorian fiction dates and publishers.
+6. *Oxford LLDS OAI-PMH:* Backfilling 7,485 placeholder ECCO-TCP and Evans-TCP TEI headers.
+7. *Frontmatter copyright strings:* Parsed directly from isolated title pages.
+
+On [[https://corpus-db.org/stats][corpus-db.org/stats]], that brings metadata coverage to 65,637 works with verified original publication years (61.4%), 51,186 works linked to Open Library (47.9%), 13,308 works (12.4%) and 16,372 authors (45.3%) linked to Wikidata QIDs, and 13,281 authors (36.7%) with gender metadata (10,723 male, 2,556 female).
+
+** Filtering Out Criticism with a Fiction Classifier
+
+Anyone who has tried to build a Project Gutenberg novel corpus from Library of Congress Subject Headings knows a familiar annoyance: querying for =Fiction= pulls in hundreds of works of literary criticism, biographies, and study guides tagged =English fiction -- History and criticism=. To keep non-fiction from leaking into novel subcorpora, I added an author-grouped, 5-fold cross-validated L2-regularized logistic regression (=classify_fiction.py=) that runs over 55,866 English works of at least 5,000 words. It samples three interior =bodymatter= slices per book and combines 3,000 log-TF-IDF non-proper-noun lexical features with 12 structural and stylometric signals—quotation and dialogue-verb density, 1st/2nd/3rd-person pronoun rates, question and exclamation frequency, digit and citation-bracket density, mean word length, short-paragraph fraction, line-break density, and ALL-CAPS dramatic speaker lines—attaching calibrated =fiction_prob= scores while still respecting verified novel metadata.
+
+* Deduplicating 115,000+ Manifestations
+
+Back in [[/2017/12/similar-documents-in-project-gutenberg/][2017]], when I computed cosine similarities over averaged SpaCy word vectors for the first 100 books in Project Gutenberg, I ran into an interesting side effect: vector similarity caught true duplicates (like two King James Bibles or two editions of /Paradise Lost/), and it also pulled together sequels (/Alice in Wonderland/ and /Through the Looking-Glass/, or Willa Cather's Great Plains trilogy) at 99.99% similarity.
+
+Scaling deduplication to 115,296 manifestations meant confronting that problem systematically. Literary deduplication is trickier than it looks at first glance. The same novel shows up across Gutenberg, ELTeC, Wikisource, and Chawton House with modernized punctuation or different editorial apparatus. Project Gutenberg itself has multiple catalog IDs for separate proofreadings, split multi-volume uploads sitting next to complete editions, missing author attributions, and transatlantic UK vs. US re-titlings of the exact same novel. Cross-language translations and ligatures (like /The Æneids of Virgil/ vs. Latin /Aeneid/) trip up naive title matching. On the flip side, aggressive merging risks collapsing distinct books together, like Vol. 1 and Vol. 2 of a multi-volume work, synoptic biblical texts, or an omnibus volume that happens to contain a standalone novella.
+
+Corpus-DB v2 handles this with a five-tier alignment and auditing pipeline (documented in detail in [[https://github.com/JonathanReeve/corpus-db/blob/main/docs/deduplication-and-work-merging.md][=docs/deduplication-and-work-merging.md=]]).
+
+** Ingestion-Time Alignment
+
+When a TEI P5 archive is ingested into a snapshot, an in-memory four-tier =WorkAligner= tries to match each incoming manifestation to an existing canonical Work before minting a new one:
+
+| Tier | Signal | Mechanism |
+|------+--------+-----------|
+| 1 | Wikidata QID | Exact match on canonical Work QID (filtering out edition-level QIDs) |
+| 2 | Author + Title | NFKD diacritic folding, ligature expansion, subtitle stripping, surname match |
+| 3 | 64-Hash MinHash LSH | 5-word shingle MinHash Jaccard similarity over cleaned =bodymatter= |
+| 4 | Unique Title | Exact normalized title when unambiguous across the snapshot |
+
+In practice, this catches most cross-archive matches cleanly. When I ingested 1,785 English Wikisource TEI works, 1,070 aligned onto existing canonical Works (271 by Wikidata QID, 700 by author and title, 82 by MinHash LSH, and 17 by unique title), automatically promoting complete =gold_tei= editions like John Richardson's 1832 novel /Wacousta/ over fragmented four-volume Gutenberg uploads. Similarly, backfilling placeholder ECCO and Evans headers from Oxford's OAI-PMH feed allowed 714 duplicate stubs to merge into their canonical Works.
+
+** Neural Embeddings and MinHash Auditing
+
+To catch what bibliographic alignment misses, I compute long-context neural embeddings over cleaned =bodymatter= for 63,317 canonical Works using =Qwen/Qwen3-Embedding-0.6B= (1024-dimensional unit vectors). With chunked upper-triangular BLAS matrix multiplication, an exact all-pairs cosine similarity scan across roughly 2.0 billion Work pairs finishes in 27 seconds.
+
+Auditing all 47,121 pairs with cosine similarity ≥ 0.96 turned up a useful cautionary finding: even at =cos_sim ≥ 0.99=, neural embeddings alone produce roughly 28% false positives if you merge them blindly. Here's what actually shows up above 0.99 cosine similarity:
+
+- *Multi-volume siblings:* /The Moths of the British Isles/ Vol. 1 vs. Vol. 2 (=pg:41782= vs. =pg:41920=) scores =cos_sim = 0.9942=, yet has a MinHash Jaccard of only 0.02.
+- *Synoptic and parallel texts:* The Gospel of Luke vs. the Gospel of Mark (=pg:12502= vs. =pg:12501=) hits =cos_sim = 0.9900= with MinHash = 0.02.
+- *Anthology containment:* Balzac's /Parisians in the Country/ (74k words) contains the novella /L'illustre Gaudissart/ (13k words) at =cos_sim = 0.9999=, MinHash = 0.20, a 5.7× word-count ratio between distinct bibliographic units.
+- *Upstream catalog collisions:* Two completely unrelated Project Gutenberg IDs (=pg:77080= /Collected writings of Clarence Flynn/ and =pg:77077= /The Russian road to China/, both exactly 89,999 words) scored =cos_sim = 1.0000= and =MinHash = 1.00= because of an upstream PG file collision, which our author/title guardrail flagged instead of silently merging.
+
+By combining neural cosine similarity, 64-hash MinHash Jaccard, word-count ratios, and bibliographic invariants (never merging two distinct canonical Wikidata QIDs or multi-volume siblings), this Tier 5 audit safely merged 196 duplicate loser Works into 191 surviving canonical Works without data loss, catching cases that title matching could never see:
+
+- *Transatlantic UK vs. US re-titlings:* Anthony Hope's /Beaumaroy Home from the Wars/ (=pg:39547=) → /The Secret of the Tower/ (=pg:10057=, =cos = 0.9963, mh = 0.92=); Sax Rohmer's /The Return of Dr. Fu-Manchu/ (=pg:1183=) → /The Devil Doctor/ (=pg:19142=, =cos = 0.9946, mh = 0.91=); G. A. Henty's /The Boy Knight/ (=pg:13354=) → /Winning His Spurs/ (=pg:12308=, =cos = 0.9943, mh = 0.91=); Irvin S. Cobb's /The Red Glutton/ (=pg:61177=) → /Paths of Glory/ (=pg:10798=, =cos = 0.9976, mh = 0.86=).
+- *Cross-language translations missed by ligatures or aliases:* Virgil's /The Æneids of Virgil/ (=pg:29358=, =pg:73488=) → =wd:Q60220= (/Aeneid/, =cos = 0.9780=); /The Arabian Nights Entertainments/ (=pg:5668=) → =wd:Q8258= (/One Thousand and One Nights/, =cos = 0.9778=).
+- *Revised editions and missing-author rescues:* Alfred de Musset's /The Confession of a Child of the Century/ (=pg:9869= → =pg:3942=, =cos = 0.9944, mh = 0.52=); William Wells Brown's /The Anti-Slavery Harp/ (=pg:58414= → =pg:10448=, recovering the missing author attribution).
+
+* Pre-Computed Analysis Layers
+
+Once texts are clean, segmented, enriched, and deduplicated, it seems wasteful for every scholar and student to re-run the same expensive NLP pipelines over the same novels. Corpus-DB v2 therefore ships three pre-computed analysis layers alongside the texts:
+
+- *Full-Pipeline SpaCy Annotations:* Across 15,660+ works (1.60B tokens, 56.9M named entities), texts are parsed with =en_core_web_lg= and stored as content-addressed Apache Parquet tables that preserve byte-exact character offsets back to each chapter and division. You can fetch any work or single chapter on demand as Universal Dependencies CoNLL-U (=/api/v1/works/{id}/conllu=), Named Entities JSON/CSV (=/entities=), JSON tokens, or raw Parquet. This is also how [[https://macro-etym.org][=macro-etym=]] runs =corpus-batch= over the Corpus-DB novel catalog in a few minutes without running SpaCy again.
+- *Semantic Embeddings and Literary Maps:* The 63,317+ =Qwen3-Embedding-0.6B= vectors are indexed into a compact 256-dim int8 binary index (=CDBE=) for sub-millisecond k-NN semantic neighbor lookups on every work page, and projected with both UMAP (local clusters) and PaCMAP (global topology) into interactive 2D literary maps at [[https://corpus-db.org/map][corpus-db.org/map]] for subcorpora like English Novels, British Novels, Women Novelists, Gothic & Sci-Fi, Detective & Mystery, and Shakespeare.
+- *SpaCy-Native Stylometry:* Reusing the SpaCy Parquet token tables across 15,286 works and 364,445 chapters with no re-tokenization, Corpus-DB computes POS-disambiguated most-frequent-word profiles verified to machine precision (< 10^{-14}) against R's =stylo 0.7.71= ([[https://github.com/JonathanReeve/corpus-db/blob/main/docs/stylometry-findings.md][=docs/stylometry-findings.md=]]). Every work page displays Stylistic Neighbors (Cosine / Würzburg Delta) right next to Semantic Neighbors (=Qwen3=). In a 14,460-novel residualization experiment inspired by Maria Levchenko (2026), POS-disambiguated Cosine Delta reached 97.8% 30-author attribution accuracy—and pure syntax (332 POS-bigram and dependency features with no lexical words at all) hit 95.1%—compared with 66.5% for raw =Qwen3= embeddings. The two signals complement each other nicely: subtracting stylometry from =Qwen3= (which explains 35.4% of embedding variance) strips away authorial voice to surface topic-only neighbors, linking Mary Shelley's /Frankenstein/ directly to H. G. Wells's /The Island of Dr. Moreau/.
+
+* Running an Open Archive in 2026
+
+Hosting an open literary text API in 2026 is a very different experience from hosting one in 2017. Unthrottled AI training scrapers will happily hammer every endpoint on a public humanities server until it falls over.
+
+Corpus-DB v2 runs on NixOS behind Caddy, CrowdSec, and Anubis proof-of-work challenges for HTML routes, with immutable SHA-256-verified snapshots that reload with zero downtime via =SIGHUP= (=ArcSwap=). More importantly, I've split access cleanly along scholarly lines: all metadata browsing, facets, [[https://corpus-db.org/stats][corpus statistics]], [[https://corpus-db.org/map][interactive literary maps]], and KWIC concordance search are open to everyone, while bulk full-text downloads, raw TEI XML, CoNLL-U annotations, Parquet exports, and live [[https://corpus-db.org/sparql][SPARQL]] queries use free ORCID or GitHub researcher API keys backed by a non-LLM research pledge and generous daily budgets.
+
+The goal is still the same one I wrote about in 2017, just on a much sturdier foundation: making open literary archives clean, structured, richly linked, and scriptable, so computational literary scholars can spend less time wrangling boilerplate and more time asking interesting questions about literature. You can explore the catalog at [[https://corpus-db.org][corpus-db.org]], check out the [[https://corpus-db.org/stats][stats page]], and browse the code on [[https://github.com/JonathanReeve/corpus-db][GitHub]].
+
+If you try out Corpus-DB, spot a weird duplicate, or have ideas for new datasets or features, I'd love to hear from you. Feel free to open an issue on GitHub, or leave comments and annotations right here using the Hypothes.is sidebar to the right.
