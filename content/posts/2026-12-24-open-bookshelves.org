@@ -1,0 +1,89 @@
+#+TITLE: Open Bookshelves: Mapping Literary Connections in RDF
+#+DATE: 2026-12-24
+#+KEYWORDS: rdf; linked data; tei; intertextuality; books; python; rust
+#+DRAFT: true
+
+Since around 2017, I've been dreaming of building a linked open data graph of books—not just a flat catalog of titles and authors, but a graph of how books connect to one another. Literature already has its own living recommendation engine. Characters read and argue over books inside novels; writers recommend favorite works in letters, interviews, and essays; critics trace lineages across centuries; and historical library catalogs record what actually sat on an author's shelves.
+
+I've finally started building it. The project is called [[https://open-bookshelves.org][Open Bookshelves]] (source code on [[https://github.com/JonathanReeve/bookshelves][GitHub]]), and it sits alongside my sibling projects [[https://corpus-db.org][Corpus-DB]] and [[https://open-editions.org][Open Editions]]. It's still early days—at the moment, the store holds 62 RDF graphs, 10,833 intertextual and library relations, and 189,298 triples—and I'm ingesting new datasets all the time. Even at this modest scale, though, it's already fun to wander around in, and the really interesting part to me is the stack of technologies underneath it and how they fit together.
+
+Here, for instance, is the interactive Explorer centered on John Milton's [[https://open-bookshelves.org/explorer?node=Paradise_Lost][/Paradise Lost/]]:
+
+#+CAPTION: The Open Bookshelves Explorer centered on /Paradise Lost/, showing 8 of 33 connections across intertextuality, influence, and literary criticism.
+[[../../../images/bookshelves/paradise-lost-explorer.png]]
+
+In the center sits /Paradise Lost/ (1667), and arrayed around it are eight of its 33 current connections: Mary Shelley reworking it in /Frankenstein/, George Eliot citing Milton six times across /Middlemarch/, W. H. Auden comparing Tolkien's /The Lord of the Rings/ to it, and Milton's own debts to Homer's /Iliad/, Virgil's /Aeneid/, Spenser's /The Faerie Queene/, Shakespeare, and Marlowe. Clicking any of those edge cards expands the verbatim quotation and its source citation; clicking any surrounding book recenters the graph on that book so you can keep hopping through literary history. Across the top, scope filters let you isolate a single slice of the graph—just intertextual references inside novels, just historical writers' libraries, just literary criticism, or all 62 sources combined.
+
+* Why RDF?
+
+Algorithmic "customers also bought" recommendations flatten literary history into co-purchase statistics, and even curated reading lists on blogs usually strip away context until all you have left is a bare title. A few years ago, I experimented with [[/2021/05/notetaking-in-semantic-triples/][writing my own Org-roam notes as semantic triples]] so I could link authors, texts, and Wikidata IDs together. Open Bookshelves takes that same Linked Open Data idea and builds a proper bibliographic graph around it.
+
+The main advantage of RDF here is that you don't have to lump every relationship into a vague "related to" edge. Not every link between a writer and a book is a recommendation. Owning a volume in a personal library—like James Joyce's Trieste shelves, Virginia Woolf's books at Monks House, Thomas Jefferson's 1815 Monticello catalog, or the 1818 Godmersham Park library used by Jane Austen—tells you a great deal about a writer's intellectual milieu, but ownership is not endorsement. Similarly, a writer might reread a book obsessively (Samuel Beckett crying his way through a fourth reread of /Effi Briest/), put it on an unread to-read list (like Henry Miller's Appendix II in /The Books in My Life/), critique it harshly (T. S. Eliot calling /Hamlet/ "most certainly an artistic failure"), or simply be compared to another writer in a reference work.
+
+To keep those distinctions straight, Open Bookshelves combines several established humanities and semantic-web vocabularies:
+
+- *INTRO (=intro:INT31_IntertextualRelation=):* Reified intertextual nodes linking a referring entity (=intro:R13_hasReferringEntity=) to a referred-to entity (=intro:R12_hasReferredToEntity=), which lets every edge carry its own verbatim quote (=bs:quote=), chapter context, and brief explanation.
+- *CiTO (=cito:citesAsRecommendedReading=, =cito:critiques=):* Explicit recommendations, endorsements, and critical assessments.
+- *Schema.org and CIDOC-CRM (=schema:owns=, =crm:P51_has_former_or_current_owner=):* Historical library ownership, kept strictly separate from recommendations.
+- *PROV-O (=prov:hadPrimarySource=, =prov:wasDerivedFrom=):* Provenance tracking so every edge points back to a primary book, letter, catalog, or TEI edition rather than just a secondary web list.
+
+In Turtle syntax, a single intertextual link—say, Mr. Collins declining to read novels in /Pride and Prejudice/ and picking up James Fordyce's /Sermons to Young Women/ instead—looks like this:
+
+#+begin_src turtle
+bs:corpus_db_tei_007 a intro:INT31_IntertextualRelation ;
+    bs:chapter "TEI XML (pride-and-prejudice-1817.xml)"@en ;
+    bs:provenanceCitation "Jane Austen, Pride and Prejudice (1813) — Corpus-DB Annotated TEI P5 Edition"@en ;
+    bs:quote "…read novels. Kitty stared at him, and Lydia exclaimed.—Other books were produced, and after some deliberation he chose Fordyce's Sermons. Lydia gaped as he opened the volume…"@en ;
+    bs:relationType "reads" ;
+    prov:wasDerivedFrom dbr:Pride_and_Prejudice ;
+    intro:R12_hasReferredToEntity dbr:Sermons_to_Young_Women ;
+    intro:R13_hasReferringEntity dbr:Pride_and_Prejudice .
+#+end_src
+
+Because the relation itself is a first-class RDF node rather than a bare triple, it can hold the exact passage, the chapter, the kind of reading act, and the source edition—all queryable via SPARQL.
+
+* From TEI Texts to the Graph
+
+One of the pieces I'm most excited about is feeding TEI P5 XML editions directly into the graph. In a well-encoded TEI novel, book-to-book relationships can be marked up right inside the text itself, whether they are explicit or implicit.
+
+An explicit mention—a character naming or reading a book aloud—is tagged with a =<title>= element anchored to a Wikidata URI, as when Captain Benwick and Anne Elliot debate Walter Scott and Lord Byron in /Persuasion/:
+
+#+begin_src xml
+<title type="poem" ref="https://www.wikidata.org/wiki/Q3849689">Marmion</title>
+#+end_src
+
+Implicit connections work just as cleanly. In Oscar Wilde's /The Picture of Dorian Gray/, the decadent "yellow book" that Lord Henry sends Dorian is never named outright in the novel, though literary historians have long tied it to Joris-Karl Huysmans's /À rebours/. In TEI, we can link that exact phrase to its Wikidata entity without altering a letter of Wilde's text:
+
+#+begin_src xml
+<title type="book" ref="https://www.wikidata.org/wiki/Q249218">yellow book</title>
+#+end_src
+
+And when Clarissa Dalloway silently recalls an unattributed line from Shakespeare's /Cymbeline/ in Virginia Woolf's /Mrs. Dalloway/, a =<quote>= tag captures the allusion directly:
+
+#+begin_src xml
+<quote source="https://www.wikidata.org/wiki/Q637959">Fear no more the heat o' the sun</quote>
+#+end_src
+
+Once those annotations are in the XML—drawing from my [[https://open-editions.org][Open Editions]] TEI corpora (such as Joyce's /Ulysses/, including Leopold Bloom's bookshelf in "Ithaca" and the Shakespeare debates in "Scylla and Charybdis") as well as annotated editions from [[https://corpus-db.org][Corpus-DB]]—a parser walks each TEI document, extracts the surrounding =<p>= element verbatim, resolves the Wikidata QIDs to canonical URIs, and emits a Turtle graph. That graph then merges seamlessly into the same triplestore as Henry Miller's /The Books in My Life/, Erich Auerbach's /Mimesis/, /The Norton Anthology of English Literature/, and Thomas Jefferson's library catalog.
+
+* Entity Resolution, Libroj, and Oxigraph
+
+The hard, unglamorous work behind any literary knowledge graph is entity reconciliation. A 19th-century novel might refer to "Fordyce's Sermons," a French critic might cite /L'Éducation sentimentale/, and a 1950s book list might name "Flaubert's Sentimental Education." If those strings don't land on the same URI, the graph falls apart into disconnected islands.
+
+To keep entities converging cleanly, the ingestion parsers run through a cache-backed batched entity resolver that queries Wikipedia, Wikidata, and Open Library (batching up to 40 titles per request and filtering out films, TV series, albums, and disambiguation pages so a book mention doesn't accidentally link to a movie adaptation). Canonical works resolve to DBpedia and Wikidata URIs so mentions across languages and centuries meet at the same node.
+
+Under the hood, the whole graph runs on [[https://github.com/JonathanReeve/libroj][Libroj]] (Esperanto for "books"), a companion Python metadata engine I built around Oxigraph, an embedded RDF triplestore written in Rust with full SPARQL 1.1 support. Every ingested dataset—all 62 =.ttl= files—lives in Git as plain text and loads into its own named graph inside Oxigraph. When I add a new source or fix a parser, a single command (=open-bookshelves build-store=) deterministically rebuilds and compacts the Oxigraph store from scratch.
+
+In production at [[https://open-bookshelves.org][open-bookshelves.org]], the server runs in strict read-only mode (=Store.read_only()=), packaged with Nix Flakes and =uv2nix=, and co-hosted on the same NixOS VPS as [[https://corpus-db.org][corpus-db.org]] and [[https://macro-etym.org][macro-etym.org]] behind Caddy and CrowdSec via =deploy-rs=. Because the compacted store is read-only and small (~450 MB on disk, including cached book covers), startup takes less than a second and the systemd service runs with no disk writes at all.
+
+* Designing the Radial Explorer
+
+Anyone who has tried to visualize a large RDF graph with a standard force-directed hairball knows how quickly it becomes unreadable. For Open Bookshelves, I went the opposite direction: a fixed 9-node compass layout showing one focal book in the center and eight neighbors around it, with a "Browse all" drawer when a node has more connections (like /Paradise Lost/'s 33).
+
+To keep the eight visible slots interesting, the backend ranks neighboring connections by predicate rarity and scholarly richness rather than raw link count. A verbatim intertextual quotation from a novel or a critic's specific comparison floats to the top ahead of generic anthology inclusions or bare bibliographic metadata. Alongside the Explorer, there's also a [[https://open-bookshelves.org/works][Works]] section with longer intertextual dossiers for landmark books (/Ulysses/, /Middlemarch/, /Moby-Dick/, /Frankenstein/, /Northanger Abbey/, and others), and a live [[https://open-bookshelves.org/sources][Sources]] page tracking every ingested graph and the roadmap of datasets I plan to add next.
+
+* What's Next
+
+Right now Open Bookshelves is still small—62 graphs is a drop in the bucket compared to literary history—but the plumbing is finally in place, which means adding a new TEI edition, a writer's personal library catalog, or a book of criticism is mostly a matter of writing a clean parser and rebuilding the store. I'm especially interested in scaling up semi-automated TEI book-mention tagging across more of the Corpus-DB catalog so that scenes of reading across hundreds of novels can join the graph.
+
+Go poke around at [[https://open-bookshelves.org][open-bookshelves.org]], try jumping from [[https://open-bookshelves.org/explorer?node=Paradise_Lost][/Paradise Lost/]] to /Frankenstein/ or /Middlemarch/, and check out the [[https://open-bookshelves.org/sources][Sources page]] to see what's in the store so far. If you spot a bad entity match, have a favorite dataset or personal library catalog I should ingest, or have thoughts on the ontology design, I'd love to hear from you—feel free to leave comments and annotations using the Hypothes.is sidebar to the right.
