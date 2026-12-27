@@ -102,6 +102,90 @@ pageStyle = do
   ".chip" ? do
     margin (rem 0.1) (rem 0.3) (rem 0.1) (rem 0.3)
     backgroundColor "#5755dd42"
+  ".draft-chip" ? do
+    backgroundColor "#b45309"
+    color white
+    fontWeight bold
+    fontSize (rem 0.72)
+    letterSpacing (em 0.06)
+  ".draft-banner" ? do
+    backgroundColor "#fef3c7"
+    borderLeft (px 4) solid "#d97706"
+    color "#78350f"
+    sym2 padding (em 0.75) (em 1)
+    sym2 margin (em 1) nil
+    borderRadius (px 4) (px 4) (px 4) (px 4)
+    p ? marginBottom nil
+  ".info-box" ? do
+    backgroundColor "#eef2ff"
+    borderLeft (px 4) solid myBlue
+    color "#1e293b"
+    fontSize (em 0.92)
+    sym2 padding (em 0.85) (em 1.1)
+    sym2 margin (em 1.2) nil
+    borderRadius (px 4) (px 4) (px 4) (px 4)
+    p ? marginBottom nil
+  "figure.interactive-chart" ? do
+    backgroundColor white
+    border (px 1) solid "#e2e8f0"
+    borderRadius (px 8) (px 8) (px 8) (px 8)
+    sym padding (em 0.9)
+    sym2 margin (em 1.8) nil
+    textAlign (alignSide sideLeft)
+    figcaption ? do
+      marginTop (em 0.75)
+      fontSize (em 0.85)
+      color "#475569"
+      textAlign (alignSide sideLeft)
+  ".plotly-chart" ? do
+    width (pct 100)
+    minHeight (px 460)
+    fontSize (px 13)
+    lineHeight (unitless 1.4)
+    ".svg-container" ? position relative
+    ".main-svg" ? do
+      position absolute
+      top nil
+      left nil
+      key "pointer-events" ("none" :: Text)
+    ".main-svg .draglayer" ? key "pointer-events" ("all" :: Text)
+    ".main-svg .legend" ? key "pointer-events" ("all" :: Text)
+    ".main-svg .updatemenu-container" ? key "pointer-events" ("all" :: Text)
+    ".modebar-container" ? do
+      position absolute
+      top nil
+      right nil
+      width (pct 100)
+      key "pointer-events" ("none" :: Text)
+    ".modebar" ? do
+      position absolute
+      top (px 2)
+      right (px 2)
+      key "pointer-events" ("all" :: Text)
+    ".modebar-group" ? do
+      display inlineBlock
+      key "padding-left" ("6px" :: Text)
+    ".modebar-btn" ? do
+      display inlineBlock
+      cursor pointer
+      sym padding (px 3)
+  ".chart-loading" ? do
+    color "#64748b"
+    fontStyle italic
+    textAlign center
+    sym2 padding (em 3) nil
+  article ? table ? do
+    width (pct 100)
+    borderCollapse collapse
+    sym2 margin (em 1.5) nil
+    fontSize (em 0.85)
+    th <> td ? do
+      borderBottom (px 1) solid "#e2e8f0"
+      sym2 padding (em 0.45) (em 0.65)
+      textAlign (alignSide sideLeft)
+    th ? do
+      borderBottom (px 2) solid myBlue
+      fontWeight bold
   footer ? do
     backgroundColor myBlue
     color myLightgray

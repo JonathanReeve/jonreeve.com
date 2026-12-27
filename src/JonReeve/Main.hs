@@ -43,11 +43,22 @@ parseJekyllFilename fn =
     _ ->
       error "Malformed filename"
 
--- | Convert the posts we've read into Post types that can be read
+-- | Check whether a parsed Pandoc post is a draft.
+isDraftPost :: Pandoc -> Bool
+isDraftPost doc =
+  Pandoc.isDraftDoc doc || any ((== "draft") . T.toLower) (tags (getMeta doc))
+
+publishedPosts :: Model -> Map BlogPostR (FilePath, Pandoc)
+publishedPosts = Map.filter (not . isDraftPost . snd) . modelPosts
+
+draftPosts :: Model -> Map BlogPostR (FilePath, Pandoc)
+draftPosts = Map.filter (isDraftPost . snd) . modelPosts
+
+-- | Convert the published posts we've read into Post types that can be read
 -- by the RSS/Atom module.
 toPosts :: Prism' FilePath SR -> Model -> [RSS.Post]
 toPosts rp model =
-  flip fmap (Map.toList $ modelPosts model) $ \(br, (_, doc)) ->
+  flip fmap (Map.toList $ publishedPosts model) $ \(br, (_, doc)) ->
     let r = R_BlogPost br
      in toPost r doc
   where
@@ -72,13 +83,15 @@ renderPage :: Prism' FilePath SR -> R -> Model -> Html ()
 renderPage rp route val = html_ [lang_ "en"] $ do
   head_ $ do
     meta_ [httpEquiv_ "Content-Type", content_ "text/html; charset=utf-8"]
+    when isNoIndexRoute $
+      meta_ [name_ "robots", content_ "noindex, nofollow"]
     title_ routeTitle
     base_ [href_ "/"]
     mapM_
       stylesheet
       [ "/assets/css/spectre.min.css",
-        "//fonts.googleapis.com/css?family=Montserrat|Raleway",
-        "//cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/styles/default.min.css"
+        "https://fonts.googleapis.com/css?family=Montserrat|Raleway",
+        "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/styles/default.min.css"
       ]
     link_ [rel_ "icon", href_ "/images/favicon.svg", sizes_ "any", type_ "image/svg+xml"]
     -- <link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
@@ -112,16 +125,32 @@ renderPage rp route val = html_ [lang_ "en"] $ do
         script_
           [ makeAttribute "data-goatcounter" "https://jonreeve.goatcounter.com/count",
             async_ T.empty,
-            src_ "//gc.zgo.at/count.js"
+            src_ "https://gc.zgo.at/count.js"
           ]
           T.empty
         script_ [src_ "/assets/js/jquery-3.5.1.min.js"] T.empty
         script_ [src_ "/assets/js/main.js"] T.empty
-        script_ [src_ "//cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/highlight.min.js"] T.empty
-        script_ [src_ "https://polyfill.io/v3/polyfill.min.js?features=es6"] T.empty
-        script_ [id_ "MathJax-script", async_ "", src_ "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"] T.empty
-        script_ [] ("hljs.initHighlightingOnLoad();" :: Html ())
+        script_ [src_ "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/highlight.min.js"] T.empty
+        script_
+          []
+          ( "if(!window.__mathjaxLoaded){window.__mathjaxLoaded=true;var s=document.createElement('script');s.id='MathJax-script';s.async=true;s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';s.onload=function(){s.remove();};document.head.appendChild(s);}else if(window.MathJax&&window.MathJax.typesetPromise){window.MathJax.typesetPromise();}" ::
+              Text
+          )
+        script_ [] ("if(window.hljs){hljs.initHighlightingOnLoad();}" :: Text)
+        when routeHasCharts $
+          script_ [src_ "/assets/js/charts.js"] T.empty
   where
+    isNoIndexRoute :: Bool
+    isNoIndexRoute = case route of
+      R_Drafts -> True
+      R_BlogPost k -> maybe False (isDraftPost . snd) $ modelLookup k val
+      _ -> False
+
+    routeHasCharts :: Bool
+    routeHasCharts = case route of
+      R_BlogPost k -> maybe False (Pandoc.hasCharts . snd) $ modelLookup k val
+      _ -> False
+
     navItem :: SR -> Html () -> Html ()
     navItem r label = li_ [class_ "nav-item"] $ a_ [href_ url] label
       where
@@ -132,6 +161,7 @@ renderPage rp route val = html_ [lang_ "en"] $ do
       R_Index -> "Posts"
       R_Tags -> "Tags"
       R_CV -> "CV"
+      R_Drafts -> "Drafts"
       R_BlogPost k ->
         toHtml $ title $ maybe (error "missing!") (getMeta . snd) $ modelLookup k val
     content :: Html ()
@@ -146,7 +176,7 @@ renderPage rp route val = html_ [lang_ "en"] $ do
             img_ [src_ "assets/images/equal.svg"]
             img_ [src_ "assets/images/noun_education_1909997.svg"]
         main_ [class_ "container"] $
-          forM_ (List.reverse $ Map.toList $ modelPosts val) $ \(r, (_, src)) -> do
+          forM_ (List.reverse $ Map.toList $ publishedPosts val) $ \(r, (_, src)) -> do
             section_ [id_ "postList"] $ do
               li_ [class_ "post"] $ do
                 let meta = getMeta src
@@ -162,10 +192,10 @@ renderPage rp route val = html_ [lang_ "en"] $ do
           mkTag tag = a_ [class_ "chip", rel_ "tag", href_ ("/tags/#" <> tag)] $ toHtml tag
       R_Tags -> do
         h1_ routeTitle
-        let rposts = Map.toList $ modelPosts val
-            tags = groupByTag $ fmap (fmap snd) rposts
+        let rposts = Map.toList $ publishedPosts val
+            tagMap = groupByTag $ fmap (fmap snd) rposts
         div_ $
-          forM_ (sortOn (T.toLower . fst) $ Map.toList tags) $ \(tag, rs) -> do
+          forM_ (sortOn (T.toLower . fst) $ Map.toList tagMap) $ \(tag, rs) -> do
             a_ [id_ tag] mempty
             h2_ $ toHtml tag
             ul_ $
@@ -173,6 +203,22 @@ renderPage rp route val = html_ [lang_ "en"] $ do
                 li_ [class_ "pages"] $ do
                   let meta = getMeta src
                   b_ $ a_ [href_ (Ema.routeUrl rp $ SR_Html $ R_BlogPost r)] $ toHtml $ title meta
+      R_Drafts -> do
+        h1_ "Draft Posts"
+        aside_ [class_ "draft-banner"] $
+          p_ [] "Unpublished drafts for review and revision. These posts are excluded from the main index, tags page, and RSS feed."
+        main_ [class_ "container"] $
+          forM_ (List.reverse $ Map.toList $ draftPosts val) $ \(r, (_, src)) -> do
+            section_ [id_ "postList"] $ do
+              li_ [class_ "post"] $ do
+                let meta = getMeta src
+                div_ [] $ do
+                  h2_ [class_ "postTitle"] $ do
+                    span_ [class_ "chip draft-chip"] "DRAFT"
+                    " "
+                    a_ [href_ (Ema.routeUrl rp $ SR_Html $ R_BlogPost r)] $ toHtml $ title meta
+                  p_ [class_ "meta"] $ do
+                    span_ [class_ "date"] $ toHtml $ T.concat ["(", date meta, ")"]
       R_CV -> do
         main_ [class_ "container"] $ do
           h1_ "Curriculum Vitae"
@@ -185,11 +231,22 @@ renderPage rp route val = html_ [lang_ "en"] $ do
             Nothing -> error "missing"
             Just (fp, doc) -> do
               let (y, m, d, _) = parseJekyllFilename fp
+              when (isDraftPost doc) $
+                aside_ [class_ "draft-banner"] $ do
+                  span_ [class_ "chip draft-chip"] "DRAFT"
+                  " This post is an unpublished draft and has not yet been reviewed or finalized."
               p_ [fmt|Posted {y}-{m}-{d}|]
               Pandoc.render doc
-        hr_ []
-        p_ [] "I welcome your comments and annotations in the Hypothes.is sidebar to the right. →"
-        script_ [src_ "https://hypothes.is/embed.js"] T.empty
+        case modelLookup srcPath val of
+          Just (_, doc) | not (isDraftPost doc) -> do
+            hr_ []
+            p_ [] "I welcome your comments and annotations in the Hypothes.is sidebar to the right. →"
+            script_
+              []
+              ( "if(!window.__hypothesisLoaded){window.__hypothesisLoaded=true;var h=document.createElement('script');h.async=true;h.src='https://hypothes.is/embed.js';h.onload=function(){h.remove();};document.head.appendChild(h);}" ::
+                  Text
+              )
+          _ -> mempty
 
 groupByTag :: Foldable t => t (a, Pandoc) -> Map Text [(a, Pandoc)]
 groupByTag as =

@@ -73,6 +73,7 @@ data R
   = R_Index
   | R_Tags
   | R_CV
+  | R_Drafts
   | R_BlogPost BlogPostR
   deriving stock (Eq, Show, Generic)
 
@@ -85,6 +86,7 @@ deriveIsRoute
          '[ FileRoute "index.html",
             FileRoute "tags.html",
             FileRoute "cv/index.html",
+            FileRoute "drafts/index.html",
             BlogPostR
           ]
      ]

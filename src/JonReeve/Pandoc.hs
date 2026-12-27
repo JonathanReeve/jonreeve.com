@@ -19,6 +19,8 @@ module JonReeve.Pandoc
 
     -- * Extracting information
     extractMeta,
+    isDraftDoc,
+    hasCharts,
     getH1,
     getToC,
     getFirstImg,
@@ -32,11 +34,15 @@ where
 import Control.Monad.Except (MonadError, liftEither, runExcept)
 import Data.Aeson
 import Data.Text (isInfixOf, splitOn)
-import Lucid (HtmlT, toHtmlRaw)
+import Data.Text qualified as T
+import Data.Text.Lazy qualified as LT
+import Lucid (HtmlT, aside_, class_, div_, figcaption_, figure_, p_, renderText, toHtmlRaw)
+import Lucid.Base (makeAttribute)
 import Relude
 import Text.Pandoc
 import Text.Pandoc.Readers qualified
-import Text.Pandoc.Walk (query)
+import Text.Pandoc.Shared (stringify)
+import Text.Pandoc.Walk (query, walk)
 import Text.Pandoc.Writers.Shared (toTableOfContents)
 
 -- | Pure version of `parse`
@@ -68,7 +74,90 @@ render doc =
   either error id $
     first show $
       runExcept $ do
-        runPure' $ toHtmlRaw <$> writeHtml5String writerSettings doc
+        runPure' $ toHtmlRaw <$> writeHtml5String writerSettings (expandCustomBlocks doc)
+
+-- | Check whether a Pandoc document is marked as a draft via Org directive
+-- (@#+DRAFT: true@) or YAML metadata (@draft: true@).
+isDraftDoc :: Pandoc -> Bool
+isDraftDoc (Pandoc meta bs) =
+  metaDraft || orgDirectiveDraft
+  where
+    metaDraft = case lookupMeta "draft" meta of
+      Just (MetaBool True) -> True
+      Just (MetaString s) -> isTruthy s
+      Just (MetaInlines is) -> isTruthy (stringify is)
+      _ -> False
+    orgDirectiveDraft =
+      getAny $
+        flip query bs $ \case
+          RawBlock (Format "org") raw ->
+            Any $ any isDraftLine (T.lines raw)
+          _ -> Any False
+    isDraftLine line =
+      case T.stripPrefix "#+draft:" (T.toLower (T.strip line)) of
+        Just rest -> isTruthy rest
+        Nothing -> False
+    isTruthy s = T.toLower (T.strip s) `elem` ["true", "yes", "t", "1"]
+
+-- | Check whether a Pandoc document contains any @#+begin_chart@ blocks.
+hasCharts :: Pandoc -> Bool
+hasCharts (Pandoc _ bs) =
+  getAny $
+    flip query bs $ \case
+      Div (_, classes, _) _ -> Any ("chart" `elem` classes)
+      _ -> Any False
+
+-- | Expand custom Org blocks (@#+begin_chart@, @#+begin_infobox@) into
+-- Lucid-rendered semantic HTML elements.
+expandCustomBlocks :: Pandoc -> Pandoc
+expandCustomBlocks = walk transformBlock
+  where
+    transformBlock :: Block -> Block
+    transformBlock (Div (_, classes, _) (firstBlk : restBlks))
+      | "chart" `elem` classes =
+          let (chartUrl, captionBlks) = splitChartBlock firstBlk restBlks
+              figureHtml =
+                LT.toStrict $
+                  renderText $
+                    figure_ [class_ "interactive-chart"] $ do
+                      div_
+                        [ class_ "plotly-chart",
+                          makeAttribute "data-chart-src" chartUrl
+                        ]
+                        $ p_ [class_ "chart-loading"] "Loading interactive chart…"
+                      unless (null captionBlks) $
+                        figcaption_ [] $
+                          render (Pandoc mempty captionBlks)
+           in RawBlock (Format "html") figureHtml
+    transformBlock (Div (_, classes, _) innerBlks)
+      | "infobox" `elem` classes =
+          let boxHtml =
+                LT.toStrict $
+                  renderText $
+                    aside_ [class_ "info-box"] $
+                      render (Pandoc mempty innerBlks)
+           in RawBlock (Format "html") boxHtml
+    transformBlock b = b
+
+    splitChartBlock :: Block -> [Block] -> (Text, [Block])
+    splitChartBlock (Para inlines) restBlks =
+      let (urlInlines, afterBreak) = break isBreak inlines
+          capInlines = dropWhile isBreakOrSpace afterBreak
+          extraCap = [Para capInlines | not (null capInlines)]
+       in (T.strip (stringify urlInlines), extraCap <> restBlks)
+    splitChartBlock blk restBlks =
+      (T.strip (stringify blk), restBlks)
+
+    isBreak :: Inline -> Bool
+    isBreak SoftBreak = True
+    isBreak LineBreak = True
+    isBreak _ = False
+
+    isBreakOrSpace :: Inline -> Bool
+    isBreakOrSpace SoftBreak = True
+    isBreakOrSpace LineBreak = True
+    isBreakOrSpace Space = True
+    isBreakOrSpace _ = False
 
 -- | Extract the Pandoc metadata as JSON value
 extractMeta :: Pandoc -> Maybe (Either Text Value)
