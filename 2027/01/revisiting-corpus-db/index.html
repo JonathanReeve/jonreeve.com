@@ -1,0 +1,1016 @@
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="robots" content="noindex, nofollow"><title>Revisiting Corpus-DB: RDF Metadata, Multi-Source Enrichment, and Neural
+Deduplication
+</title><base href="/"><link rel="stylesheet" href="/assets/css/spectre.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat|Raleway"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/styles/default.min.css"><link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Jonathan Reeve: Computational Literary Analysis" href="/feed.xml"><style type="text/css">
+
+@media screen and (min-width: 1200px)
+{
+html
+{
+  font-size : 23px;
+}
+
+}
+@media screen and (min-width: 992px)
+{
+html
+{
+  font-size : 24px;
+}
+
+}
+@media screen and (min-width: 768px)
+{
+html
+{
+  font-size : 25px;
+}
+
+}
+@media screen and (min-width: 576px)
+{
+html
+{
+  font-size : 27px;
+}
+
+}
+body
+{
+  font-family : "Raleway", sans-serif;
+}
+
+body.has-docked-nav #main-header
+{
+  width    : 100%;
+  opacity  : 0.94999;
+  z-index  : 2;
+  position : fixed;
+}
+
+#headerWrapper
+{
+  background-color : #ffffff;
+  border-top       : 2px solid #494e8e;
+  border-bottom    : 2px solid #494e8e;
+}
+
+#headerWrapper header
+{
+  padding-top    : 0;
+  padding-bottom : 0;
+  padding-left   : 1em;
+  padding-right  : 2em;
+  min-height     : 4em;
+  margin         : auto auto auto auto;
+  max-width      : 65em;
+}
+
+#headerWrapper header .nav
+{
+  flex-direction : row;
+}
+
+#headerWrapper header .nav li
+{
+  margin-top : 0;
+}
+
+.container
+{
+  max-width : 55em;
+  padding   : 3em 3em 3em 3em;
+}
+
+.header
+{
+  margin-bottom : 2em;
+}
+
+li.pages
+{
+  list-style-type : none;
+  margin-top      : 1em;
+}
+
+h1,
+h2,
+h3,
+h4
+{
+  margin-top : 1em;
+}
+
+b
+{
+  font-size : 1.19999em;
+}
+
+main
+{
+  font-family : "Raleway", sans-serif;
+}
+
+main li
+{
+  list-style-position : outside;
+}
+
+.csl-entry
+{
+  margin-left : 2em;
+  text-indent : -2em;
+}
+
+figure
+{
+  text-align : center;
+}
+
+figure figcaption
+{
+  text-align : center;
+}
+
+figure img
+{
+  max-width : 80%;
+}
+
+
+article img
+{
+  max-width : 80%;
+}
+
+span.update p
+{
+  display : inline;
+}
+
+.chip
+{
+  margin           : 0.1rem 0.29999rem 0.1rem 0.29999rem;
+  background-color : rgba(87,85,221,0.2588);
+}
+
+.draft-chip
+{
+  background-color : #b45309;
+  color            : #ffffff;
+  font-weight      : bold;
+  font-size        : 0.71999rem;
+  letter-spacing   : 0.05999em;
+}
+
+.draft-banner
+{
+  background-color : #fef3c7;
+  border-left      : 4px solid #d97706;
+  color            : #78350f;
+  padding          : 0.75em 1em 0.75em 1em;
+  margin           : 1em 0 1em 0;
+  border-radius    : 4px 4px 4px 4px;
+}
+
+.draft-banner p
+{
+  margin-bottom : 0;
+}
+
+.info-box
+{
+  background-color : #eef2ff;
+  border-left      : 4px solid #494e8e;
+  color            : #1e293b;
+  font-size        : 0.92em;
+  padding          : 0.84999em 1.1em 0.84999em 1.1em;
+  margin           : 1.19999em 0 1.19999em 0;
+  border-radius    : 4px 4px 4px 4px;
+}
+
+.info-box p
+{
+  margin-bottom : 0;
+}
+
+figure.interactive-chart
+{
+  background-color : #ffffff;
+  border           : 1px solid #e2e8f0;
+  border-radius    : 8px 8px 8px 8px;
+  padding          : 0.9em 0.9em 0.9em 0.9em;
+  margin           : 1.8em 0 1.8em 0;
+  text-align       : left;
+}
+
+figure.interactive-chart figcaption
+{
+  margin-top : 0.75em;
+  font-size  : 0.84999em;
+  color      : #475569;
+  text-align : left;
+}
+
+.plotly-chart
+{
+  width       : 100%;
+  min-height  : 460px;
+  font-size   : 13px;
+  line-height : 1.39999;
+}
+
+.plotly-chart .svg-container
+{
+  position : relative;
+}
+
+.plotly-chart .main-svg
+{
+  position       : absolute;
+  top            : 0;
+  left           : 0;
+  pointer-events : none;
+}
+
+.plotly-chart .main-svg .draglayer
+{
+  pointer-events : all;
+}
+
+.plotly-chart .main-svg .legend
+{
+  pointer-events : all;
+}
+
+.plotly-chart .main-svg .updatemenu-container
+{
+  pointer-events : all;
+}
+
+.plotly-chart .modebar-container
+{
+  position       : absolute;
+  top            : 0;
+  right          : 0;
+  width          : 100%;
+  pointer-events : none;
+}
+
+.plotly-chart .modebar
+{
+  position       : absolute;
+  top            : 2px;
+  right          : 2px;
+  pointer-events : all;
+}
+
+.plotly-chart .modebar-group
+{
+  display      : inline-block;
+  padding-left : 6px;
+}
+
+.plotly-chart .modebar-btn
+{
+  display : inline-block;
+  cursor  : pointer;
+  padding : 3px 3px 3px 3px;
+}
+
+.chart-loading
+{
+  color      : #64748b;
+  font-style : italic;
+  text-align : center;
+  padding    : 3em 0 3em 0;
+}
+
+
+article table
+{
+  width           : 100%;
+  border-collapse : collapse;
+  margin          : 1.5em 0 1.5em 0;
+  font-size       : 0.84999em;
+}
+
+article table th,
+article table td
+{
+  border-bottom : 1px solid #e2e8f0;
+  padding       : 0.45em 0.65em 0.45em 0.65em;
+  text-align    : left;
+}
+
+article table th
+{
+  border-bottom : 2px solid #494e8e;
+  font-weight   : bold;
+}
+
+footer
+{
+  background-color : #494e8e;
+  color            : #fafafa;
+}
+
+footer a
+{
+  color : #ddddec;
+}
+
+footer a.icon img
+{
+  width : 3em;
+}
+
+footer .column
+{
+  display         : flex;
+  justify-content : center;
+  align-content   : center;
+}
+
+footer p
+{
+  margin-bottom : 0;
+}
+
+footer .icons
+{
+  color      : #fafafa;
+  font-size  : 2em;
+  display    : flex;
+  align-self : center;
+}
+
+footer .icons svg:hover
+{
+  opacity : 0.8;
+}
+
+@media screen and (min-width: 576px)
+{
+footer .icons
+{
+  flex-direction : column;
+}
+
+}
+@media screen and (min-width: 992px)
+{
+footer .icons
+{
+  flex-direction : row;
+}
+
+}
+section#greeting
+{
+  margin-top    : 4em;
+  margin-bottom : 2em;
+  font-size     : 2em;
+}
+
+section#greeting .icons
+{
+  display         : flex;
+  justify-content : space-between;
+}
+
+section#greeting .icons img
+{
+  height     : 4em;
+  margin-top : 2em;
+}
+
+
+section#postList li.post
+{
+  margin-top        : 5em;
+  list-style-type   : none;
+  scroll-margin-top : 1.5rem;
+}
+
+section#postList .postTitle
+{
+  font-size : 2em;
+}
+
+@media print
+{
+
+html
+{
+  font-size : 0.9rem;
+}
+
+button
+{
+  display : none;
+}
+
+#headerWrapper
+{
+  display : none;
+}
+
+footer
+{
+  display : none;
+}
+
+.container
+{
+  max-width : none;
+  padding   : 0em 0em 0em 0em;
+}
+
+table
+{
+  font-size : 0.8rem;
+}
+
+}
+
+/* Generated with Clay, http://fvisser.nl/clay */</style><style type="text/css">@page{margin: 3cm;}</style></head><body><div id="headerWrapper"><header class="navbar"><section class="navbar-section"><a class="navbar-brand" href>Jonathan Reeve: <span>Computational Literary Analysis</span></a></section><section class="navbar-section"><ul class="nav"><li class="nav-item"><a href="/#posts">posts</a></li><li class="nav-item"><a href="cv">cv</a></li><li class="nav-item"><a href="tags.html">tags</a></li><li class="nav-item"><a href="feed.xml">feed</a></li></ul></section></header></div><div class="container"><h1>Revisiting Corpus-DB: RDF Metadata, Multi-Source Enrichment, and Neural
+Deduplication
+</h1><article><aside class="draft-banner"><span class="chip draft-chip">DRAFT</span> This post is an unpublished draft and has not yet been reviewed or finalized.</aside><p>Posted 2027-01-01</p><p>Since most of my work as a graduate student involved analysis of
+large textual corpora, that meant that efficectively, most of my work
+involved data wrangling: cleaning texts, merging metadata,
+canonicalizing and deduplicating texts, and fact-checking everything
+along the way. Most of that was pretty messy: I wrote dozens of Jupyter
+notebooks and shell scripts to interface with open data sources like
+Open Library, and commercial book metadata APIs like Google Books and
+Goodreads. I downloaded books from Project Gutenberg, the Oxford Text
+Archive, and other sources, and tried to consolidate them all. At one
+point, I bought a hard drive on Amazon and sent it to the British
+Library, who sent it back to me filled with old books.</p>
+<p>Looking back, visiting David Mclure at the Stanford Literary Lab was
+a defining moment: he had been compiling SQLite databases for literary
+texts, and using them to power all kinds of experiments. I was in awe,
+and started putting texts into these databases, as well. Eventually I
+discovered that I wanted to share this collection with my colleagues and
+students, and so I made this thing I called Corpus-DB: a database for
+literary corpora. I wrote <a
+href="file:///2017/06/project-gutenberg-the-database/">a post
+introducing it as a a structured Project Gutenberg database for text
+mining</a>, followed a few months later by <a
+href="file:///2017/12/similar-documents-in-project-gutenberg/">an
+experiment in using SpaCy document vectors to find duplicates and
+similar books in the corpus</a>. But I mostly just wanted my students to
+be able to compile corpora for text analysis without spending half a
+semester stripping legal boilerplate from texts, and looking up
+publication dates one by one.</p>
+<p>Over the past year, I’ve revisited some of this corpus creation work,
+and rebuilt it as Corpus-DB v2 (hosted at <a
+href="https://corpus-db.org">corpus-db.org</a>, with the source code on
+<a href="https://github.com/JonathanReeve/corpus-db">GitHub</a>). What
+started as a thin wrapper around Project Gutenberg is now a
+multi-archive literary database, an RDF linked-data store, and a
+pre-computed computational analysis archive built in Rust, Python, and
+NixOS. There’s still a lot more work to be done, but I’ve managed to
+aggregate lots of editions into their works, clean and segment lots of
+texts, and enhance their metadata using a variety of sources, including
+finding dates of original publication for most of them.</p>
+<h1 id="corpus-statistics">Corpus Statistics</h1>
+<p>Before getting into the architecture, here is a snapshot of the live
+production release (<code class="verbatim">2026-12-12-pg-v3</code>) from
+<a href="https://corpus-db.org/stats">corpus-db.org/stats</a>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Live Count (<code class="verbatim">corpus-db.org/stats</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canonical Works</td>
+<td>106,968</td>
+</tr>
+<tr class="even">
+<td>Concrete Manifestations (across 65 sources)</td>
+<td>115,296</td>
+</tr>
+<tr class="odd">
+<td>Gold TEI P5 Scholarly Editions</td>
+<td>37,285 (825.0M indexed words)</td>
+</tr>
+<tr class="even">
+<td>Authors &amp; Agents</td>
+<td>36,170</td>
+</tr>
+<tr class="odd">
+<td>Total Indexed Words</td>
+<td>5,428,703,918 (~5.43 billion)</td>
+</tr>
+<tr class="even">
+<td>WEMI RDF Quads (Oxigraph)</td>
+<td>22,946,459 (~22.9M)</td>
+</tr>
+<tr class="odd">
+<td>Neural Text Embeddings (<code
+class="verbatim">Qwen3-Embedding-0.6B</code>)</td>
+<td>63,317+ canonical works</td>
+</tr>
+<tr class="even">
+<td>Full-Pipeline SpaCy Annotations (<code
+class="verbatim">en_core_web_lg</code>)</td>
+<td>15,660+ works (1.60B tokens, 56.9M named entities)</td>
+</tr>
+<tr class="odd">
+<td>POS-Disambiguated Stylometric Profiles</td>
+<td>15,286 works across 364,445 chapters</td>
+</tr>
+</tbody>
+</table>
+<p>A couple of interactive charts from the <a
+href="https://corpus-db.org/stats">stats page</a> give a good sense of
+the shape of the archive, including its historical blind spots.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/corpusdb-01-decades.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 1: Canonical works in Corpus-DB v2 by verified original
+publication decade (1600s–1930s), from <a
+href="https://corpus-db.org/stats">corpus-db.org/stats</a>. Notice the
+1790s peak (1,825 works from ECCO-TCP and Evans-TCP), the early
+nineteenth-century trough (396 works in the 1810s), and the surge to
+10,699 works in the 1910s.</p></figcaption></figure>
+<p>Looking at Figure 1, adding eighteenth-century TEI archives (ECCO-TCP
+and Evans-TCP) fills out the 1700s nicely, peaking at 1,825 works in the
+1790s. Then comes the classic 1800–1830 public-domain dip (634 works in
+the 1800s, 396 in the 1810s), before Victorian and Edwardian
+digitizations surge to 10,699 works in the 1910s right ahead of the US
+copyright cliff of the 1920s and 1930s. The distribution of publication
+dates is still a bit uneven, with some gaps in the record. I’ve been
+trying to address this by adding, e.g., Chawton House’s <em>Novels
+Online</em> (covering 1700–1830).</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/corpusdb-02-sources-and-coverage.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 2: Live breakdown from <a
+href="https://corpus-db.org/stats">corpus-db.org/stats</a>. Use the
+dropdown to explore the top 15 scholarly TEI P5 archives by edition
+count and indexed word count, metadata authority coverage across works
+and authors, and the top 12 languages.</p></figcaption></figure>
+<p>A few other numbers from <a
+href="https://corpus-db.org/stats">corpus-db.org/stats</a> are worth
+noting:</p>
+<ul>
+<li><strong>Quality tiers:</strong> Out of 115,296 manifestations,
+37,285 are scholarly <code class="verbatim">gold_tei</code> XML editions
+(from 64 TEI repositories), 77,767 are Project Gutenberg Distributed
+Proofreaders HTML5 (<code class="verbatim">dp_html5</code>), and only
+244 remain legacy PG HTML.</li>
+<li><strong>Length distribution:</strong> The collection includes 35,290
+short texts (&lt;10k words), 31,652 novella-length works (10k–40k),
+33,799 novel-length works (40k–100k), 12,250 long novels (100k–200k),
+and 2,305 epics or omnibus volumes (200k+ words).</li>
+<li><strong>Languages and LCC classes:</strong> English leads with
+76,736 manifestations, followed by Hungarian (14,306, largely from ELTE
+Poetry’s 13,552 TEI editions), French (6,881), Finnish (3,699), German
+(3,599), Greek (1,571), Latin (1,342), Dutch (1,341), Italian (1,288),
+and Spanish (1,188). By Library of Congress Classification, American
+literature (<code class="verbatim">PS</code>, 12,172), British
+literature (<code class="verbatim">PR</code>, 10,124), juvenile fiction
+(<code class="verbatim">PZ</code>, 8,813), Romance literatures (<code
+class="verbatim">PQ</code>, 4,893), and Germanic literatures (<code
+class="verbatim">PT</code>, 3,268) make up the bulk of the catalog.</li>
+</ul>
+<h1 id="metadata-in-rdf-and-the-wemi-model">Metadata in RDF and the WEMI
+Model</h1>
+<p>In Corpus-DB v1, every Project Gutenberg book was basically a flat
+row in a table. That breaks down pretty fast once you combine multiple
+digital libraries, or even look closely inside Project Gutenberg itself.
+Take Jane Austen’s <em>Pride and Prejudice</em> or a play by Molière:
+the same intellectual work might exist simultaneously as a Project
+Gutenberg HTML5 file, a scholarly COST ELTeC or DraCor TEI P5 edition,
+an English Wikisource transcription, and a nineteenth-century
+translation. In a flat table, you either throw away alternate editions
+or accidentally double-count canonical works in your queries.</p>
+<p>In Corpus-DB v2, the catalog is modeled around the library-science
+IFLA LRM / BIBFRAME 2.0 WEMI hierarchy (Work → Expression →
+Manifestation) and stored as 22.9 million RDF quads in Oxigraph, an
+embedded RocksDB-backed Rust triplestore:</p>
+<ul>
+<li><strong>Work</strong> (<code class="verbatim">cdb:Work</code> /
+<code class="verbatim">bf:Work</code>): The abstract intellectual
+creation, ideally anchored to a Wikidata QID like <code
+class="verbatim">wd:Q170583</code> via <code
+class="verbatim">owl:sameAs</code>, carrying original publication year,
+creators, genres, settings, and authority IDs.</li>
+<li><strong>Expression:</strong> A particular linguistic realization or
+translation of that Work.</li>
+<li><strong>Manifestation:</strong> A concrete digital text from an
+upstream archive (such as <code class="verbatim">pg:1342</code> or a
+commit-pinned TEI P5 XML file), recording its source repository, SPDX
+license (under a strict US Public Domain / CC0 / CC-BY / CC-BY-SA gate),
+quality tier (<code class="verbatim">gold_tei</code> &gt; <code
+class="verbatim">dp_html5</code> &gt; <code
+class="verbatim">legacy_pg_html</code> &gt; <code
+class="verbatim">plain_text</code>), word count, and SHA-256
+content-addressed text blobs.</li>
+</ul>
+<p>Because the RDF store uses named provenance graphs (<code
+class="verbatim">urn:corpus:canonical</code>, <code
+class="verbatim">urn:corpus:gutenberg</code>, <code
+class="verbatim">urn:corpus:wikidata</code>, <code
+class="verbatim">urn:corpus:openlibrary</code>), metadata assertions
+keep track of where they came from. You can query the live graph through
+the sandboxed <a href="https://corpus-db.org/sparql">SPARQL
+endpoint</a>, fetch Schema.org JSON-LD via content negotiation on the
+REST API (documented at <a
+href="https://corpus-db.org/docs">corpus-db.org/docs</a>), query locally
+with <code class="verbatim">corpus-cli</code> or the Nushell plugin
+(<code class="verbatim">nu_plugin_corpusdb</code>), or download bulk
+Apache Parquet and zstd-compressed N-Quads dumps. This RDF architecture
+also connects directly to my sibling knowledge-graph project, <a
+href="https://open-bookshelves.org">Open Bookshelves</a>, which uses
+Oxigraph alongside the INTRO, CiTO, and PROV-O ontologies to map how
+books connect through writers’ recommendations, personal libraries, and
+intertextual citations. (I’ll make a separate post about Open
+Bookshelves shortly.)</p>
+<h2 id="paratext-separated-never-deleted">Paratext Separated, Never
+Deleted</h2>
+<p>The other big change in v2 is how texts themselves are cleaned,
+segmented, and stored. This builds directly on my work years ago with <a
+href="https://github.com/JonathanReeve/chapterize">Chapterize</a> (<a
+href="file:///2016/08/chapterize/">2016</a>), a command-line tool I
+wrote to strip metatext and split novels into chapter files, and my
+subsequent post on chapter structure, <a
+href="file:///2018/03/fingerprinting-the-chapter/">Fingerprinting the
+Chapter</a> (2018). The goal now, as then, is to make it easy to analyze
+a novel across its narrative time, and specifically across its chapters,
+without tables of contents, editorial introductions, indices,
+appendices, or Project Gutenberg legal statements getting in the
+way.</p>
+<p>In Corpus-DB v2, boilerplate legal headers and footers are stripped
+at ingestion time, while literary paratext (prefaces, title pages,
+dedications, tables of contents, epilogues, footnotes, and appendices)
+is separated into <code class="verbatim">frontmatter</code> and <code
+class="verbatim">backmatter</code> rather than deleted. Hierarchical
+headings (<code class="verbatim">Act 1, Scene 2</code>; <code
+class="verbatim">Part I, Chapter 1</code>), verse stanzas, and dramatic
+speaker tags are preserved. Every work’s clean <code
+class="verbatim">bodymatter</code> is immediately ready for
+chapter-by-chapter or corpus-wide quantitative analysis without paratext
+contaminating word frequencies, embeddings, or stylometry. At the same
+time, keeping the paratext intact lets scholars study those frames
+directly, and handles the interesting exceptions where paratext bleeds
+into the fiction itself—as with Melville’s <em>Moby-Dick</em> and its
+prefatory “Etymology” and “Extracts.”</p>
+<h1 id="enriching-texts-and-metadata-across-sources">Enriching Texts and
+Metadata Across Sources</h1>
+<p>Project Gutenberg’s catalog metadata has always been frustrating for
+literary history: it tells you when an ebook was uploaded to Gutenberg,
+rather than when the book was first published, and its genre and author
+fields are inconsistent. Corpus-DB v2 tackles both textual coverage and
+bibliographic metadata.</p>
+<h2 id="integrated-literary-archives">Integrated Literary Archives</h2>
+<p>Alongside Project Gutenberg, Corpus-DB v2 ingests 64 commit-pinned
+scholarly TEI P5 repositories, including:</p>
+<ul>
+<li><strong>DraCor</strong> (<a
+href="https://dracor.org/">dracor.org</a>): 18 European, American, and
+classical drama corpora with encoded acts, scenes, speeches, and
+Wikidata QIDs.</li>
+<li><strong>COST ELTeC:</strong> Curated nineteenth-century European
+novel collections across 16+ languages.</li>
+<li><strong>ECCO-TCP and Evans-TCP:</strong> Over 8,000
+eighteenth-century British and early American TEI texts (3,100 ECCO and
+4,978 Evans, totaling ~174M words).</li>
+<li><strong>Wright American Fiction, Indiana Authors, and VWWP:</strong>
+2,876 Wright American Fiction TEI novels (235.2M words, the largest TEI
+archive in the database by word count), alongside Indiana Authors and
+the Victorian Women Writers Project.</li>
+<li><strong>English Wikisource Literature and Chawton House’s <em>Novels
+Online</em>:</strong> 1,789 English Wikisource TEI works (94.9M words)
+and 77 proofread early women’s novels from 1700–1830.</li>
+<li><strong>Classical, poetic, and author-focused archives:</strong>
+Perseus Digital Library, First1KGreek, the Walt Whitman Archive, ELTE
+Poetry, and my own project <a
+href="https://github.com/open-editions">Open Editions</a>.</li>
+</ul>
+<h2 id="provenance-tracked-enrichment">Provenance-Tracked
+Enrichment</h2>
+<p>To reconstruct original publication dates, author biographies,
+genres, and narrative settings across those 107k canonical Works, the
+enrichment pipeline reconciles seven public-domain and scholarly
+authorities and records exact <code
+class="verbatim">pub_year_source</code> provenance on every work:</p>
+<ol>
+<li><strong>Wikidata:</strong> Works, authors, genres, settings, birth
+and death years, gender, nationality, and portraits.</li>
+<li><strong>Open Library:</strong> Work dumps and first-publication
+years.</li>
+<li><strong>Wikipedia:</strong> Author bibliographies and
+infoboxes.</li>
+<li><strong>Early Novels Database (END):</strong> Eighteenth- and
+early-nineteenth-century novel records from UPenn and Swarthmore.</li>
+<li><strong>At the Circulating Library (ATCL v14.0):</strong> Victorian
+fiction dates and publishers.</li>
+<li><strong>Oxford LLDS OAI-PMH:</strong> Backfilling 7,485 placeholder
+ECCO-TCP and Evans-TCP TEI headers.</li>
+<li><strong>Frontmatter copyright strings:</strong> Parsed directly from
+isolated title pages.</li>
+</ol>
+<p>On <a href="https://corpus-db.org/stats">corpus-db.org/stats</a>,
+that brings metadata coverage to 65,637 works with verified original
+publication years (61.4%), 51,186 works linked to Open Library (47.9%),
+13,308 works (12.4%) and 16,372 authors (45.3%) linked to Wikidata QIDs,
+and 13,281 authors (36.7%) with gender metadata (10,723 male, 2,556
+female). Still not perfect, but getting a lot better than with just raw
+Project Gutenberg metadata.</p>
+<h2 id="filtering-out-criticism-with-a-fiction-classifier">Filtering Out
+Criticism with a Fiction Classifier</h2>
+<p>Anyone who has tried to build a Project Gutenberg novel corpus from
+Library of Congress Subject Headings knows a familiar annoyance:
+querying for <code class="verbatim">Fiction</code> pulls in hundreds of
+works of literary criticism, biographies, and study guides tagged <code
+class="verbatim">English fiction -- History and criticism</code>. To
+keep non-fiction from leaking into novel subcorpora, I threw together a
+fiction categorizer: an author-grouped, 5-fold cross-validated
+L2-regularized logistic regression (<code
+class="verbatim">classify_fiction.py</code>) that runs over 55,866
+English works of at least 5,000 words. It samples three interior <code
+class="verbatim">bodymatter</code> slices per book and combines 3,000
+log-TF-IDF non-proper-noun lexical features with 12 structural and
+stylometric signals—quotation and dialogue: verb density,
+1st/2nd/3rd-person pronoun rates, question and exclamation frequency,
+digit and citation-bracket density, mean word length, short-paragraph
+fraction, line-break density, and ALL-CAPS dramatic speaker lines. This
+then generates the probability that a work is fiction, without changing
+its original metadata.</p>
+<h1 id="deduplicating-115000-manifestations">Deduplicating 115,000+
+Manifestations</h1>
+<p>Back in 2017, when I <a
+href="file:///2017/12/similar-documents-in-project-gutenberg">computed
+cosine similarities over averaged SpaCy word vectors for the first 100
+books in Project Gutenberg</a>, I ran into an interesting side effect:
+vector similarity caught true duplicates (like two King James Bibles or
+two editions of <em>Paradise Lost</em>), and it also pulled together
+sequels (<em>Alice in Wonderland</em> and <em>Through the
+Looking-Glass</em>, or Willa Cather’s Great Plains trilogy) at 99.99%
+similarity.</p>
+<p>Scaling deduplication to 115,296 manifestations meant confronting
+that problem systematically. Literary deduplication is trickier than it
+looks at first. The same novel shows up across Gutenberg, ELTeC,
+Wikisource, and Chawton House with modernized punctuation or different
+editorial apparatus. Project Gutenberg itself has multiple catalog IDs
+for separate proofreadings, split multi-volume uploads sitting next to
+complete editions, missing author attributions, and transatlantic UK vs.
+US re-titlings of the exact same novel. Cross-language translations and
+ligatures (like <em>The Æneids of Virgil</em> vs. Latin <em>Aeneid</em>)
+trip up naive title matching. On the flip side, aggressive merging risks
+collapsing distinct books together, like Vol. 1 and Vol. 2 of a
+multi-volume work, synoptic biblical texts, or an omnibus volume that
+happens to contain a standalone novella.</p>
+<p>Corpus-DB v2 handles this with a five-tier alignment and auditing
+pipeline (documented in detail in <a
+href="https://github.com/JonathanReeve/corpus-db/blob/main/docs/deduplication-and-work-merging.md"><code
+class="verbatim">docs/deduplication-and-work-merging.md</code></a>).</p>
+<h2 id="ingestion-time-alignment">Ingestion-Time Alignment</h2>
+<p>When a TEI P5 archive is ingested into a snapshot, an in-memory
+four-tier <code class="verbatim">WorkAligner</code> tries to match each
+incoming manifestation to an existing canonical Work before minting a
+new one:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Signal</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Wikidata QID</td>
+<td>Exact match on canonical Work QID (filtering out edition-level
+QIDs)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Author + Title</td>
+<td>NFKD diacritic folding, ligature expansion, subtitle stripping,
+surname match</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>64-Hash MinHash LSH</td>
+<td>5-word shingle MinHash Jaccard similarity over cleaned <code
+class="verbatim">bodymatter</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Unique Title</td>
+<td>Exact normalized title when unambiguous across the snapshot</td>
+</tr>
+</tbody>
+</table>
+<p>In practice, this catches most cross-archive matches cleanly. When I
+ingested 1,785 English Wikisource TEI works, 1,070 aligned onto existing
+canonical Works (271 by Wikidata QID, 700 by author and title, 82 by
+MinHash LSH, and 17 by unique title), automatically promoting complete
+<code class="verbatim">gold_tei</code> editions like John Richardson’s
+1832 novel <em>Wacousta</em> over fragmented four-volume Gutenberg
+uploads. Similarly, backfilling placeholder ECCO and Evans headers from
+Oxford’s OAI-PMH feed allowed 714 duplicate stubs to merge into their
+canonical Works.</p>
+<h2 id="neural-embeddings-and-minhash-auditing">Neural Embeddings and
+MinHash Auditing</h2>
+<p>To catch what bibliographic alignment misses, I compute long-context
+neural embeddings over cleaned <code class="verbatim">bodymatter</code>
+for 63,317 canonical Works using <code
+class="verbatim">Qwen/Qwen3-Embedding-0.6B</code> (1024-dimensional unit
+vectors). With chunked upper-triangular BLAS matrix multiplication, an
+exact all-pairs cosine similarity scan across roughly 2.0 billion Work
+pairs finishes in 27 seconds.</p>
+<p>Auditing all 47,121 pairs with cosine similarity ≥ 0.96 turned up a
+useful cautionary finding: even at <code
+class="verbatim">cos_sim ≥ 0.99</code>, neural embeddings alone produce
+roughly 28% false positives if you merge them blindly. Here’s what
+actually shows up above 0.99 cosine similarity:</p>
+<ul>
+<li><strong>Multi-volume siblings:</strong> <em>The Moths of the British
+Isles</em> Vol. 1 vs. Vol. 2 (<code class="verbatim">pg:41782</code> vs.
+<code class="verbatim">pg:41920</code>) scores <code
+class="verbatim">cos_sim = 0.9942</code>, yet has a MinHash Jaccard of
+only 0.02.</li>
+<li><strong>Synoptic and parallel texts:</strong> The Gospel of Luke vs.
+the Gospel of Mark (<code class="verbatim">pg:12502</code> vs. <code
+class="verbatim">pg:12501</code>) hits <code
+class="verbatim">cos_sim = 0.9900</code> with MinHash = 0.02.</li>
+<li><strong>Anthology containment:</strong> Balzac’s <em>Parisians in
+the Country</em> (74k words) contains the novella <em>L’illustre
+Gaudissart</em> (13k words) at <code
+class="verbatim">cos_sim = 0.9999</code>, MinHash = 0.20, a 5.7×
+word-count ratio between distinct bibliographic units.</li>
+<li><strong>Upstream catalog collisions:</strong> Two completely
+unrelated Project Gutenberg IDs (<code class="verbatim">pg:77080</code>
+<em>Collected writings of Clarence Flynn</em> and <code
+class="verbatim">pg:77077</code> <em>The Russian road to China</em>,
+both exactly 89,999 words) scored <code
+class="verbatim">cos_sim = 1.0000</code> and <code
+class="verbatim">MinHash = 1.00</code> because of an upstream PG file
+collision, which our author/title guardrail flagged instead of silently
+merging.</li>
+</ul>
+<p>By combining neural cosine similarity, 64-hash MinHash Jaccard,
+word-count ratios, and bibliographic invariants (never merging two
+distinct canonical Wikidata QIDs or multi-volume siblings), this Tier 5
+audit safely merged 196 duplicate loser Works into 191 surviving
+canonical Works without data loss, catching cases that title matching
+could never see:</p>
+<ul>
+<li><strong>Transatlantic UK vs. US re-titlings:</strong> Anthony Hope’s
+<em>Beaumaroy Home from the Wars</em> (<code
+class="verbatim">pg:39547</code>) → <em>The Secret of the Tower</em>
+(<code class="verbatim">pg:10057</code>, <code
+class="verbatim">cos = 0.9963, mh = 0.92</code>); Sax Rohmer’s <em>The
+Return of Dr. Fu-Manchu</em> (<code class="verbatim">pg:1183</code>) →
+<em>The Devil Doctor</em> (<code class="verbatim">pg:19142</code>, <code
+class="verbatim">cos = 0.9946, mh = 0.91</code>); G. A. Henty’s <em>The
+Boy Knight</em> (<code class="verbatim">pg:13354</code>) → <em>Winning
+His Spurs</em> (<code class="verbatim">pg:12308</code>, <code
+class="verbatim">cos = 0.9943, mh = 0.91</code>); Irvin S. Cobb’s
+<em>The Red Glutton</em> (<code class="verbatim">pg:61177</code>) →
+<em>Paths of Glory</em> (<code class="verbatim">pg:10798</code>, <code
+class="verbatim">cos = 0.9976, mh = 0.86</code>).</li>
+<li><strong>Cross-language translations missed by ligatures or
+aliases:</strong> Virgil’s <em>The Æneids of Virgil</em> (<code
+class="verbatim">pg:29358</code>, <code
+class="verbatim">pg:73488</code>) → <code
+class="verbatim">wd:Q60220</code> (<em>Aeneid</em>, <code
+class="verbatim">cos = 0.9780</code>); <em>The Arabian Nights
+Entertainments</em> (<code class="verbatim">pg:5668</code>) → <code
+class="verbatim">wd:Q8258</code> (<em>One Thousand and One Nights</em>,
+<code class="verbatim">cos = 0.9778</code>).</li>
+<li><strong>Revised editions and missing-author rescues:</strong> Alfred
+de Musset’s <em>The Confession of a Child of the Century</em> (<code
+class="verbatim">pg:9869</code> → <code class="verbatim">pg:3942</code>,
+<code class="verbatim">cos = 0.9944, mh = 0.52</code>); William Wells
+Brown’s <em>The Anti-Slavery Harp</em> (<code
+class="verbatim">pg:58414</code> → <code
+class="verbatim">pg:10448</code>, recovering the missing author
+attribution).</li>
+</ul>
+<h1 id="pre-computed-analysis-layers">Pre-Computed Analysis Layers</h1>
+<p>Once texts are clean, segmented, enriched, and deduplicated, it seems
+wasteful for every scholar and student to re-run the same expensive NLP
+pipelines over the same novels. Corpus-DB v2 therefore ships three
+pre-computed analysis layers alongside the texts:</p>
+<ul>
+<li><strong>Full-Pipeline SpaCy Annotations:</strong> Across 15,660+
+works (1.60B tokens, 56.9M named entities), texts are parsed with <code
+class="verbatim">en_core_web_lg</code> and stored as content-addressed
+Apache Parquet tables that preserve byte-exact character offsets back to
+each chapter and division. You can fetch any work or single chapter on
+demand as Universal Dependencies CoNLL-U (<code
+class="verbatim">/api/v1/works/{id}/conllu</code>), Named Entities
+JSON/CSV (<code class="verbatim">/entities</code>), JSON tokens, or raw
+Parquet. This is also how <a href="https://macro-etym.org"><code
+class="verbatim">macro-etym</code></a> runs <code
+class="verbatim">corpus-batch</code> over the Corpus-DB novel catalog in
+a few minutes without running SpaCy again.</li>
+<li><strong>Semantic Embeddings and Literary Maps:</strong> The 63,317+
+<code class="verbatim">Qwen3-Embedding-0.6B</code> vectors are indexed
+into a compact 256-dim int8 binary index (<code
+class="verbatim">CDBE</code>) for sub-millisecond k-NN semantic neighbor
+lookups on every work page, and projected with both UMAP (local
+clusters) and PaCMAP (global topology) into interactive 2D literary maps
+at <a href="https://corpus-db.org/map">corpus-db.org/map</a> for
+subcorpora like English Novels, British Novels, Women Novelists, Gothic
+&amp; Sci-Fi, Detective &amp; Mystery, and Shakespeare.</li>
+<li><strong>SpaCy-Native Stylometry:</strong> Reusing the SpaCy Parquet
+token tables across 15,286 works and 364,445 chapters with no
+re-tokenization, Corpus-DB computes POS-disambiguated most-frequent-word
+profiles verified to machine precision (&lt; 10<sup>-14</sup>) against
+R’s <code class="verbatim">stylo 0.7.71</code> (<a
+href="https://github.com/JonathanReeve/corpus-db/blob/main/docs/stylometry-findings.md"><code
+class="verbatim">docs/stylometry-findings.md</code></a>). Every work
+page displays Stylistic Neighbors (Cosine / Würzburg Delta) right next
+to Semantic Neighbors (<code class="verbatim">Qwen3</code>). In a
+14,460-novel residualization experiment inspired by Maria Levchenko
+(2026), POS-disambiguated Cosine Delta reached 97.8% 30-author
+attribution accuracy—and pure syntax (332 POS-bigram and dependency
+features with no lexical words at all) hit 95.1%—compared with 66.5% for
+raw <code class="verbatim">Qwen3</code> embeddings. The two signals
+complement each other nicely: subtracting stylometry from <code
+class="verbatim">Qwen3</code> (which explains 35.4% of embedding
+variance) strips away authorial voice to surface topic-only neighbors,
+linking Mary Shelley’s <em>Frankenstein</em> directly to H. G. Wells’s
+<em>The Island of Dr. Moreau</em>.</li>
+</ul>
+<h1 id="running-an-open-archive-in-2026">Running an Open Archive in
+2026</h1>
+<p>Hosting an open literary text API in 2026 is a very different
+experience from hosting one in 2017. Unthrottled AI training scrapers
+will happily hammer every endpoint on a public humanities server until
+it falls over.</p>
+<p>Corpus-DB v2 runs on NixOS behind Caddy, CrowdSec, and Anubis
+proof-of-work challenges for HTML routes, with immutable
+SHA-256-verified snapshots that reload with zero downtime via <code
+class="verbatim">SIGHUP</code> (<code class="verbatim">ArcSwap</code>).
+More importantly, I’ve split access cleanly along scholarly lines: all
+metadata browsing, facets, <a href="https://corpus-db.org/stats">corpus
+statistics</a>, <a href="https://corpus-db.org/map">interactive literary
+maps</a>, and KWIC concordance search are open to everyone, while bulk
+full-text downloads, raw TEI XML, CoNLL-U annotations, Parquet exports,
+and live <a href="https://corpus-db.org/sparql">SPARQL</a> queries use
+free ORCID or GitHub researcher API keys backed by a non-LLM research
+pledge and generous daily budgets.</p>
+<p>The goal is still the same one I wrote about in 2017, just on a much
+sturdier foundation: making open literary archives clean, structured,
+richly linked, and scriptable, so computational literary scholars can
+spend less time wrangling boilerplate and more time asking interesting
+questions about literature. You can explore the catalog at <a
+href="https://corpus-db.org">corpus-db.org</a>, check out the <a
+href="https://corpus-db.org/stats">stats page</a>, and browse the code
+on <a href="https://github.com/JonathanReeve/corpus-db">GitHub</a>.</p>
+<p>If you try out Corpus-DB, spot a weird duplicate, or have ideas for
+new datasets or features, I’d love to hear from you. Feel free to open
+an issue on GitHub, or leave comments and annotations right here using
+the Hypothes.is sidebar to the right.</p></article></div><footer><div class="container"><div class="columns"><div class="column col-8"><p>I believe in openness. This work is licensed under a <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License</a>, unless otherwise stated. All content ©Jonathan Reeve 2025.
+Hand-coded with love, using exclusively free and open-source software,
+including <a href="https://github.com/srid/ema">Ema</a> and <a
+href="https://haskell.org/">Haskell</a>. Hosted on <a
+href="https://github.com">GitHub</a> and served with <a
+href="https://netlify.com">Netlify</a>. Icons by Nhor, via <a
+href="https://thenounproject.com">The Noun Project</a>. <a
+href="https://www.buymeacoffee.com/vaIVQZH">Buy me a coffee</a> or
+support me <a href="https://liberapay.com/JonathanReeve/donate">via
+Libera Pay</a>.</p></div><div class="column col-4"><div class="icons"><a href="http://github.com/JonathanReeve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48
+48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM277.3 415.7c-8.4
+1.5-11.5-3.7-11.5-8 0-5.4.2-33 .2-55.3 0-15.6-5.2-25.5-11.3-30.7 37-4.1 76-9.2
+76-73.1 0-18.2-6.5-27.3-17.1-39 1.7-4.3 7.4-22-1.7-45-13.9-4.3-45.7 17.9-45.7
+17.9-13.2-3.7-27.5-5.6-41.6-5.6-14.1 0-28.4 1.9-41.6 5.6 0
+0-31.8-22.2-45.7-17.9-9.1 22.9-3.5 40.6-1.7 45-10.6 11.7-15.6 20.8-15.6 39 0
+63.6 37.3 69 74.3 73.1-4.8 4.3-9.1 11.7-10.6 22.3-9.5 4.3-33.8
+11.7-48.3-13.9-9.1-15.8-25.5-17.1-25.5-17.1-16.2-.2-1.1 10.2-1.1 10.2 10.8 5
+18.4 24.2 18.4 24.2 9.7 29.7 56.1 19.7 56.1 19.7 0 13.9.2 36.5.2 40.6 0 4.3-3
+9.5-11.5 8-66-22.1-112.2-84.9-112.2-158.3 0-91.8 70.2-161.5 162-161.5S388 165.6
+388 257.4c.1 73.4-44.7 136.3-110.7
+158.3zm-98.1-61.1c-1.9.4-3.7-.4-3.9-1.7-.2-1.5 1.1-2.8 3-3.2 1.9-.2 3.7.6 3.9
+1.9.3 1.3-1 2.6-3 3zm-9.5-.9c0 1.3-1.5 2.4-3.5 2.4-2.2.2-3.7-.9-3.7-2.4 0-1.3
+1.5-2.4 3.5-2.4 1.9-.2 3.7.9 3.7 2.4zm-13.7-1.1c-.4 1.3-2.4 1.9-4.1
+1.3-1.9-.4-3.2-1.9-2.8-3.2.4-1.3 2.4-1.9 4.1-1.5 2 .6 3.3 2.1 2.8
+3.4zm-12.3-5.4c-.9 1.1-2.8.9-4.3-.6-1.5-1.3-1.9-3.2-.9-4.1.9-1.1 2.8-.9 4.3.6
+1.3 1.3 1.8 3.3.9 4.1zm-9.1-9.1c-.9.6-2.6 0-3.7-1.5s-1.1-3.2 0-3.9c1.1-.9 2.8-.2
+3.7 1.3 1.1 1.5 1.1 3.3 0
+4.1zm-6.5-9.7c-.9.9-2.4.4-3.5-.6-1.1-1.3-1.3-2.8-.4-3.5.9-.9 2.4-.4 3.5.6 1.1
+1.3 1.3 2.8.4 3.5zm-6.7-7.4c-.4.9-1.7 1.1-2.8.4-1.3-.6-1.9-1.7-1.5-2.6.4-.6
+1.5-.9 2.8-.4 1.3.7 1.9 1.8 1.5 2.6z"></svg></a><a href="https://hcommons.social/@JonathanReeve" rel="me" aria-label="Mastodon (@JonathanReeve@hcommons.social)" title="@JonathanReeve@hcommons.social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M433 179.11c0-97.2-63.71-125.7-63.71-125.7-62.52-28.7-228.56-28.4-290.48 0
+0 0-63.72 28.5-63.72 125.7 0 115.7-6.6 259.4 105.63 289.1 40.51 10.7 75.32 13
+103.33 11.4 50.81-2.8 79.32-18.1 79.32-18.1l-1.7-36.9s-36.31 11.4-77.12
+10.1c-40.41-1.4-83-4.4-89.63-54a102.54 102.54 0 0 1-.9-13.9c85.63 20.9 158.65
+9.1 178.75 6.7 56.12-6.7 105-41.3 111.23-72.9 9.8-49.8 9-121.5 9-121.5zm-75.12
+125.2h-46.63v-114.2c0-49.7-64-51.6-64 6.9v62.5h-46.33V197c0-58.5-64-56.6-64-6.9v114.2H90.19c0-122.1-5.2-147.9
+18.41-175 25.9-28.9 79.82-30.8 103.83 6.1l11.6 19.5 11.6-19.5c24.11-37.1
+78.12-34.8 103.83-6.1 23.71 27.3 18.4 53 18.4 175z"></svg></a><a href="mailto:jonathan@jonreeve.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M400 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48
+48 48h352c26.51 0 48-21.49 48-48V80c0-26.51-21.49-48-48-48zM178.117
+262.104C87.429 196.287 88.353 196.121 64 177.167V152c0-13.255 10.745-24
+24-24h272c13.255 0 24 10.745 24 24v25.167c-24.371 18.969-23.434 19.124-114.117
+84.938-10.5 7.655-31.392 26.12-45.883
+25.894-14.503.218-35.367-18.227-45.883-25.895zM384 217.775V360c0 13.255-10.745
+24-24 24H88c-13.255 0-24-10.745-24-24V217.775c13.958 10.794 33.329 25.236 95.303
+70.214 14.162 10.341 37.975 32.145 64.694 32.01 26.887.134 51.037-22.041
+64.72-32.025 61.958-44.965 81.325-59.406 95.283-70.199z"></svg></a></div></div></div><script data-goatcounter="https://jonreeve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/assets/js/jquery-3.5.1.min.js"></script><script src="/assets/js/main.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/highlight.min.js"></script><script>if(!window.__mathjaxLoaded){window.__mathjaxLoaded=true;var s=document.createElement('script');s.id='MathJax-script';s.async=true;s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';s.onload=function(){s.remove();};document.head.appendChild(s);}else if(window.MathJax&&window.MathJax.typesetPromise){window.MathJax.typesetPromise();}</script><script>if(window.hljs){hljs.initHighlightingOnLoad();}</script><script src="/assets/js/charts.js"></script></div></footer></body></html>

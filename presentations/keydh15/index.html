@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml">
   <meta name="generator" content="pandoc">
   <meta name="author" content="Jonathan Reeve">
   <meta name="dcterms.date" content="2015-07-24">
@@ -9,20 +10,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="../../assets/js/vendor/reveal.js/css/reveal.css">
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/reveal.css">
   <style type="text/css">code{white-space: pre;}</style>
-  <link rel="stylesheet" href="../../assets/js/vendor/reveal.js/css/theme/moon.css" id="theme">
-  <!-- Printing and PDF exports -->
-  <script>
-    var link = document.createElement( 'link' );
-    link.rel = 'stylesheet';
-    link.type = 'text/css';
-    link.href = window.location.search.match( /print-pdf/gi ) ? '../../assets/js/vendor/reveal.js/css/print/pdf.css' : '../../assets/js/vendor/reveal.js/css/print/paper.css';
-    document.getElementsByTagName( 'head' )[0].appendChild( link );
-  </script>
-  <!--[if lt IE 9]>
-  <script src="../../assets/js/vendor/reveal.js/lib/js/html5shiv.js"></script>
-  <![endif]-->
+  <link rel="stylesheet" href="/assets/js/vendor/reveal.js/dist/theme/moon.css" id="theme">
 </head>
 <body>
   <div class="reveal">
@@ -101,22 +92,26 @@
     </div>
   </div>
 
-  <script src="../../assets/js/vendor/reveal.js/lib/js/head.min.js"></script>
-  <script src="../../assets/js/vendor/reveal.js/js/reveal.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/notes.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/search.js"></script>
+  <script src="/assets/js/vendor/reveal.js/dist/plugin/zoom.js"></script>
 
   <script>
-
       // Full list of configuration options available at:
-      // https://github.com/hakimel/reveal.js#configuration
+      // https://revealjs.com/config/
       Reveal.initialize({
+        history: true,
 
-        // Optional reveal.js plugins
-        dependencies: [
-          { src: '../../assets/js/vendor/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-          { src: '../../assets/js/vendor/reveal.js/plugin/zoom-js/zoom.js', async: true },
-          { src: '../../assets/js/vendor/reveal.js/plugin/notes/notes.js', async: true }
+        // reveal.js plugins
+        plugins: [
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
         ]
       });
     </script>
-    </body>
+  </body>
 </html>

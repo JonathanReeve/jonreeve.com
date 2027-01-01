@@ -1,0 +1,1867 @@
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>More Viking than Jane Austen: A Macro-Etymology of 108,864 Novels
+</title><base href="/"><link rel="stylesheet" href="/assets/css/spectre.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat|Raleway"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/styles/default.min.css"><link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Jonathan Reeve: Computational Literary Analysis" href="/feed.xml"><style type="text/css">
+
+@media screen and (min-width: 1200px)
+{
+html
+{
+  font-size : 23px;
+}
+
+}
+@media screen and (min-width: 992px)
+{
+html
+{
+  font-size : 24px;
+}
+
+}
+@media screen and (min-width: 768px)
+{
+html
+{
+  font-size : 25px;
+}
+
+}
+@media screen and (min-width: 576px)
+{
+html
+{
+  font-size : 27px;
+}
+
+}
+body
+{
+  font-family : "Raleway", sans-serif;
+}
+
+body.has-docked-nav #main-header
+{
+  width    : 100%;
+  opacity  : 0.94999;
+  z-index  : 2;
+  position : fixed;
+}
+
+#headerWrapper
+{
+  background-color : #ffffff;
+  border-top       : 2px solid #494e8e;
+  border-bottom    : 2px solid #494e8e;
+}
+
+#headerWrapper header
+{
+  padding-top    : 0;
+  padding-bottom : 0;
+  padding-left   : 1em;
+  padding-right  : 2em;
+  min-height     : 4em;
+  margin         : auto auto auto auto;
+  max-width      : 65em;
+}
+
+#headerWrapper header .nav
+{
+  flex-direction : row;
+}
+
+#headerWrapper header .nav li
+{
+  margin-top : 0;
+}
+
+.container
+{
+  max-width : 55em;
+  padding   : 3em 3em 3em 3em;
+}
+
+.header
+{
+  margin-bottom : 2em;
+}
+
+li.pages
+{
+  list-style-type : none;
+  margin-top      : 1em;
+}
+
+h1,
+h2,
+h3,
+h4
+{
+  margin-top : 1em;
+}
+
+b
+{
+  font-size : 1.19999em;
+}
+
+main
+{
+  font-family : "Raleway", sans-serif;
+}
+
+main li
+{
+  list-style-position : outside;
+}
+
+.csl-entry
+{
+  margin-left : 2em;
+  text-indent : -2em;
+}
+
+figure
+{
+  text-align : center;
+}
+
+figure figcaption
+{
+  text-align : center;
+}
+
+figure img
+{
+  max-width : 80%;
+}
+
+
+article img
+{
+  max-width : 80%;
+}
+
+span.update p
+{
+  display : inline;
+}
+
+.chip
+{
+  margin           : 0.1rem 0.29999rem 0.1rem 0.29999rem;
+  background-color : rgba(87,85,221,0.2588);
+}
+
+.draft-chip
+{
+  background-color : #b45309;
+  color            : #ffffff;
+  font-weight      : bold;
+  font-size        : 0.71999rem;
+  letter-spacing   : 0.05999em;
+}
+
+.draft-banner
+{
+  background-color : #fef3c7;
+  border-left      : 4px solid #d97706;
+  color            : #78350f;
+  padding          : 0.75em 1em 0.75em 1em;
+  margin           : 1em 0 1em 0;
+  border-radius    : 4px 4px 4px 4px;
+}
+
+.draft-banner p
+{
+  margin-bottom : 0;
+}
+
+.info-box
+{
+  background-color : #eef2ff;
+  border-left      : 4px solid #494e8e;
+  color            : #1e293b;
+  font-size        : 0.92em;
+  padding          : 0.84999em 1.1em 0.84999em 1.1em;
+  margin           : 1.19999em 0 1.19999em 0;
+  border-radius    : 4px 4px 4px 4px;
+}
+
+.info-box p
+{
+  margin-bottom : 0;
+}
+
+figure.interactive-chart
+{
+  background-color : #ffffff;
+  border           : 1px solid #e2e8f0;
+  border-radius    : 8px 8px 8px 8px;
+  padding          : 0.9em 0.9em 0.9em 0.9em;
+  margin           : 1.8em 0 1.8em 0;
+  text-align       : left;
+}
+
+figure.interactive-chart figcaption
+{
+  margin-top : 0.75em;
+  font-size  : 0.84999em;
+  color      : #475569;
+  text-align : left;
+}
+
+.plotly-chart
+{
+  width       : 100%;
+  min-height  : 460px;
+  font-size   : 13px;
+  line-height : 1.39999;
+}
+
+.plotly-chart .svg-container
+{
+  position : relative;
+}
+
+.plotly-chart .main-svg
+{
+  position       : absolute;
+  top            : 0;
+  left           : 0;
+  pointer-events : none;
+}
+
+.plotly-chart .main-svg .draglayer
+{
+  pointer-events : all;
+}
+
+.plotly-chart .main-svg .legend
+{
+  pointer-events : all;
+}
+
+.plotly-chart .main-svg .updatemenu-container
+{
+  pointer-events : all;
+}
+
+.plotly-chart .modebar-container
+{
+  position       : absolute;
+  top            : 0;
+  right          : 0;
+  width          : 100%;
+  pointer-events : none;
+}
+
+.plotly-chart .modebar
+{
+  position       : absolute;
+  top            : 2px;
+  right          : 2px;
+  pointer-events : all;
+}
+
+.plotly-chart .modebar-group
+{
+  display      : inline-block;
+  padding-left : 6px;
+}
+
+.plotly-chart .modebar-btn
+{
+  display : inline-block;
+  cursor  : pointer;
+  padding : 3px 3px 3px 3px;
+}
+
+.chart-loading
+{
+  color      : #64748b;
+  font-style : italic;
+  text-align : center;
+  padding    : 3em 0 3em 0;
+}
+
+
+article table
+{
+  width           : 100%;
+  border-collapse : collapse;
+  margin          : 1.5em 0 1.5em 0;
+  font-size       : 0.84999em;
+}
+
+article table th,
+article table td
+{
+  border-bottom : 1px solid #e2e8f0;
+  padding       : 0.45em 0.65em 0.45em 0.65em;
+  text-align    : left;
+}
+
+article table th
+{
+  border-bottom : 2px solid #494e8e;
+  font-weight   : bold;
+}
+
+footer
+{
+  background-color : #494e8e;
+  color            : #fafafa;
+}
+
+footer a
+{
+  color : #ddddec;
+}
+
+footer a.icon img
+{
+  width : 3em;
+}
+
+footer .column
+{
+  display         : flex;
+  justify-content : center;
+  align-content   : center;
+}
+
+footer p
+{
+  margin-bottom : 0;
+}
+
+footer .icons
+{
+  color      : #fafafa;
+  font-size  : 2em;
+  display    : flex;
+  align-self : center;
+}
+
+footer .icons svg:hover
+{
+  opacity : 0.8;
+}
+
+@media screen and (min-width: 576px)
+{
+footer .icons
+{
+  flex-direction : column;
+}
+
+}
+@media screen and (min-width: 992px)
+{
+footer .icons
+{
+  flex-direction : row;
+}
+
+}
+section#greeting
+{
+  margin-top    : 4em;
+  margin-bottom : 2em;
+  font-size     : 2em;
+}
+
+section#greeting .icons
+{
+  display         : flex;
+  justify-content : space-between;
+}
+
+section#greeting .icons img
+{
+  height     : 4em;
+  margin-top : 2em;
+}
+
+
+section#postList li.post
+{
+  margin-top        : 5em;
+  list-style-type   : none;
+  scroll-margin-top : 1.5rem;
+}
+
+section#postList .postTitle
+{
+  font-size : 2em;
+}
+
+@media print
+{
+
+html
+{
+  font-size : 0.9rem;
+}
+
+button
+{
+  display : none;
+}
+
+#headerWrapper
+{
+  display : none;
+}
+
+footer
+{
+  display : none;
+}
+
+.container
+{
+  max-width : none;
+  padding   : 0em 0em 0em 0em;
+}
+
+table
+{
+  font-size : 0.8rem;
+}
+
+}
+
+/* Generated with Clay, http://fvisser.nl/clay */</style><style type="text/css">@page{margin: 3cm;}</style></head><body><div id="headerWrapper"><header class="navbar"><section class="navbar-section"><a class="navbar-brand" href>Jonathan Reeve: <span>Computational Literary Analysis</span></a></section><section class="navbar-section"><ul class="nav"><li class="nav-item"><a href="/#posts">posts</a></li><li class="nav-item"><a href="cv">cv</a></li><li class="nav-item"><a href="tags.html">tags</a></li><li class="nav-item"><a href="feed.xml">feed</a></li></ul></section></header></div><div class="container"><h1>More Viking than Jane Austen: A Macro-Etymology of 108,864 Novels
+</h1><article><p>Posted 2026-12-31</p><p>First, a little background. Compare, if you will, these two passages
+of nineteenth-century fiction. Here’s the first:</p>
+<blockquote>
+<p>These are inevitable facts that admit of no palliative variation in
+deterioration in the process of hereditary transmission; this an
+observer of a single generation cannot fail to discover if possessed
+with ordinary powers for comparative discernment.</p>
+</blockquote>
+<p>And now the second:</p>
+<blockquote>
+<p>So the sun grew low, and it set; the stars and the moon shone a while
+and then it clouded over. Hallblithe still rowed and rested not, though
+he was weary; and the big man sat and steered, and held his peace. But
+when the night was grown old and it was not far from the dawn, the alien
+said: “Youngling of the Ravens, now shalt thou sleep and I will
+row.”</p>
+</blockquote>
+<p>Even without the context of each passage, you can feel the difference
+between their styles. The first—from R. Elton Smile’s mock-scientific
+utopian satire <a href="https://corpus-db.org/works/w:pg:54733"><em>The
+Manatitlans</em></a> (1877), the single most Latinate novel in my
+Corpus-DB catalog—sounds clinical, abstract, distanced, and
+polysyllabic, built out of nouns of classification and judgment:
+<em>variation</em>, <em>deterioration</em>, <em>transmission</em>,
+<em>discernment</em>. Every content word in that sentence enters English
+from Old French or Latin; the only native English words left are the
+grammatical mortar (<em>these</em>, <em>are</em>, <em>that</em>,
+<em>of</em>, <em>in</em>, <em>the</em>). The second passage—from William
+Morris’s fantasy romance <a
+href="https://corpus-db.org/works/wd:Q7766837"><em>The Story of the
+Glittering Plain</em></a> (1891), the least Latinate adult novel in both
+HathiTrust and Corpus-DB—feels bodily, elemental, and stripped down to
+monosyllables of sky, water, and labor (<em>sun</em>, <em>stars</em>,
+<em>moon</em>, <em>rowed</em>, <em>weary</em>, <em>steered</em>,
+<em>dawn</em>, <em>sleep</em>). Out of seventy-one classified words in
+Morris’s paragraph, sixty-seven descend from Old English, two from Old
+Norse (<em>low</em>, <em>big</em>), and only two from Old French
+(<em>peace</em>, <em>alien</em>).</p>
+<p>That contrast is baked into the layered history of English. Because
+the Norman Conquest of 1066 and later waves of Renaissance classical
+borrowing laid French and Latin strata over an Anglo-Saxon and Old Norse
+bedrock, English writers can move constantly between parallel
+vocabularies. In a 1977 interview with William F. Buckley Jr., Jorge
+Luis Borges praised English as “a far finer language than Spanish” for
+precisely this reason: “English is both a Germanic and a Latin language.
+Those two registers—for any idea you take, you have two words. Those
+words will not mean exactly the same. For example, if I say ‘regal,’
+that is not exactly the same thing as saying ‘kingly.’ Or if I say
+‘fraternal,’ that is not the same as saying ‘brotherly.’ Or ‘dark’ and
+‘obscure.’” Choosing between <em>Holy Spirit</em> and <em>Holy
+Ghost</em>, Borges added, makes all the difference in a poem, “since
+‘ghost’ is a fine, dark Saxon word, but ‘spirit’ is a light Latin word”
+<span class="citation" data-cites="borges1977firing">(<a
+href="#ref-borges1977firing" role="doc-biblioref">Borges</a>)</span>.
+That felt difference between registers—and the question of how English
+fiction as a whole has shifted between them over three centuries—is what
+I wanted to test with the experiments below.</p>
+<p>More than a decade ago, I built the first version of <a
+href="https://macro-etym.org">The Macro-Etymological Analyzer</a> to
+test a simple idea: if you look up the etymological origin of every word
+in a literary text and count them by ancestor language or language
+family, you can trace shifts in linguistic register, tone, and
+historical strata across a book or a corpus. That first version (<a
+href="file:///2013/11/introducing-the-macro-etymological-analyzer/">2013–2014</a>)
+was a LAMP-stack PHP web app, built on Gerard de Melo’s Etymological
+Wordnet, that I <a
+href="file:///presentations/dh2014/index.html">presented at the
+conference Digital Humanities in 2014</a>. A couple of years later, I
+rewrote it as a Python command-line tool (<a
+href="file:///2016/06/introducing-macroetym-cli/">Macroetym v2</a>),
+which I used for studies of <a
+href="file:///2015/05/macroetymology-of-portrait-paper/">James Joyce’s
+<em>A Portrait of the Artist as a Young Man</em></a>, <a
+href="file:///2016/07/paradise-lost-macroetymology/">Milton’s
+<em>Paradise Lost</em></a>, and <a
+href="file:///2017/06/macro-etymological-canterbury-tales/">Chaucer’s
+<em>Canterbury Tales</em></a>, and more.</p>
+<p>Back in 2013, one of the biggest corpora I was able to amass was the
+<a
+href="https://fedora.clarin-d.uni-saarland.de/clmet/clmet.html">Corpus
+of Late Modern English Texts, CLMET</a>, at 333 texts total. But now
+that I have a little bit of time over the holidays, (and now that
+agentic coding has made some things easier), I pointed a revised
+Macro-Etymological Analyzer at the HathiTrust Extracted Features
+dataset, as tagged and filtered into fiction by Ted Underwood, Patrick
+Kimutis, and Jessica Witte’s <a
+href="https://github.com/tedunderwood/noveltmmeta/tree/master/metadata">NovelTM</a>
+project <span class="citation" data-cites="underwood2020noveltm">(<a
+href="#ref-underwood2020noveltm" role="doc-biblioref">Underwood,
+Kimutis, et al.</a>)</span>.</p>
+<p>My earlier experiments mostly focused on single texts and single
+authors. Over the past year, I’ve rewritten most of <a
+href="https://github.com/JonathanReeve/macro-etym">Macroetym</a> as v3,
+along with a new interactive web workbench at <a
+href="https://macro-etym.org">macro-etym.org</a>. The goal was to
+overhaul its etymological database, language taxonomy, historical
+stopping rules, and speed so it could easily handle a hundred thousand
+novels. I’ve run this new version against two large collections: the <a
+href="https://corpus-db.org">Corpus-DB</a> catalog of public-domain
+texts and scholarly editions (which I’ll cover in a separate post), and
+the deduplicated HathiTrust Research Center (HTRC) Extracted Features
+2.5 English fiction dataset paired with NovelTM metadata, which comes
+out to 108,864 quality-filtered novels and 8.78 billion word tokens
+spanning 1700 to 2009.</p>
+<p>Here, I’ll describe how the new Macroetym v3 works, look at what
+those 108,864 HathiTrust novels reveal about three centuries of English
+prose style, test how sensitive these findings are to corpus sampling by
+comparing five different NovelTM subsets, and inspect the etymological
+extremes of the corpus up close.</p>
+<h1 id="rewriting-macroetym">Rewriting Macroetym</h1>
+<p>In the first couple of major versions of Macroetym, I relied on <a
+href="http://etym.org/">Gerard de Melo’s wonderful Etymological
+Wordnet</a> <span class="citation" data-cites="deMeloEtymWN2014">(<a
+href="#ref-deMeloEtymWN2014" role="doc-biblioref">Melo</a>)</span>.
+After Macroetym grew, though, the limits of this backend data were
+beginning to show. It was a static TSV without part-of-speech
+disambiguation, it struggled with multi-step derivation chains, it
+missed thousands of inflected literary forms, and it didn’t include a
+formal phylogenetic tree or date ranges for its donor languages. So to
+use it I had to make a lot of manual edits to avoid loops (words whose
+etymologies eventually pointed back to the words themselves, for
+whatever reason), erroneous etymologies, and more.</p>
+<h2 id="upgrading-the-data-kaikki-and-glottolog">Upgrading the Data:
+Kaikki and Glottolog</h2>
+<p>Version 3 replaces the Etymological Wordnet with two actively
+maintained, open linguistic resources, which Macroetym compiles locally
+into an indexed SQLite database (about 2.1 GB):</p>
+<ul>
+<li><strong><a href="https://kaikki.org/">Kaikki.org</a>:</strong> Tatu
+Ylonen’s structured JSONL extractions of Wiktionary, which preserve full
+etymology entries and sense-level part-of-speech tags across hundreds of
+languages.</li>
+<li><strong><a href="https://glottolog.org/">Glottolog-CLDF</a>
+(v5.2.1):</strong> Built on the Cross-Linguistic Data Formats
+linked-open-data standard (CSVW metadata, canonical Glottocodes, ISO
+639-3 cross-references, and Newick phylogenetic trees), Glottolog gives
+Macroetym a principled language phylogeny along with historical
+attestation date spans.</li>
+</ul>
+<p>I also replaced NLTK, the Natural Language ToolKit, with SpaCy
+(bundling eight medium-sized models, plus SudachiPy for Japanese and
+automatic language detection). Lookups now prioritize the document’s
+target language and map SpaCy’s Universal POS tags onto Wiktionary’s
+part-of-speech categories, so homographs like <em>bear</em> the noun
+versus <em>bear</em> the verb (or <em>scale</em>, <em>mean</em>, and
+<em>race</em>) resolve to their proper etymological histories. The
+parser also handles irregular verbs and derivational morphology. Over
+the HathiTrust corpus, that gives a 99.35% median token classification
+rate.</p>
+<h2 id="etymological-horizons">Etymological Horizons</h2>
+<p>One of the trickier conceptual decisions in computational etymology
+is deciding how far back to trace a word. Etymology is a continuous
+chain through time. If you follow every chain all the way to its deepest
+reconstructed root, then Old English, Old Norse, Old French, Classical
+Latin, and Ancient Greek all collapse into Proto-Indo-European, erasing
+the stylistic contrasts I want to study. On the other hand, if you stop
+at the immediate parent stage (Middle English, for instance) then
+Anglo-Saxon <em>house</em> and Norman French <em>mansion</em> look
+identical, leaving only post-1500 loanwords visible. So rather than
+hard-coding a single cutoff, like I did in previous versions, Macroetym
+v3 uses Glottolog-CLDF’s date spans and ISO 639-3 period boundaries to
+let you choose among four explicit historical horizons:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Horizon</th>
+<th>Approximate Era</th>
+<th>Stopping Behavior (for English)</th>
+<th>What It Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modern</td>
+<td>ca. 1100–1500+ CE</td>
+<td>Stops at immediate parent stage (e.g., Middle English)</td>
+<td>Post-1500 modern borrowings only</td>
+</tr>
+<tr class="even">
+<td>Medieval (default)</td>
+<td>ca. 450–1350 CE</td>
+<td>Stops at Old English, Old Norse, Old French / Anglo-Norman, or
+direct Latin</td>
+<td>Separates post-Conquest French loans from direct
+Renaissance/Classical Latin, and Danelaw Norse from native Old
+English</td>
+</tr>
+<tr class="odd">
+<td>Classical</td>
+<td>ca. 500 BCE–500 CE</td>
+<td>Traces Old English and Old Norse to Proto-Germanic; traces Old
+French back to Classical/Vulgar Latin</td>
+<td>Broad Classical vs. Germanic split, stopping before
+Proto-Indo-European</td>
+</tr>
+<tr class="even">
+<td>Deep</td>
+<td>ca. 3500 BCE+</td>
+<td>Traces to the deepest reconstructed root (Proto-Indo-European,
+Proto-Semitic, Sanskrit, etc.)</td>
+<td>Deep comparative philology and non-Indo-European strata</td>
+</tr>
+</tbody>
+</table>
+<p>For English literary history, the Medieval horizon is the default,
+and for good reason. It keeps Old French (courtly, polite, and everyday
+post-1066 borrowings) separate from direct Latin (Renaissance, legal,
+scholastic, and scientific vocabulary), while also distinguishing Old
+Norse (Danelaw vernacular vocabulary) from Old English. As it turns out
+in the HathiTrust data below, those finer strata tell a much more
+interesting story than a simple “Germanic vs. Latinate” binary.</p>
+<h2 id="taxonomic-grouping">Taxonomic Grouping</h2>
+<p>Orthogonal to historical depth is taxonomic grouping, which walks
+Glottolog’s phylogenetic tree at three levels:</p>
+<ul>
+<li><strong>Individual Language:</strong> Keeps every donor language
+separate at the chosen horizon (Old English, Old Norse, Old French,
+Anglo-Norman, Latin, Ancient Greek, Middle Dutch, and so on).</li>
+<li><strong>Language Family (default):</strong> Groups languages into
+macro-branches such as Germanic, Latinate, Hellenic, Celtic, Semitic,
+Indo-Aryan, Sinitic, Japonic, and Indigenous American.</li>
+<li><strong>Higher-Level Phylum:</strong> Aggregates branches into
+top-level phyla (Indo-European, Afroasiatic, Sino-Tibetan, Uralic,
+Austronesian).</li>
+</ul>
+<p>For close reading of single texts, <a
+href="https://macro-etym.org">macro-etym.org</a> generates interactive
+charts, phylogenetic word-cloud treemaps, chapter and window arcs, most
+and least Latinate passages, and annotated editions. For corpus-scale
+work, the same engine runs offline in batch mode over Apache
+Parquet.</p>
+<h1 id="scaling-up-with-hathitrust-extracted-features">Scaling Up with
+HathiTrust Extracted Features</h1>
+<p>Why turn to HathiTrust when I already maintain <a
+href="https://corpus-db.org">Corpus-DB</a>? Public-domain full-text
+archives like Project Gutenberg have two well-known blind spots in
+English literary history: a sharp 1929 US copyright cliff, and a thinner
+early nineteenth-century gap (roughly 1800 to 1850) between
+eighteenth-century TCP collections (which stop at 1800) and
+mid-Victorian digitizations.</p>
+<p>HathiTrust Research Center (HTRC) Extracted Features 2.5 gets around
+both problems by providing non-consumptive, page-level,
+part-of-speech-tagged token counts across 18.7 million digitized library
+volumes, including in-copyright twentieth- and twenty-first-century
+fiction. In their 2020 <em>Journal of Cultural Analytics</em> report,
+“NovelTM Datasets for English-Language Fiction, 1700–2009,” Underwood,
+Kimutis, and Witte organize HathiTrust’s English fiction into three long
+lists and four smaller subsets <span class="citation"
+data-cites="underwood2020noveltm">(<a href="#ref-underwood2020noveltm"
+role="doc-biblioref">Underwood, Kimutis, et al.</a>)</span>:</p>
+<ul>
+<li><strong>Three long lists:</strong> a full volume catalog (210,266
+volumes, including ~72,000 duplicate copies and later reprint
+editions—for instance, over twenty editions and multiple physical copies
+of George Eliot’s <a
+href="https://corpus-db.org/works/wd:Q313129"><em>Middlemarch</em></a>),
+a printing-level catalog (176,650 bibliographic records deduplicated by
+printing), and a title-level catalog (138,137 work-level deduplicated
+titles, retaining the earliest available edition of each work).</li>
+<li><strong>Four shorter subsets (1800–2009):</strong> a manually
+checked random title subset (with human-verified dates, nationalities,
+genres, and author gender), a reprint-weighted manually checked subset,
+a gender-balanced subset, and an algorithmically selected list of the
+most frequently reprinted novels within 25 years of publication.</li>
+</ul>
+<p>To avoid over-counting canonical works that appear in dozens of
+library editions, I ran Macroetym’s HathiTrust batch analyzer across the
+entire work-level deduplicated early-edition fiction list (keeping only
+volumes the NovelTM classifier judged more likely to be fiction than
+nonfiction), plus all four smaller subsets. For each volume, it reads
+only the body-text part-of-speech token counts on each page
+(automatically leaving out running headers and footers), translates Penn
+Treebank part-of-speech tags into Universal POS tags while excluding
+proper nouns, numbers, and punctuation to match my Corpus-DB SpaCy
+pipeline, and looks up each unique word-and-part-of-speech pair once in
+a shared lexicon cache. To handle eighteenth- and nineteenth-century OCR
+noise without mangling modern words, it applies NovelTM’s OCR correction
+rules and historical variant-spelling lists strictly as a fallback when
+a direct Wiktionary lookup fails, rescuing long-s OCR artifacts
+(<em>majeſty</em> → <em>majesty</em>) and older spellings
+(<em>publick</em> → <em>public</em>, <em>compleat</em> →
+<em>complete</em>).</p>
+<p>After analyzing 110,578 volumes and filtering for works with at least
+10,000 word tokens, at least 85% classified vocabulary, and publication
+dates between 1700 and 2009, the corpus comes to 108,864 deduplicated
+novels and 8.78 billion word tokens—including 6,627 novels from
+1800–1850, 58,518 post-1929 novels (1930–2009), and 2,440 novels from
+Underwood’s human-verified gold subset.</p>
+<h1 id="findings">Findings</h1>
+<h2
+id="three-centuries-of-de-latinization-and-a-modest-postwar-rebound">Three
+Centuries of De-Latinization (and a Modest Postwar Rebound)</h2>
+<p>The biggest pattern across all 108,864 novels is unmistakable.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-01-over-time.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 1: Five-year rolling mean and interquartile range across
+108,864 deduplicated HathiTrust novels (1700–2009), overlaid with
+Underwood’s human-verified subset (dashed purple, <em>n</em> = 2,440)
+and seven canonical literary landmarks with notably high (crimson
+diamonds) or low (blue diamonds) Latinate diction. This scatter plot is
+interactive: hover over any dot to see the novel’s title, author, year,
+and etymological breakdown, or drag to zoom in. Use the dropdown menu to
+switch between Latinate (all words and content words only), Old French,
+Direct Latin, Germanic, Old English, Old Norse, and Ancient Greek.</p></figcaption></figure>
+<p>During the second half of the eighteenth century, the Latinate share
+of English fiction actually rises, climbing from 19.71% of all words in
+the 1750s to a peak of 22.76% in 1805–1809. Once stopwords are removed,
+that peak reaches 57.29%–57.67% of all content words. This upward leg
+corroborates Ryan Heuser’s “unintuitive finding that the rise of the
+novel coincides with a <em>rise</em> and not a fall in abstract language
+within fiction,” where “the early realist novel is in fact far more
+saturated with abstract and idealized words, with ‘virtue’ and
+‘fidelity,’ than is the romance and other seventeenth-century fiction”
+<span class="citation" data-cites="heuser2019abstraction">(<a
+href="#ref-heuser2019abstraction"
+role="doc-biblioref">Heuser</a>)</span>. It is the high-water mark of
+Johnsonian, sentimental, Gothic, and Regency prose: Samuel Johnson’s
+periodic style, Ann Radcliffe’s atmospheric descriptions, Frances
+Burney, Maria Edgeworth, Jane Porter, and Jane Austen, where moral
+evaluation and social judgment play out in balanced Romance abstractions
+like <em>countenance</em>, <em>sensibility</em>, <em>propriety</em>,
+<em>solicitude</em>, <em>affliction</em>, and <em>complacency</em>.</p>
+<p>Then, starting around 1815, the English novel begins a steady,
+130-year retreat from Latinate diction:</p>
+<ul>
+<li><strong>All words:</strong> Mean Latinate density drops from 22.76%
+(1807) to 18.54% (1857), 17.05% (1882), and 16.16% (1932), reaching its
+three-century low point of 15.41% in 1940–1944. From there, it rebounds
+modestly across the postwar decades to 16.30% in 1980–1984 and plateaus
+near 16.19%–16.21% through 2009.</li>
+<li><strong>Content words only:</strong> Excluding stopwords, the drop
+is even steeper, from 57.29% in 1807 down to 38.95% in 1940–1944—an
+18-percentage-point shift in the lexical core of the novel—before edging
+back to 39.61%–40.28% in 1980–2009.</li>
+<li><strong>Old English:</strong> Over the same span, Old English
+vocabulary climbs from a trough of 74.06% (1797) to a
+mid-twentieth-century peak of 79.82% (1942), settling around 78.8%
+through 2009.</li>
+</ul>
+<p>Underwood’s human-verified subset (the dashed purple line, <em>n</em>
+= 2,440) tracks the full 108,864-novel curve remarkably closely, falling
+from 22.22% in the 1800s to 15.58% in the 1950s before rebounding to
+16.36% in the 2000s (and 56.64% → 39.73% → 40.31% on content words).</p>
+<p>This curve lines up closely with two landmark findings in
+computational literary studies. In their Stanford Literary Lab study of
+2,958 nineteenth-century British novels, Ryan Heuser and Long Le-Khac
+documented a “concomitant concretization of novelistic language” as
+narration moves “from explicit to implicit narration, from conspicuous
+commentary to the dramatization of abstractions, qualities, and values
+through physical detail”—what they call “a fundamental shift in
+narration from telling to showing” <span class="citation"
+data-cites="heuser_quantitative_2012">(<a
+href="#ref-heuser_quantitative_2012" role="doc-biblioref">Heuser and
+Le-Khac</a>)</span>. Working across a longer timeline, Ted Underwood
+argues that these changes are “parts of a single differentiating process
+that defined the subject, style, and pace of fiction through opposition
+to nonfiction,” observing that “a wide range of artistic movements,
+often said to conflict with each other, sometimes said to have sought
+rapprochement with ‘ordinary language,’ have all actually pushed fiction
+farther away from the language, themes, and narrative strategies of
+nonfiction” <span class="citation"
+data-cites="underwood2019distant underwood2012emergence underwood_why_2013">(<a
+href="#ref-underwood2019distant" role="doc-biblioref">Underwood,
+<em>Distant Horizons</em></a>; see also <a
+href="#ref-underwood2012emergence" role="doc-biblioref">Underwood and
+Sellers</a>; <a href="#ref-underwood_why_2013"
+role="doc-biblioref">Underwood, <em>Why <span>Literary Periods
+Mattered</span></em></a>)</span>.</p>
+<p>Macro-etymology exposes the historical linguistic layer underneath
+that semantic shift. Because English vocabulary was stratified after
+1066, the divide between abstract moral judgment and concrete sensory
+action maps directly onto the divide between Romance and Germanic words.
+Moving from an eighteenth-century essayistic narrator—the lineage Ian
+Watt traces from Addison, Defoe, and Richardson <span class="citation"
+data-cites="watt1957rise">(<a href="#ref-watt1957rise"
+role="doc-biblioref">Watt</a>)</span>—toward nineteenth-century realist
+dialogue, free indirect discourse, and twentieth-century minimalism
+means steadily trading Latinate abstractions for Germanic verbs, nouns,
+and idioms. It is telling that the three-century nadir in Latinate
+diction lands in 1940–1944 (15.41%), the era of Hemingway, Hammett,
+Chandler, and Steinbeck—and just two years before George Orwell
+complained that “bad writers, and especially scientific, political and
+sociological writers, are nearly always haunted by the notion that Latin
+or Greek words are grander than Saxon ones” <span class="citation"
+data-cites="orwell1946politics">(<a href="#ref-orwell1946politics"
+role="doc-biblioref">Orwell</a>)</span>. As the next chart shows,
+Orwell’s target was already creeping back into print.</p>
+<h2
+id="comparing-noveltm-subsets-and-catching-a-sampling-artifact">Comparing
+NovelTM Subsets (and Catching a Sampling Artifact)</h2>
+<p>A central methodological argument of the NovelTM report—written in
+dialogue with critiques of large-scale library sampling by Katherine
+Bode, Jeremy Rosen, and James F. English <span class="citation"
+data-cites="bode2017equivalence bode2018world">(<a
+href="#ref-bode2017equivalence" role="doc-biblioref">Bode, <span>“The
+Equivalence of ’Close’ and ’Distant’ Reading”</span></a>; <a
+href="#ref-bode2018world" role="doc-biblioref">Bode, <em>A World of
+Fiction</em></a>)</span>—is that instead of arguing in the abstract
+about whether a single corpus is “representative,” researchers should
+compare differently constructed subsets side by side to test for
+selection bias and Simpson’s paradox, “the possibility that an apparent
+correlation between two variables will dissolve when a population is
+decomposed into constituent groups” <span class="citation"
+data-cites="underwood2020noveltm">(<a href="#ref-underwood2020noveltm"
+role="doc-biblioref">Underwood, Kimutis, et al.</a>)</span>.</p>
+<p>Figure 2 shows that exact test across five subsets of the data from
+1800 to 2009: the full deduplicated title archive (<em>n</em> =
+108,484), a decade-balanced sample capped at 1,000 novels per decade
+(<em>n</em> = 23,641), Underwood’s human-verified random title subset
+(<em>n</em> = 2,404), the gender-balanced subset (<em>n</em> = 1,482),
+and the frequently reprinted popular subset (<em>n</em> = 2,060).</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-08-subset-comparison.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 2: Comparing five NovelTM subsets across 1800–2009: the full
+deduplicated archive (solid black, <em>n</em> = 108,484), a 1,000/decade
+balanced sample (dashed orange, <em>n</em> = 23,641), the human-verified
+title subset (teal, <em>n</em> = 2,404), the gender-balanced subset
+(dash-dot green, <em>n</em> = 1,482), and frequently reprinted / popular
+novels (purple, <em>n</em> = 2,060). Use the dropdown to compare across
+all eight linguistic groups.</p></figcaption></figure>
+<p>Comparing these five lines turned up two striking results:</p>
+<ol>
+<li><strong>The historical arc is remarkably robust:</strong> Whether
+you use the full 108,484-novel archive, the manually verified subset
+(which removes ~9% algorithmic nonfiction/juvenile errors and corrects
+publication dates by hand), the gender-balanced subset (equal men and
+women per 5-year window), or the frequently reprinted subset, every
+curve traces the same nineteenth-century decline from ~22% down to
+~15.5% in the 1940s–1950s and the same modest postwar rebound to
+~16.2%–16.4%. Neither author-gender composition nor metadata/genre noise
+explains away the trend.</li>
+<li><strong>The 1,000/decade balanced sample has a subtle
+classifier-sorting bias:</strong> Notice how the dashed orange line
+(“Balanced 1,000/decade”) matches the full archive through 1859 (where
+every available novel was included) and then drifts 0.6 to 1.0
+percentage points below every other subset from 1870 to 2009 (15.19% vs.
+16.21% in the 2000s, and 37.97% vs. 39.76% on content words). In my
+first experiments with a smaller sample of this dataset, I’d capped each
+post-1860 decade at 1,000 novels by sorting on NovelTM’s estimated
+nonfiction probability first—taking the 1,000 books per decade that
+Underwood’s classifier was <em>most</em> confident were fiction (a mean
+nonfiction probability of 0.05 in 1980–2009, versus 0.19 across the full
+archive). But it looks like that nonfiction-probability score correlates
+positively with Latinate diction: novels with formal, essayistic,
+technical, or speculative prose look slightly more “nonfiction-like” to
+a lexical classifier, so sorting for the lowest nonfiction probability
+quietly skewed the balanced sample toward colloquial, dialogue-heavy
+fiction. Running the full 108,864-novel archive immediately brought the
+main curve into tight alignment with Underwood’s unbiased human-verified
+(16.36%) and gender-balanced (16.16%) subsets.</li>
+</ol>
+<h2 id="old-french-direct-latin-and-old-norse">Old French, Direct Latin,
+and Old Norse</h2>
+<p>Stopping at “Germanic vs. Latinate” grouping, as I’d done with
+previous versions of Macroetym, would miss one of the more surprising
+patterns in this dataset. Because Macroetym v3 stops at the medieval
+horizon and separates individual donor languages, it becomes possible to
+watch Old French, Direct Latin, Old Norse, and Ancient Greek move
+independently across 260 years.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-05-etymological-layers.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 3: Independent trajectories of four non-Old-English
+etymological strata across 108,833 English novels (1750–2009, 5-year
+bins, Medieval horizon).</p></figcaption></figure>
+<p>They don’t move together at all.</p>
+<p>Almost the entire nineteenth-century Latinate drop is driven by Old
+French and Anglo-Norman, which fall from 18.09% in 1807 to 11.87% in
+1942 before ticking slightly up to 12.27%–12.42% in 1982–2007. That
+Norman-French layer absorbs most of the retreat from polite,
+sentimental, courtly, and moral-evaluative prose.</p>
+<p>Direct Latin behaves quite differently. It drops during the
+nineteenth century, falling from a Regency and Johnsonian peak of 3.44%
+(1812) down to a late-Victorian low of 2.36% (1897), and then climbs
+steadily back across the twentieth century to 2.77% by 2007 (and 2.83%
+in the human-verified subset). Even as fiction left behind the polite
+French vocabulary of the drawing room, twentieth-century novels took in
+a fresh wave of direct Latin technical, psychological, bureaucratic, and
+institutional vocabulary—accounting for a large share of the postwar
+rebound in Figure 1.</p>
+<p>Meanwhile, Old Norse climbs steadily across the entire period, rising
+from 2.53% in 1807 to 3.93% in 2007—a 55% relative increase that appears
+across every subset. Why would twenty-first-century novels sound more
+Viking than Jane Austen? It makes a lot more sense once you look at what
+Old Norse actually gave English: colloquial, bodily, conversational,
+everyday words like <em>get</em>, <em>take</em>, <em>give</em>,
+<em>call</em>, <em>want</em>, <em>seem</em>, <em>look</em>,
+<em>guess</em>, <em>hit</em>, <em>cut</em>, <em>happen</em>,
+<em>smile</em>, <em>skin</em>, <em>leg</em>, <em>window</em>,
+<em>sky</em>, <em>kid</em>, <em>guy</em>, along with the pronouns
+<em>they</em>, <em>them</em>, and <em>their</em>. As fiction moves from
+formal narration toward dialogue, physical action, and casual speech,
+the Danelaw layer of English quietly grows.</p>
+<p>Ancient Greek, though tiny in absolute share, nearly quadruples over
+the same span, rising from 0.034%–0.046% in the late eighteenth century
+to 0.138% by 2007 as medical, psychiatric, scientific, and technical
+terms become more common in modern fiction. Think about how words like
+<em>carbohydrates</em> have slowly replaced <em>breads.</em> (I’ve been
+daydreaming about writing a separate post about this process, which I’m
+toying with calling “The Molecularization of English.”)</p>
+<h2 id="british-american-and-commonwealth-fiction">British, American,
+and Commonwealth Fiction</h2>
+<p>Grouping the full corpus by publishing region (using NovelTM’s
+human-verified nationalities and MARC 008 place codes) makes it possible
+to compare British and Irish (<em>n</em> = 27,263), American (<em>n</em>
+= 64,961), and Commonwealth (<em>n</em> = 4,299: Canada, Australia, New
+Zealand, India) fiction across 260 years—with over eight times as many
+Commonwealth novels as my earlier run.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-02-uk-vs-us.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 4: British &amp; Irish (<em>n</em> = 27,263), American
+(<em>n</em> = 64,961), and Commonwealth (<em>n</em> = 4,299) fiction
+across 1750–2009, with 95% confidence ribbons. Use the dropdown to
+compare across etymological layers.</p></figcaption></figure>
+<p>Throughout the nineteenth century, British and Irish novels stay
+noticeably more Latinate than American novels: 22.27% vs. 21.01% in the
+1800s, 20.12% vs. 18.81% in the 1840s, and 19.05% vs. 18.42% in the
+1850s. In <em>The Colloquial Style in America</em>, Richard Bridgman
+argues that American prose shifted between 1825 and 1925 “towards
+greater concreteness of diction and simplicity in syntax,” beginning in
+regional dialect and fictional dialogue and progressively eliminating
+“long words” until the style culminated in Hemingway <span
+class="citation" data-cites="bridgman1966colloquial">(<a
+href="#ref-bridgman1966colloquial"
+role="doc-biblioref">Bridgman</a>)</span>. Figure 4 gives that stylistic
+history a quantitative timeline—and pushes the divergence even earlier
+than Bridgman’s claim that “with Cooper’s generation the boundary
+between British and American literature remains uncertain,” since
+American fiction already runs more than a percentage point less Latinate
+than British fiction from 1800 through 1849. The gap opens again in the
+interwar and wartime decades—American novels hit the regional low point
+of 15.32% in the 1940s compared to 16.12% in British fiction—and by the
+2000s American fiction also leads in both Old Norse (3.98% vs. 3.86% in
+UK fiction) and Ancient Greek (0.151% vs. 0.125%).</p>
+<p>With 4,299 Commonwealth novels now in the sample, the
+late-twentieth-century Commonwealth curve looks much firmer too. From
+the 1980s through 2009, Commonwealth fiction sits slightly above both
+British and American fiction in Latinate density (16.47% in the 1990s
+and 16.34% in the 2000s, compared with 16.35%/16.14% UK and
+16.04%/16.02% US). It’s a modest margin, but it holds across nearly
+2,000 novels from 1990–2009 and points toward an intriguing postcolonial
+dynamic—perhaps Anglophone literary fiction from India, Canada,
+Australia, and New Zealand leans slightly more toward formal,
+essayistic, or cosmopolitan registers than postwar American
+minimalism.</p>
+<h2 id="author-gender">Author Gender</h2>
+<p>On Underwood’s human-verified gender subsets (Men, <em>n</em> =
+1,667; Women, <em>n</em> = 911), there’s a striking crossover right in
+the middle of the nineteenth century.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-03-gender.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 5: Author gender and etymological register across two
+centuries (1800–2009) on Underwood’s human-verified subsets (Men
+<em>n</em> = 1,667; Women <em>n</em> = 911), with 95% confidence
+ribbons.</p></figcaption></figure>
+<p>In the first half of the nineteenth century (1800–1849), women
+novelists are actually slightly more Latinate than men: 22.49% vs.
+22.01% in the 1800s, and 57.34% vs. 56.25% on content words. This fits
+Nancy Armstrong’s argument in <em>Desire and Domestic Fiction</em> that
+early domestic novels—drawing on eighteenth-century conduct books—helped
+forge middle-class authority by replacing aristocratic status with a
+“gender-determined subjectivity” articulated in a moral, evaluative
+language of propriety and interior character <span class="citation"
+data-cites="armstrong1987desire">(<a href="#ref-armstrong1987desire"
+role="doc-biblioref">Armstrong</a>)</span>.</p>
+<p>Then, between 1850 and 1865, the two lines cross and stay separated
+for the next 150 years. From the mid-Victorian period through 2009,
+novels by women are consistently more Germanic and less Latinate than
+novels by men: by the 1920s, 15.16% vs. 16.20% (38.18% vs. 41.03% on
+content words), and by the 1980s, 15.04% vs. 16.98% (37.24% vs. 41.91%
+on content words).</p>
+<p>Reading this alongside Ted Underwood, David Bamman, and Sabrina Lee’s
+work on gender in fiction—which finds that “while gender roles were
+becoming more flexible, the attention actually devoted to women was
+declining,” and that “gender boundaries are consistently more
+predictable in books by men, across the whole timeline” <span
+class="citation"
+data-cites="underwood2018transformation underwood2019distant jockers2016understanding">(<a
+href="#ref-underwood2018transformation" role="doc-biblioref">Underwood,
+Bamman, et al.</a>; <a href="#ref-underwood2019distant"
+role="doc-biblioref">Underwood, <em>Distant Horizons</em></a>; see also
+<a href="#ref-jockers2016understanding" role="doc-biblioref">Jockers and
+Kirilloff</a>)</span>—makes it clear there is little reason to reach for
+an essentialist explanation. Rather than a timeless difference in how
+men and women write, that 1850s crossover points to historical shifts in
+genre sorting, dialogue density, and subject matter. As nineteenth- and
+twentieth-century publishing markets increasingly divided domestic,
+relational, and dialogue-heavy fiction from institutional, military,
+political, and technical fiction (the genres that sit at the top of the
+Latinate chart below), those market divisions left a lasting
+etymological trace.</p>
+<h2 id="frequently-reprinted-fiction-vs.-the-general-archive">Frequently
+Reprinted Fiction vs. the General Archive</h2>
+<p>Does the fiction that stays in print sound different from the
+forgotten bulk of the library archive? NovelTM flags 2,060 frequently
+reprinted novels (works reprinted repeatedly within 25 years of
+publication) alongside 106,424 novels in the general HathiTrust
+archive.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-04-canon-vs-archive.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 6: Frequently reprinted / popular novels (<em>n</em> = 2,060)
+versus the full general HathiTrust library archive (<em>n</em> =
+106,424), 1800–2009, with 95% confidence ribbons.</p></figcaption></figure>
+<p>Between the 1820s and 1870s, the general library archive is clearly
+more Latinate than frequently reprinted novels (19.64% vs. 18.72% in the
+1840s; 18.74% vs. 17.87% in the 1850s), suggesting that popular early
+nineteenth-century favorites—like Scott’s dialogue-rich scenes or
+Dickens’s serialized novels—were already plainer and more vernacular
+than the average forgotten silver-fork or didactic novel. Starting in
+the 1880s, the lines cross, though compared against the full
+106,424-novel archive the twentieth-century divergence is subtle:
+frequently reprinted novels sit roughly 0.2 to 0.6 percentage points
+above the general archive in several decades (16.89% vs. 16.31% in the
+1910s, 16.54% vs. 16.00% in the 1960s, 16.70% vs. 16.19% in the 1990s,
+and 16.39% vs. 16.21% in the 2000s), while remaining virtually
+indistinguishable in the 1930s, 1940s, and 1980s.</p>
+<p>Figure 6 speaks directly to one of the sharpest methodological
+debates in computational literary studies: whether studying a massive
+digital archive overturns what literary historians learn from canonical
+or bestselling subsets. When Mark Algee-Hewitt, Franco Moretti, and
+their colleagues at the Stanford Literary Lab re-tested Heuser and
+Le-Khac’s decline of abstract values against the narrower
+Chadwyck-Healey canon, they asked bluntly: “Had they studied the old,
+narrower canon instead, would their results have changed? Figure 1.2
+provides the answer: no. The canon precedes the archive by about 15–20
+years; but the historical trajectory is the same” <span class="citation"
+data-cites="algee2016canon">(<a href="#ref-algee2016canon"
+role="doc-biblioref">Algee-Hewitt et al.</a>)</span>. On the
+etymological axis, the 1820s–1860s gap in Figure 6 reproduces that exact
+lead-lag relationship: frequently reprinted novels—the pool from which,
+as Algee-Hewitt et al. put it, “commercial publishers are still
+expecting to make profits two or three generations after their initial
+success”—move away from Latinate prose roughly a decade or two ahead of
+the forgotten bulk of the archive, before the rest of the field catches
+up <span class="citation"
+data-cites="algee2016canon porter2018popularity">(<a
+href="#ref-algee2016canon" role="doc-biblioref">Algee-Hewitt et al.</a>;
+see also <a href="#ref-porter2018popularity"
+role="doc-biblioref">Porter</a>)</span>.</p>
+<p>In their NovelTM report, Underwood, Kimutis, and Witte reached a
+similar conclusion when comparing subsets across HathiTrust:</p>
+<blockquote>
+<p>We have often found that choices about the definition of a sample
+make less difference than recent scholarly controversy might imply. … If
+we zoom in on a single decade, the synchronic contrasts between
+prominent and obscure writers may be striking. But along many axes of
+measurement those differences are dwarfed by diachronic contrasts across
+two centuries. Time is an important variable, and many historical
+changes affect all parts of the literary field in parallel ways. <span
+class="citation" data-cites="underwood2020noveltm">(<a
+href="#ref-underwood2020noveltm" role="doc-biblioref">Underwood,
+Kimutis, et al.</a>)</span></p>
+</blockquote>
+<p>Elsewhere in the same report, they note that “frequently-reprinted
+works often seem to be leading the upward trend in the nineteenth
+century,” adding that “that faint divergence might turn out to be an
+important clue about the processes underlying literary change” <span
+class="citation" data-cites="underwood2020noveltm">(<a
+href="#ref-underwood2020noveltm" role="doc-biblioref">Underwood,
+Kimutis, et al.</a>)</span> (see also <span class="citation"
+data-cites="underwood2019distant">Underwood (<a
+href="#ref-underwood2019distant" role="doc-biblioref"><em>Distant
+Horizons</em></a>)</span>, where “prominent and obscure writers are
+traveling together in the same direction, albeit at slightly (and
+interestingly) different speeds”). Macro-etymology confirms both halves
+of that claim. Across two centuries, time dwarfs popularity—both curves
+drop together from ~22% to ~16%—yet the subtle nineteenth-century lead
+of frequently reprinted fiction, followed by the post-1880 crossover as
+modernist and prestige fiction become slightly more Latinate than the
+mass archive, shows that the pace of stylistic change is not uniform
+across the literary field.</p>
+<h2 id="literary-genres">Literary Genres</h2>
+<p>Using the subject and genre headings bundled in NovelTM across all
+108,864 novels, I was able to compare the macro-etymological profiles of
+19 literary genres—now with hundreds to thousands of novels per genre,
+and rank them among ancestor languages.</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-07-genres-etymology.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 7: Mean etymological proportions across 19 fiction genres
+(1700–2009). Use the dropdown to re-sort by Latinate (all or content
+words), Old French, Direct Latin, Old English, Old Norse, or Ancient
+Greek.</p></figcaption></figure>
+<p>The rankings make a lot of intuitive sense once you look at them:</p>
+<ul>
+<li><strong>Most Latinate:</strong> Political &amp; Dystopian leads
+overall Latinate density (18.47% all words, 46.10% content words; 14.21%
+Old French, 3.09% Direct Latin, <em>n</em> = 298), reflecting the
+vocabulary of statecraft, ideology, surveillance, and bureaucracy. Spy
+&amp; Espionage (18.16%, <em>n</em> = 100), Science Fiction (18.13%,
+<em>n</em> = 966), and War &amp; Military (17.17%, <em>n</em> = 2,182)
+follow close behind.</li>
+<li><strong>Direct Latin and Ancient Greek:</strong> Switch the dropdown
+to Direct Latin or Ancient Greek and Science Fiction jumps to #1 in both
+categories (3.26% Direct Latin and 0.176% Ancient Greek), followed by
+Spy &amp; Espionage (3.19% Direct Latin) and Political &amp; Dystopian
+(3.09% Direct Latin) on the Latin axis, and Humorous &amp; Satire
+(0.165%), Suspense &amp; Thrillers (0.154%), Psychological Fiction
+(0.148%), and Detective &amp; Mystery (0.147%) on the Greek axis.
+Science fiction’s world-building leans heavily on neo-classical
+scientific compounds, while satirical, psychological, and detective
+fiction draw on diagnostic and institutional Greek and Latin terms.</li>
+<li><strong>Most Germanic / Old English:</strong> At the other end sit
+Domestic &amp; Family (79.98% Old English and only 14.96% Latinate,
+<em>n</em> = 1,846), Fantasy (79.97% Old English, 15.42% Latinate,
+<em>n</em> = 939), Christian &amp; Religious (79.88% Old English,
+showing the long shadow of the King James Bible), and Western &amp;
+Frontier (79.71% Old English, 15.16% Latinate). Western &amp; Frontier
+(2.26%) and Fantasy (2.29%) have the lowest Direct Latin shares in the
+entire dataset.</li>
+<li><strong>Highest Old Norse:</strong> Switch to Old Norse and Western
+&amp; Frontier takes the top spot at 4.07% (climbing to 4.30%–4.37% in
+1950–2009), followed by Domestic &amp; Family (3.97%), Suspense &amp;
+Thrillers (3.96%), War &amp; Military (3.89%), and Bildungsroman
+(3.88%)—fast-paced, colloquial, dialogue- and action-heavy genres.</li>
+</ul>
+<p>You can also watch genres evolve over time. Science Fiction stays
+remarkably flat and Latinate across the entire twentieth century
+(17.86%–18.29%, with Direct Latin steady around 3.2%–3.3%), whereas
+Western &amp; Frontier plunges from 19.48% in the 1870s down to
+13.86%–14.39% in 1930–1970 as it shifts from James Fenimore Cooper’s
+romantic frontier prose to terse twentieth-century pulp Westerns.
+Fantasy shows the opposite inflection: from 1870 through 1950 (the era
+of William Morris, George MacDonald, Lord Dunsany, and Tolkien’s
+deliberate Anglo-Saxon and Old Norse philological aesthetic), Fantasy
+sits at just 13.29%–14.22% Latinate and 1.49%–1.74% Direct Latin, before
+climbing to 16.36%–16.38% Latinate (2.68% Direct Latin) in 1990–2009 as
+urban, contemporary, and science-fantasy expand the genre beyond
+medievalist archaism.</p>
+<h2 id="checking-against-corpus-db">Checking Against Corpus-DB</h2>
+<p>Whenever you work with OCR-derived HathiTrust Extracted Features,
+it’s fair to wonder whether historical OCR noise or page-level
+tokenization is skewing the numbers. To check, I compared the full HTRC
+NovelTM archive (108,833 novels, 1750–2009) against a completely
+separate pipeline: <a href="https://corpus-db.org">Corpus-DB</a>’s
+clean, proofread Project Gutenberg, scholarly TEI P5, Chawton House
+pre-1850, and Wikisource fiction editions parsed with full-pipeline
+SpaCy (12,430 novels of at least 10,000 tokens, 1750–1930).</p>
+<figure class="interactive-chart"><div class="plotly-chart" data-chart-src="/assets/charts/htrc-06-htrc-vs-gutenberg.json"><p class="chart-loading">Loading interactive chart…</p></div><figcaption><p>Figure 8: Cross-corpus validation comparing two independent
+pipelines: HTRC Extracted Features 2.5 (solid orange, <em>n</em> =
+108,833) and Corpus-DB Project Gutenberg / TEI / Chawton House /
+Wikisource SpaCy parses (dashed blue, <em>n</em> = 12,430),
+1750–1930.</p></figcaption></figure>
+<p>From 1787 through 1930, the two completely independent pipelines
+track each other with striking precision. That cross-pipeline
+agreement—across OCR vs. proofread text, Extracted Features vs. full
+SpaCy parses, and academic library holdings vs. public-domain digital
+editions—gives strong confirmation that these macro-etymological
+trajectories are real features of English literary history.</p>
+<h2 id="etymological-extremes">Etymological Extremes</h2>
+<p>Averages tell the macro-historical story, but looking at the far
+tails of the distribution shows what the outer limits of English
+fictional diction actually look like. Restricting to adult novels of at
+least 20,000 word tokens (with at least 95% classified vocabulary)
+inside NovelTM’s human-verified and frequently reprinted subsets filters
+out most misclassified nonfiction—though even in the algorithmic reprint
+list, occasional technical treatises like Christopher Day’s <em>Places
+of the Soul</em> (1990, 29.32%) or John Morley’s <em>Critical
+Miscellanies</em> (1871, 27.79%) surface at the very top, a concrete
+reminder of the ~9% classifier noise Underwood, Kimutis, and Witte
+document. Once those nonfiction outliers are set aside, the highest- and
+lowest-Latinate real novels in HathiTrust fall into vivid, recognizable
+clusters.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Title</th>
+<th>Author</th>
+<th>Year</th>
+<th>Latinate (All)</th>
+<th>Latinate (Content)</th>
+<th>Old French</th>
+<th>Direct Latin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://babel.hathitrust.org/cgi/pt?id=njp.32101066458462"><em>Liberality
+and Prejudice: A Tale</em></a></td>
+<td>Eliza A. Coxe</td>
+<td>1813</td>
+<td>29.58%</td>
+<td>69.08%</td>
+<td>22.8%</td>
+<td>5.5%</td>
+</tr>
+<tr class="even">
+<td><em>The Revolt of the Bees</em></td>
+<td>John Minter Morgan</td>
+<td>1839</td>
+<td>29.46%</td>
+<td>69.97%</td>
+<td>23.0%</td>
+<td>5.1%</td>
+</tr>
+<tr class="odd">
+<td><em>Demetrius, a Russian Romance</em></td>
+<td>Anonymous</td>
+<td>1813</td>
+<td>29.00%</td>
+<td>69.29%</td>
+<td>22.9%</td>
+<td>4.4%</td>
+</tr>
+<tr class="even">
+<td><em>Geraldine of Desmond</em></td>
+<td>Miss Crumpe</td>
+<td>1829</td>
+<td>28.71%</td>
+<td>65.62%</td>
+<td>22.5%</td>
+<td>4.9%</td>
+</tr>
+<tr class="odd">
+<td><em>Alicia de Lacy</em></td>
+<td>Jane West</td>
+<td>1814</td>
+<td>28.10%</td>
+<td>65.86%</td>
+<td>21.9%</td>
+<td>4.8%</td>
+</tr>
+<tr class="even">
+<td><em>Mr. Tompkins Explores the Atom</em></td>
+<td>George Gamow</td>
+<td>1944</td>
+<td>27.60%</td>
+<td>64.98%</td>
+<td>20.0%</td>
+<td>6.4%</td>
+</tr>
+<tr class="odd">
+<td><em>The Missionary: An Indian Tale</em></td>
+<td>Lady Sydney Morgan</td>
+<td>1811</td>
+<td>27.40%</td>
+<td>62.83%</td>
+<td>21.1%</td>
+<td>5.0%</td>
+</tr>
+<tr class="even">
+<td><em>Marcus Flaminius</em></td>
+<td>Ellis Cornelia Knight</td>
+<td>1808</td>
+<td>27.21%</td>
+<td>70.48%</td>
+<td>21.5%</td>
+<td>4.3%</td>
+</tr>
+<tr class="odd">
+<td><a href="https://corpus-db.org/works/wd:Q2395365"><em>Memoirs of
+Emma Courtney</em></a></td>
+<td>Mary Hays</td>
+<td>1796</td>
+<td>26.04%</td>
+<td>62.71%</td>
+<td>20.4%</td>
+<td>4.5%</td>
+</tr>
+</tbody>
+</table>
+<p>Nearly the entire Latinate ceiling in HathiTrust belongs to two
+traditions: Regency sentimental, philosophical, and historical romances
+published right at Figure 1’s 1796–1839 peak (Coxe, Morgan, Crumpe,
+West, Knight, Hays), and mid-twentieth-century scientific fiction like
+physicist George Gamow’s <em>Mr. Tompkins Explores the Atom</em> (1944,
+whose 6.4% Direct Latin share outstrips even the Regency novelists). At
+#1 sits Eliza A. Coxe’s subscription novel <a
+href="https://babel.hathitrust.org/cgi/pt?id=njp.32101066458462"><em>Liberality
+and Prejudice: A Tale</em></a> (1813)—an uncanny titular coincidence
+with Jane Austen’s <a
+href="https://corpus-db.org/works/wd:Q170583"><em>Pride and
+Prejudice</em></a>, published the same year (coincidentally, Coxe’s
+publisher, B. &amp; R. Crosby &amp; Co., was still sitting on Austen’s
+unpublished manuscript of <em>Susan</em>, later <a
+href="https://corpus-db.org/works/wd:Q477508"><em>Northanger
+Abbey</em></a>). Rather than one novelist reacting to the other, both
+titles reflect a Regency fashion for paired Latinate moral abstractions
+(“X and Y”: <a href="https://corpus-db.org/works/wd:Q274744"><em>Sense
+and Sensibility</em></a>, <em>Pride and Prejudice</em>, <em>Liberality
+and Prejudice</em>, <em>Vice and Virtue</em>) right at the statistical
+zenith of Latinate prose.</p>
+<p>The Germanic floor tells an equally coherent story, splitting cleanly
+between medievalist / Nordic purism and terse vernacular realism:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Title</th>
+<th>Author</th>
+<th>Year</th>
+<th>Latinate (All)</th>
+<th>Latinate (Content)</th>
+<th>Old English</th>
+<th>Old Norse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://corpus-db.org/works/wd:Q7766837"><em>The Story of
+the Glittering Plain</em></a></td>
+<td>William Morris</td>
+<td>1891</td>
+<td>6.89%</td>
+<td>17.99%</td>
+<td>88.3%</td>
+<td>4.3%</td>
+</tr>
+<tr class="even">
+<td><a href="https://corpus-db.org/works/wd:Q1755757"><em>Kristin
+Lavransdatter</em></a></td>
+<td>Sigrid Undset (trans.)</td>
+<td>1929</td>
+<td>7.87%</td>
+<td>21.54%</td>
+<td>87.9%</td>
+<td>3.8%</td>
+</tr>
+<tr class="odd">
+<td><a href="https://corpus-db.org/works/wd:Q2384134"><em>The Well at
+the World’s End</em></a></td>
+<td>William Morris</td>
+<td>1896</td>
+<td>7.97%</td>
+<td>21.31%</td>
+<td>88.1%</td>
+<td>3.5%</td>
+</tr>
+<tr class="even">
+<td><em>The Trees</em></td>
+<td>Conrad Richter</td>
+<td>1940</td>
+<td>8.02%</td>
+<td>20.43%</td>
+<td>85.1%</td>
+<td>5.6%</td>
+</tr>
+<tr class="odd">
+<td><em>Georgia Boy</em></td>
+<td>Erskine Caldwell</td>
+<td>1943</td>
+<td>8.81%</td>
+<td>22.65%</td>
+<td>85.8%</td>
+<td>4.6%</td>
+</tr>
+<tr class="even">
+<td><a href="https://corpus-db.org/works/wd:Q7239431"><em>Precious
+Bane</em></a></td>
+<td>Mary Webb</td>
+<td>1926</td>
+<td>8.88%</td>
+<td>23.40%</td>
+<td>85.7%</td>
+<td>4.4%</td>
+</tr>
+<tr class="odd">
+<td><em>Gone Fishin’</em></td>
+<td>Walter Mosley</td>
+<td>1997</td>
+<td>9.12%</td>
+<td>22.68%</td>
+<td>84.2%</td>
+<td>4.9%</td>
+</tr>
+<tr class="even">
+<td><em>The Old Man and the Sea</em></td>
+<td>Ernest Hemingway</td>
+<td>1952</td>
+<td>9.24%</td>
+<td>24.01%</td>
+<td>86.3%</td>
+<td>3.5%</td>
+</tr>
+</tbody>
+</table>
+<p>(Leaving aside deliberate monosyllabic children’s retellings such as
+Samuel Phillips Day’s 1872 <em>Reynard the Fox … in Words of One
+Syllable</em> at 9.09%.) At the bottom of the adult novel spectrum sits
+William Morris, for whom northern medievalism and Victorian socialism
+were parts of the same project. Deeply immersed in pre-medieval northern
+literature—translating Icelandic sagas with Eiríkr Magnússon and
+rendering <a
+href="https://corpus-db.org/works/w:pg:20431"><em>Beowulf</em></a> into
+archaic English—Morris associated the Latinate stratum of Victorian
+English with alienated commercial and bureaucratic prose, while
+idealizing early Icelandic society as a model of unalienated craft and
+fellowship. As Magnússon recalled, Morris held that “this dignity of
+style cannot be reached by the Romance element in English. If it is to
+be reached at all—and then only approximately—it must be by means of the
+Teutonic element in our speech—the nearest akin to the Icelandic” <span
+class="citation" data-cites="magnusson1905preface">(<a
+href="#ref-magnusson1905preface"
+role="doc-biblioref">Magnússon</a>)</span>. That deliberate purge of
+post-Conquest diction shaped early fantasy from MacDonald through
+Tolkien, and places Morris’s romances beside Charles Archer and J. S.
+Scott’s translation of Sigrid Undset’s medieval Norwegian trilogy <a
+href="https://corpus-db.org/works/wd:Q1755757"><em>Kristin
+Lavransdatter</em></a>—and right next to twentieth-century American
+vernacular prose from Conrad Richter (5.6% Old Norse!), Erskine
+Caldwell, Ernest Hemingway, and Walter Mosley.</p>
+<p>Because HTRC Extracted Features provides only unordered per-page
+token counts rather than running prose, inspecting actual sentences
+requires returning to digitized full texts—from HathiTrust’s
+public-domain scan of Coxe’s <a
+href="https://babel.hathitrust.org/cgi/pt?id=njp.32101066458462"><em>Liberality
+and Prejudice</em></a> and from my <a
+href="https://corpus-db.org">Corpus-DB</a> catalog, where William
+Morris’s <a href="https://corpus-db.org/works/wd:Q7766837"><em>The Story
+of the Glittering Plain</em></a> scores 6.95% (versus 6.89% in HTRC)
+alongside Corpus-DB’s own #1 Latinate novel, R. Elton Smile’s <a
+href="https://corpus-db.org/works/w:pg:54733"><em>The
+Manatitlans</em></a> (1877, 30.36%). Running all three through Macroetym
+v3’s annotator engine shows a few passages from these texts in
+detail:</p>
+<style>
+.etym-widget {
+  --etym-bg: #f8fafc;
+  --etym-surface: #ffffff;
+  --etym-body-bg: #f1f5f9;
+  --etym-border: #e2e8f0;
+  --etym-muted: #475569;
+  --etym-text: #1e293b;
+  --etym-oe: #1d4ed8;
+  --etym-on: #0891b2;
+  --etym-of: #c2410c;
+  --etym-an: #ea580c;
+  --etym-la: #b91c1c;
+  --etym-gr: #7e22ce;
+  --etym-unclassified: #64748b;
+  margin: 1.2em 0;
+}
+@media (prefers-color-scheme: dark) {
+  .etym-widget {
+    --etym-bg: #0f172a;
+    --etym-surface: #1e293b;
+    --etym-body-bg: #0f172a;
+    --etym-border: #334155;
+    --etym-muted: #cbd5e1;
+    --etym-text: #f1f5f9;
+    --etym-oe: #60a5fa;
+    --etym-on: #22d3ee;
+    --etym-of: #fb923c;
+    --etym-an: #fdba74;
+    --etym-la: #f87171;
+    --etym-gr: #c084fc;
+    --etym-unclassified: #94a3b8;
+  }
+}
+.etym-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  font-size: 0.82em;
+  color: var(--etym-muted);
+  margin: 0.8em 0 0.6em 0;
+  padding: 0.5em 0.85em;
+  background: var(--etym-bg);
+  border: 1px solid var(--etym-border);
+  border-radius: 6px;
+}
+.etym-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85em;
+}
+.etym-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.etym-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.etym-switch-label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  user-select: none;
+  color: var(--etym-text);
+}
+.etym-switch-label input {
+  margin: 0;
+  cursor: pointer;
+}
+.etym-card {
+  background: var(--etym-bg);
+  border: 1px solid var(--etym-border);
+  border-left: 4px solid #494E8E;
+  border-radius: 6px;
+  padding: 1em 1.2em;
+  margin: 1.1em 0;
+}
+.etym-card-header {
+  font-size: 0.84em;
+  color: var(--etym-muted);
+  margin-bottom: 0.6em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.etym-passage {
+  line-height: 1.85;
+  font-size: 0.96em;
+  color: var(--etym-text);
+}
+.etym-lang-oe { --etym-color: var(--etym-oe); }
+.etym-lang-on { --etym-color: var(--etym-on); }
+.etym-lang-of { --etym-color: var(--etym-of); }
+.etym-lang-an { --etym-color: var(--etym-an); }
+.etym-lang-la { --etym-color: var(--etym-la); }
+.etym-lang-gr { --etym-color: var(--etym-gr); }
+.etym-lang-unclassified { --etym-color: var(--etym-unclassified); }
+.etym-details {
+  display: inline-block;
+  vertical-align: baseline;
+}
+.etym-summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  list-style: none;
+  user-select: none;
+}
+.etym-summary::-webkit-details-marker {
+  display: none;
+}
+.etym-word {
+  color: var(--etym-color);
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+.etym-lang-on .etym-word,
+.etym-lang-of .etym-word,
+.etym-lang-an .etym-word,
+.etym-lang-la .etym-word,
+.etym-lang-gr .etym-word {
+  border-bottom: 1.5px dotted var(--etym-color);
+}
+.etym-summary:hover .etym-word {
+  background: rgba(148, 163, 184, 0.2);
+}
+.etym-badge {
+  font-size: 0.68em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--etym-color);
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+.etym-widget.clean-reading-view .etym-details:not([open]) .etym-badge {
+  display: none;
+}
+.etym-widget:not(.clean-reading-view) .etym-details:not([open]) {
+  border: 1px solid var(--etym-border);
+  background: var(--etym-surface);
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin: 2px 1px;
+}
+.etym-details[open] {
+  display: block;
+  margin: 0.7em 0;
+  padding: 0.65em 0.9em;
+  background: var(--etym-surface);
+  border: 1px solid var(--etym-color);
+  border-left: 4px solid var(--etym-color);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.etym-body {
+  margin-top: 0.55em;
+  padding-top: 0.55em;
+  border-top: 1px solid var(--etym-border);
+  font-size: 0.88em;
+  line-height: 1.55;
+  color: var(--etym-text);
+}
+.etym-body-row {
+  margin: 0.2em 0;
+}
+.etym-body-label {
+  color: var(--etym-muted);
+}
+.etym-body-lineage {
+  margin-top: 0.5em;
+  padding: 0.55em 0.75em;
+  background: var(--etym-body-bg);
+  border: 1px solid var(--etym-border);
+  border-radius: 4px;
+  font-size: 0.94em;
+  color: var(--etym-text);
+}
+.etym-body code {
+  background: var(--etym-body-bg);
+  color: var(--etym-text);
+  border: 1px solid var(--etym-border);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+}
+</style>
+<div class="etym-widget clean-reading-view" id="macroetym-extremes-widget" data-catalog-src="/assets/charts/htrc-extremes-etymology-catalog.json">
+  <div class="etym-toolbar">
+    <div class="etym-legend">
+      <span>Click any word to expand its etymology:</span>
+      <span class="etym-legend-item"><span class="etym-dot" style="background:var(--etym-oe);"></span>Old English</span>
+      <span class="etym-legend-item"><span class="etym-dot" style="background:var(--etym-on);"></span>Old Norse</span>
+      <span class="etym-legend-item"><span class="etym-dot" style="background:var(--etym-of);"></span>Old French</span>
+      <span class="etym-legend-item"><span class="etym-dot" style="background:var(--etym-an);"></span>Anglo-Norman</span>
+      <span class="etym-legend-item"><span class="etym-dot" style="background:var(--etym-la);"></span>Direct Latin</span>
+    </div>
+    <label class="etym-switch-label" title="Toggle inline origin badges next to every word">
+      <input type="checkbox" onchange="document.getElementById('macroetym-extremes-widget').classList.toggle('clean-reading-view', !this.checked)">
+      <span>Show inline badges</span>
+    </label>
+  </div>
+  <div class="etym-card">
+  <div class="etym-card-header">
+    <span>Eliza A. Coxe, <a href="https://babel.hathitrust.org/cgi/pt?id=njp.32101066458462"><em>Liberality and Prejudice</em></a> (1813, vol. 1, pp. 2–3)</span>
+    <span>29.58% Latinate in HTRC (#1) · this passage: 40.0% Latinate</span>
+  </div>
+  <div class="etym-passage"><details class="etym-details etym-lang-an" data-eid="0" data-w="Mr."><summary class="etym-summary" title="Anglo-Norman (Middle English → Anglo-Norman) — click to inspect etymology"><span class="etym-word">Mr.</span><span class="etym-badge">Anglo-Norman</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="1" data-w="Elmore"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">Elmore</span><span class="etym-badge">Old English</span></summary></details> <span>…</span> <details class="etym-details etym-lang-of" data-eid="2" data-w="possessed"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">possessed</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="4" data-w="same"><summary class="etym-summary" title="Old English (Middle English → Old Norse → Old English) — click to inspect etymology"><span class="etym-word">same</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="5" data-w="dignified"><summary class="etym-summary" title="Old French (Old French) — click to inspect etymology"><span class="etym-word">dignified</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="6" data-w="spirit"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">spirit</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="8" data-w="conscious"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">conscious</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-of" data-eid="9" data-w="integrity"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">integrity</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-on" data-eid="11" data-w="lofty"><summary class="etym-summary" title="Old Norse (Middle English → Old English → North Germanic → Old Norse) — click to inspect etymology"><span class="etym-word">lofty</span><span class="etym-badge">Old Norse</span></summary></details> <details class="etym-details etym-lang-of" data-eid="12" data-w="independence"><summary class="etym-summary" title="Old French (French → Old French) — click to inspect etymology"><span class="etym-word">independence</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <span>—</span> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="4" data-w="same"><summary class="etym-summary" title="Old English (Middle English → Old Norse → Old English) — click to inspect etymology"><span class="etym-word">same</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="13" data-w="unsullied"><summary class="etym-summary" title="Old English (Old English) — click to inspect etymology"><span class="etym-word">unsullied</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="14" data-w="honor"><summary class="etym-summary" title="Old French (Middle English → Anglo-Norman → Old French) — click to inspect etymology"><span class="etym-word">honor</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="15" data-w="contempt"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">contempt</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="16" data-w="meanness"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">meanness</span><span class="etym-badge">Old English</span></summary></details><span>,</span> <span>—</span> <details class="etym-details etym-lang-oe" data-eid="17" data-w="but"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">but</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="18" data-w="an"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">an</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="19" data-w="overweening"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">overweening</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="20" data-w="opinion"><summary class="etym-summary" title="Old French (Middle English → Anglo-Norman → Middle French → Old French) — click to inspect etymology"><span class="etym-word">opinion</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="22" data-w="own"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">own</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="23" data-w="consequence"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">consequence</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <span>—</span> <details class="etym-details etym-lang-oe" data-eid="18" data-w="an"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">an</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="24" data-w="excessive"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">excessive</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="25" data-w="display"><summary class="etym-summary" title="Old French (Middle English → Anglo-Norman → Old French) — click to inspect etymology"><span class="etym-word">display</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-an" data-eid="26" data-w="splendour"><summary class="etym-summary" title="Anglo-Norman (Anglo-Norman) — click to inspect etymology"><span class="etym-word">splendour</span><span class="etym-badge">Anglo-Norman</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="27" data-w="magnificence"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">magnificence</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="18" data-w="an"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">an</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="28" data-w="unceasing"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">unceasing</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="29" data-w="desire"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">desire</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="30" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="31" data-w="outvie"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">outvie</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="32" data-w="compeer"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">compeer</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="33" data-w="in"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">in</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="34" data-w="frequency"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">frequency</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="35" data-w="profusion"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">profusion</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="36" data-w="entertainment"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">entertainment</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <details class="etym-details etym-lang-of" data-eid="37" data-w="evinced"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">evinced</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="38" data-w="mental"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">mental</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-on" data-eid="39" data-w="weakness"><summary class="etym-summary" title="Old Norse (Middle English → Old Norse) — click to inspect etymology"><span class="etym-word">weakness</span><span class="etym-badge">Old Norse</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="40" data-w="involved"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">involved</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="41" data-w="him"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">him</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="33" data-w="in"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">in</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="42" data-w="such"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">such</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="43" data-w="ruinous"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">ruinous</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="44" data-w="complicated"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">complicated</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-of" data-eid="45" data-w="embarrassments"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">embarrassments</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="46" data-w="that"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">that</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="41" data-w="he"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">he</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="47" data-w="was"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">was</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="48" data-w="compelled"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">compelled</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="30" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="49" data-w="desist"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">desist</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="50" data-w="from"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">from</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="51" data-w="favourite"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">favourite</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="52" data-w="pursuits"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">pursuits</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="53" data-w="direct"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">direct</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="54" data-w="attention"><summary class="etym-summary" title="Latin (Middle English → Latin) — click to inspect etymology"><span class="etym-word">attention</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="55" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="56" data-w="means"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">means</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="57" data-w="retrieving"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">retrieving</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="58" data-w="shattered"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">shattered</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="59" data-w="fortune"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">fortune</span><span class="etym-badge">Old French</span></summary></details><span>.</span> <details class="etym-details etym-lang-oe" data-eid="60" data-w="Unwilling"><summary class="etym-summary" title="Old English (Old English) — click to inspect etymology"><span class="etym-word">Unwilling</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="30" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="61" data-w="submit"><summary class="etym-summary" title="Latin (Middle English → Latin) — click to inspect etymology"><span class="etym-word">submit</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="55" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="62" data-w="what"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">what</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="41" data-w="he"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">he</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="63" data-w="considered"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">considered</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="64" data-w="degradation"><summary class="etym-summary" title="Old French (French → Old French) — click to inspect etymology"><span class="etym-word">degradation</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="65" data-w="retrenchment"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">retrenchment</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="66" data-w="or"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">or</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="30" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="67" data-w="endure"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">endure</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="68" data-w="mortification"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">mortification</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="69" data-w="living"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">living</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="33" data-w="in"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">in</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="22" data-w="own"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">own</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="70" data-w="country"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">country</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="71" data-w="with"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">with</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="72" data-w="a"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">a</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="73" data-w="reduced"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">reduced</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="74" data-w="establishment"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">establishment</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="41" data-w="he"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">he</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="75" data-w="reluctantly"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">reluctantly</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-of" data-eid="76" data-w="consented"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">consented</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="30" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="77" data-w="dismiss"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">dismiss</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="78" data-w="retainers"><summary class="etym-summary" title="Old French (Middle English → Anglo-Norman → Middle French → Old French) — click to inspect etymology"><span class="etym-word">retainers</span><span class="etym-badge">Old French</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="79" data-w="bury"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">bury</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="80" data-w="himself"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">himself</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="33" data-w="in"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">in</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="81" data-w="obscurity"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">obscurity</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="72" data-w="a"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">a</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="82" data-w="foreign"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">foreign</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-la" data-eid="83" data-w="clime"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">clime</span><span class="etym-badge">Latin</span></summary></details><span>.</span></div>
+</div><div class="etym-card">
+  <div class="etym-card-header">
+    <span>R. Elton Smile, <a href="https://corpus-db.org/works/w:pg:54733"><em>The Manatitlans</em></a> (1877)</span>
+    <span>30.36% Latinate in Corpus-DB (#1) · this sentence: 50.0% Latinate (100% of content words)</span>
+  </div>
+  <div class="etym-passage"><details class="etym-details etym-lang-oe" data-eid="84" data-w="These"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">These</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="47" data-w="are"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">are</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="85" data-w="inevitable"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">inevitable</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="86" data-w="facts"><summary class="etym-summary" title="Old French (Old French) — click to inspect etymology"><span class="etym-word">facts</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="87" data-w="that"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">that</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="88" data-w="admit"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">admit</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="89" data-w="no"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">no</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="90" data-w="palliative"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">palliative</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="91" data-w="variation"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">variation</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="33" data-w="in"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">in</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="92" data-w="deterioration"><summary class="etym-summary" title="Old French (French → Old French) — click to inspect etymology"><span class="etym-word">deterioration</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="33" data-w="in"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">in</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="93" data-w="process"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">process</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-la" data-eid="94" data-w="hereditary"><summary class="etym-summary" title="Latin (Middle English → Latin) — click to inspect etymology"><span class="etym-word">hereditary</span><span class="etym-badge">Latin</span></summary></details> <details class="etym-details etym-lang-la" data-eid="95" data-w="transmission"><summary class="etym-summary" title="Latin (Latin) — click to inspect etymology"><span class="etym-word">transmission</span><span class="etym-badge">Latin</span></summary></details><span>;</span> <details class="etym-details etym-lang-oe" data-eid="96" data-w="this"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">this</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="18" data-w="an"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">an</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="97" data-w="observer"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">observer</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="72" data-w="a"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">a</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="98" data-w="single"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">single</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="99" data-w="generation"><summary class="etym-summary" title="Old French (Middle English → Anglo-Norman → Middle French → Old French) — click to inspect etymology"><span class="etym-word">generation</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="100" data-w="can"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">can</span><span class="etym-badge">Old English</span></summary></details><details class="etym-details etym-lang-oe" data-eid="101" data-w="not"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">not</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="102" data-w="fail"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">fail</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="30" data-w="to"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">to</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="103" data-w="discover"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">discover</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="104" data-w="if"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">if</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="2" data-w="possessed"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">possessed</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="71" data-w="with"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">with</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="105" data-w="ordinary"><summary class="etym-summary" title="Old French (Anglo-Norman → Middle French → Old French) — click to inspect etymology"><span class="etym-word">ordinary</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="106" data-w="powers"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">powers</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="107" data-w="for"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">for</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="108" data-w="comparative"><summary class="etym-summary" title="Old French (Middle English → Middle French → Old French) — click to inspect etymology"><span class="etym-word">comparative</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-of" data-eid="109" data-w="discernment"><summary class="etym-summary" title="Old French (Middle French → Old French) — click to inspect etymology"><span class="etym-word">discernment</span><span class="etym-badge">Old French</span></summary></details><span>.</span></div>
+</div><div class="etym-card">
+  <div class="etym-card-header">
+    <span>William Morris, <a href="https://corpus-db.org/works/wd:Q7766837"><em>The Story of the Glittering Plain</em></a> (1891)</span>
+    <span>6.89% Latinate in HTRC / 6.95% in Corpus-DB (#1 lowest) · this passage: 2.8% Latinate, 97.2% Germanic</span>
+  </div>
+  <div class="etym-passage"><details class="etym-details etym-lang-oe" data-eid="110" data-w="So"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">So</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="111" data-w="sun"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">sun</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="112" data-w="grew"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">grew</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-on" data-eid="113" data-w="low"><summary class="etym-summary" title="Old Norse (Middle English → Old Norse) — click to inspect etymology"><span class="etym-word">low</span><span class="etym-badge">Old Norse</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="114" data-w="it"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">it</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="115" data-w="set"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">set</span><span class="etym-badge">Old English</span></summary></details><span>;</span> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="116" data-w="stars"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">stars</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="117" data-w="moon"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">moon</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="118" data-w="shone"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">shone</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="72" data-w="a"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">a</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="119" data-w="while"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">while</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="120" data-w="then"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">then</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="114" data-w="it"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">it</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="121" data-w="clouded"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">clouded</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="122" data-w="over"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">over</span><span class="etym-badge">Old English</span></summary></details><span>.</span> <details class="etym-details etym-lang-unclassified" data-eid="123" data-w="Hallblithe"><summary class="etym-summary" title="Unclassified — click for details"><span class="etym-word">Hallblithe</span><span class="etym-badge">Unclassified</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="124" data-w="still"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">still</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="125" data-w="rowed"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">rowed</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="126" data-w="rested"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">rested</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="101" data-w="not"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">not</span><span class="etym-badge">Old English</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="127" data-w="though"><summary class="etym-summary" title="Old English (Old Norse → Middle English → Old English) — click to inspect etymology"><span class="etym-word">though</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="41" data-w="he"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">he</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="47" data-w="was"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">was</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="128" data-w="weary"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">weary</span><span class="etym-badge">Old English</span></summary></details><span>;</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-on" data-eid="129" data-w="big"><summary class="etym-summary" title="Old Norse (enm-nor → Old Norse) — click to inspect etymology"><span class="etym-word">big</span><span class="etym-badge">Old Norse</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="130" data-w="man"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">man</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="131" data-w="sat"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">sat</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="132" data-w="steered"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">steered</span><span class="etym-badge">Old English</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="133" data-w="held"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">held</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="21" data-w="his"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">his</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="134" data-w="peace"><summary class="etym-summary" title="Old French (Middle English → Anglo-Norman → Old French) — click to inspect etymology"><span class="etym-word">peace</span><span class="etym-badge">Old French</span></summary></details><span>.</span> <details class="etym-details etym-lang-oe" data-eid="17" data-w="But"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">But</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="135" data-w="when"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">when</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="136" data-w="night"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">night</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="47" data-w="was"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">was</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="112" data-w="grown"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">grown</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="137" data-w="old"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">old</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="114" data-w="it"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">it</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="47" data-w="was"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">was</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="101" data-w="not"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">not</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="138" data-w="far"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">far</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="50" data-w="from"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">from</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="139" data-w="dawn"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">dawn</span><span class="etym-badge">Old English</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-of" data-eid="140" data-w="alien"><summary class="etym-summary" title="Old French (Middle English → Old French) — click to inspect etymology"><span class="etym-word">alien</span><span class="etym-badge">Old French</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="141" data-w="said"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">said</span><span class="etym-badge">Old English</span></summary></details><span>:</span> <span>“</span><details class="etym-details etym-lang-oe" data-eid="142" data-w="Youngling"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">Youngling</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="7" data-w="of"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">of</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="3" data-w="the"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">the</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="143" data-w="Ravens"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">Ravens</span><span class="etym-badge">Old English</span></summary></details><span>,</span> <details class="etym-details etym-lang-oe" data-eid="144" data-w="now"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">now</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="145" data-w="shalt"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">shalt</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="146" data-w="thou"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">thou</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="147" data-w="sleep"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">sleep</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="10" data-w="and"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">and</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="148" data-w="I"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">I</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="149" data-w="will"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">will</span><span class="etym-badge">Old English</span></summary></details> <details class="etym-details etym-lang-oe" data-eid="125" data-w="row"><summary class="etym-summary" title="Old English (Middle English → Old English) — click to inspect etymology"><span class="etym-word">row</span><span class="etym-badge">Old English</span></summary></details><span>.</span><span>”</span></div>
+</div>
+</div>
+<script src="/assets/js/etym-passages.js" defer></script>
+
+<h1 id="limitations-and-next-steps">Limitations and Next Steps</h1>
+<p>There are a few caveats worth keeping in mind here. First, because
+HTRC Extracted Features only provides per-page word and part-of-speech
+counts rather than running prose, it isn’t possible to separate dialogue
+from narration inside HathiTrust volumes, or to run contextual
+word-sense disambiguation (WSD) on same-POS homographs. Adding
+context-embedding WSD over Wiktionary glosses is near the top of my
+to-do list for Macroetym. Second, outside Underwood’s human-verified
+subsets, the regional groupings rely on MARC 008 place-of-publication
+codes, which occasionally assign a British novel reprinted in New York
+(or an American novel printed in London) to the publisher’s country
+rather than the author’s. I can fix some of that in analyses of
+Corpus-DB, where I try to resolve each novel to its Wikidata entry,
+which for the most part tracks places and dates of original
+publication.</p>
+<p>In an upcoming post, I’ll look at my companion macro-etymological
+analysis of the <a href="https://corpus-db.org">Corpus-DB</a> full-text
+catalog. Since Corpus-DB includes full text, clean chapter boundaries,
+quotation marks, and SpaCy dependency parses, I can test how much of
+this nineteenth-century de-Latinization comes from rising dialogue
+ratios versus changes inside narration itself, and follow individual
+authors like Austen, Dickens, James, and Woolf across their careers.</p>
+<p>In the meantime, you can try the tool interactively at <a
+href="https://macro-etym.org">macro-etym.org</a>, grab the code from <a
+href="https://github.com/JonathanReeve/macro-etym">GitHub</a>, or browse
+the companion catalog at <a
+href="https://corpus-db.org">corpus-db.org</a>. Of course, there’s much
+more going on in these charts than I can unpack in a single post. What
+patterns jump out at you, or what other questions would you want to test
+on this dataset? I’d love to hear your thoughts—feel free to leave
+comments and annotations using the sidebar to the right.</p>
+<h1 class="unnumbered" id="works-cited">Works Cited</h1>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-line-spacing="2" role="doc-bibliography">
+<div id="ref-algee2016canon" class="csl-entry" role="doc-biblioentry">
+Algee-Hewitt, Mark, et al. <em>Canon/Archive: Large-Scale Dynamics in
+the Literary Field</em>. Stanford Literary Lab, 2016, <a
+href="https://litlab.stanford.edu/LiteraryLabPamphlet11.pdf">https://litlab.stanford.edu/LiteraryLabPamphlet11.pdf</a>.
+</div>
+<div id="ref-armstrong1987desire" class="csl-entry"
+role="doc-biblioentry">
+Armstrong, Nancy. <em>Desire and Domestic Fiction: A Political History
+of the Novel</em>. Oxford University Press, 1987.
+</div>
+<div id="ref-bode2018world" class="csl-entry" role="doc-biblioentry">
+Bode, Katherine. <em>A World of Fiction: Digital Collections and the
+Future of Literary History</em>. University of Michigan Press, 2018,
+doi:<a
+href="https://doi.org/10.3998/mpub.8784777">10.3998/mpub.8784777</a>.
+</div>
+<div id="ref-bode2017equivalence" class="csl-entry"
+role="doc-biblioentry">
+---. <span>“The Equivalence of ’Close’ and ’Distant’ Reading; or, Toward
+a New Object for Data-Rich Literary History.”</span> <em>Modern Language
+Quarterly</em>, vol. 78, no. 1, 2017, pp. 77–106, doi:<a
+href="https://doi.org/10.1215/00267929-3699787">10.1215/00267929-3699787</a>.
+</div>
+<div id="ref-borges1977firing" class="csl-entry" role="doc-biblioentry">
+Borges, Jorge Luis. <em>Borges: South America’s Titan</em>. Interview by
+William F. Buckley Jr., Firing Line, episode S0267, Hoover Institution
+Library &amp; Archives, Feb. 1977, <a
+href="https://digitalcollections.hoover.org/objects/6445">https://digitalcollections.hoover.org/objects/6445</a>.
+</div>
+<div id="ref-bridgman1966colloquial" class="csl-entry"
+role="doc-biblioentry">
+Bridgman, Richard. <em>The Colloquial Style in America</em>. Oxford
+University Press, 1966, <a
+href="https://archive.org/details/colloquialstylei0000brid_n6n5">https://archive.org/details/colloquialstylei0000brid_n6n5</a>.
+</div>
+<div id="ref-heuser2019abstraction" class="csl-entry"
+role="doc-biblioentry">
+Heuser, Ryan. <em>Abstraction: A Literary History</em>. Stanford
+University, 2019, <a
+href="https://www.proquest.com/dissertations-theses/abstraction-literary-history/docview/2598037086/se-2">https://www.proquest.com/dissertations-theses/abstraction-literary-history/docview/2598037086/se-2</a>.
+</div>
+<div id="ref-heuser_quantitative_2012" class="csl-entry"
+role="doc-biblioentry">
+Heuser, Ryan, and Long Le-Khac. <em>A <span>Quantitative Literary
+History</span> of 2,958 <span>Nineteenth</span>-<span>Century British
+Novels</span>: <span>The Semantic Cohort Method</span></em>.
+<span>Stanford Literary Lab</span>, 2012.
+</div>
+<div id="ref-jockers2016understanding" class="csl-entry"
+role="doc-biblioentry">
+Jockers, Matthew L., and Gabi Kirilloff. <span>“Understanding Gender and
+Character Agency in the 19th Century Novel.”</span> <em>Journal of
+Cultural Analytics</em>, vol. 2, no. 2, 2016, doi:<a
+href="https://doi.org/10.22148/16.010">10.22148/16.010</a>.
+</div>
+<div id="ref-magnusson1905preface" class="csl-entry"
+role="doc-biblioentry">
+Magnússon, Eiríkr. <span>“Preface.”</span> <em>The Saga Library</em>,
+edited by William Morris and Eiríkr Magnússon, vol. 6, Bernard Quaritch,
+1905, pp. vii–xvi.
+</div>
+<div id="ref-deMeloEtymWN2014" class="csl-entry" role="doc-biblioentry">
+Melo, Gerard de. <span>“Etymological <span>Wordnet</span>:
+<span>Tracing</span> the <span>History</span> of
+<span>Words</span>.”</span> <em>Proceedings of the 9th <span>Language
+Resources</span> and <span>Evaluation Conference</span>
+(<span>LREC</span> 2014)</em>, <span>ELRA</span>, 2014.
+</div>
+<div id="ref-orwell1946politics" class="csl-entry"
+role="doc-biblioentry">
+Orwell, George. <span>“Politics and the English Language.”</span>
+<em>Horizon</em>, Apr. 1946, <a
+href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/">https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/</a>.
+</div>
+<div id="ref-porter2018popularity" class="csl-entry"
+role="doc-biblioentry">
+Porter, JD. <em>Popularity/Prestige</em>. Stanford Literary Lab, 2018,
+<a
+href="https://litlab.stanford.edu/LiteraryLabPamphlet17.pdf">https://litlab.stanford.edu/LiteraryLabPamphlet17.pdf</a>.
+</div>
+<div id="ref-underwood2019distant" class="csl-entry"
+role="doc-biblioentry">
+Underwood, Ted. <em>Distant Horizons: Digital Evidence and Literary
+Change</em>. The University of Chicago Press, 2019, doi:<a
+href="https://doi.org/10.7208/chicago/9780226612973.001.0001">10.7208/chicago/9780226612973.001.0001</a>.
+</div>
+<div id="ref-underwood2020noveltm" class="csl-entry"
+role="doc-biblioentry">
+Underwood, Ted, Patrick Kimutis, et al. <span>“NovelTM Datasets for
+English-Language Fiction, 1700–2009.”</span> <em>Journal of Cultural
+Analytics</em>, vol. 5, no. 2, 2020, doi:<a
+href="https://doi.org/10.22148/001c.13147">10.22148/001c.13147</a>.
+</div>
+<div id="ref-underwood2018transformation" class="csl-entry"
+role="doc-biblioentry">
+Underwood, Ted, David Bamman, et al. <span>“The Transformation of Gender
+in English-Language Fiction.”</span> <em>Journal of Cultural
+Analytics</em>, vol. 3, no. 2, 2018, doi:<a
+href="https://doi.org/10.22148/16.019">10.22148/16.019</a>.
+</div>
+<div id="ref-underwood_why_2013" class="csl-entry"
+role="doc-biblioentry">
+Underwood, Ted. <em>Why <span>Literary Periods Mattered</span>:
+<span>Historical Contrast</span> and the <span>Prestige</span> of
+<span>English Studies</span></em>. <span>Stanford University
+Press</span>, 2013.
+</div>
+<div id="ref-underwood2012emergence" class="csl-entry"
+role="doc-biblioentry">
+Underwood, Ted, and Jordan Sellers. <span>“The Emergence of Literary
+Diction.”</span> <em>Journal of Digital Humanities</em>, vol. 1, no. 2,
+2012, <a
+href="https://journalofdigitalhumanities.org/1-2/the-emergence-of-literary-diction-by-ted-underwood-and-jordan-sellers/">https://journalofdigitalhumanities.org/1-2/the-emergence-of-literary-diction-by-ted-underwood-and-jordan-sellers/</a>.
+</div>
+<div id="ref-watt1957rise" class="csl-entry" role="doc-biblioentry">
+Watt, Ian. <em>The Rise of the Novel: Studies in Defoe, Richardson and
+Fielding</em>. University of California Press, 1957.
+</div>
+</div></article><hr><p>I welcome your comments and annotations in the Hypothes.is sidebar to the right. →</p><script>if(!window.__hypothesisLoaded){window.__hypothesisLoaded=true;var h=document.createElement('script');h.async=true;h.src='https://hypothes.is/embed.js';h.onload=function(){h.remove();};document.head.appendChild(h);}</script></div><footer><div class="container"><div class="columns"><div class="column col-8"><p>I believe in openness. This work is licensed under a <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License</a>, unless otherwise stated. All content ©Jonathan Reeve 2025.
+Hand-coded with love, using exclusively free and open-source software,
+including <a href="https://github.com/srid/ema">Ema</a> and <a
+href="https://haskell.org/">Haskell</a>. Hosted on <a
+href="https://github.com">GitHub</a> and served with <a
+href="https://netlify.com">Netlify</a>. Icons by Nhor, via <a
+href="https://thenounproject.com">The Noun Project</a>. <a
+href="https://www.buymeacoffee.com/vaIVQZH">Buy me a coffee</a> or
+support me <a href="https://liberapay.com/JonathanReeve/donate">via
+Libera Pay</a>.</p></div><div class="column col-4"><div class="icons"><a href="http://github.com/JonathanReeve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48
+48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM277.3 415.7c-8.4
+1.5-11.5-3.7-11.5-8 0-5.4.2-33 .2-55.3 0-15.6-5.2-25.5-11.3-30.7 37-4.1 76-9.2
+76-73.1 0-18.2-6.5-27.3-17.1-39 1.7-4.3 7.4-22-1.7-45-13.9-4.3-45.7 17.9-45.7
+17.9-13.2-3.7-27.5-5.6-41.6-5.6-14.1 0-28.4 1.9-41.6 5.6 0
+0-31.8-22.2-45.7-17.9-9.1 22.9-3.5 40.6-1.7 45-10.6 11.7-15.6 20.8-15.6 39 0
+63.6 37.3 69 74.3 73.1-4.8 4.3-9.1 11.7-10.6 22.3-9.5 4.3-33.8
+11.7-48.3-13.9-9.1-15.8-25.5-17.1-25.5-17.1-16.2-.2-1.1 10.2-1.1 10.2 10.8 5
+18.4 24.2 18.4 24.2 9.7 29.7 56.1 19.7 56.1 19.7 0 13.9.2 36.5.2 40.6 0 4.3-3
+9.5-11.5 8-66-22.1-112.2-84.9-112.2-158.3 0-91.8 70.2-161.5 162-161.5S388 165.6
+388 257.4c.1 73.4-44.7 136.3-110.7
+158.3zm-98.1-61.1c-1.9.4-3.7-.4-3.9-1.7-.2-1.5 1.1-2.8 3-3.2 1.9-.2 3.7.6 3.9
+1.9.3 1.3-1 2.6-3 3zm-9.5-.9c0 1.3-1.5 2.4-3.5 2.4-2.2.2-3.7-.9-3.7-2.4 0-1.3
+1.5-2.4 3.5-2.4 1.9-.2 3.7.9 3.7 2.4zm-13.7-1.1c-.4 1.3-2.4 1.9-4.1
+1.3-1.9-.4-3.2-1.9-2.8-3.2.4-1.3 2.4-1.9 4.1-1.5 2 .6 3.3 2.1 2.8
+3.4zm-12.3-5.4c-.9 1.1-2.8.9-4.3-.6-1.5-1.3-1.9-3.2-.9-4.1.9-1.1 2.8-.9 4.3.6
+1.3 1.3 1.8 3.3.9 4.1zm-9.1-9.1c-.9.6-2.6 0-3.7-1.5s-1.1-3.2 0-3.9c1.1-.9 2.8-.2
+3.7 1.3 1.1 1.5 1.1 3.3 0
+4.1zm-6.5-9.7c-.9.9-2.4.4-3.5-.6-1.1-1.3-1.3-2.8-.4-3.5.9-.9 2.4-.4 3.5.6 1.1
+1.3 1.3 2.8.4 3.5zm-6.7-7.4c-.4.9-1.7 1.1-2.8.4-1.3-.6-1.9-1.7-1.5-2.6.4-.6
+1.5-.9 2.8-.4 1.3.7 1.9 1.8 1.5 2.6z"></svg></a><a href="https://hcommons.social/@JonathanReeve" rel="me" aria-label="Mastodon (@JonathanReeve@hcommons.social)" title="@JonathanReeve@hcommons.social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M433 179.11c0-97.2-63.71-125.7-63.71-125.7-62.52-28.7-228.56-28.4-290.48 0
+0 0-63.72 28.5-63.72 125.7 0 115.7-6.6 259.4 105.63 289.1 40.51 10.7 75.32 13
+103.33 11.4 50.81-2.8 79.32-18.1 79.32-18.1l-1.7-36.9s-36.31 11.4-77.12
+10.1c-40.41-1.4-83-4.4-89.63-54a102.54 102.54 0 0 1-.9-13.9c85.63 20.9 158.65
+9.1 178.75 6.7 56.12-6.7 105-41.3 111.23-72.9 9.8-49.8 9-121.5 9-121.5zm-75.12
+125.2h-46.63v-114.2c0-49.7-64-51.6-64 6.9v62.5h-46.33V197c0-58.5-64-56.6-64-6.9v114.2H90.19c0-122.1-5.2-147.9
+18.41-175 25.9-28.9 79.82-30.8 103.83 6.1l11.6 19.5 11.6-19.5c24.11-37.1
+78.12-34.8 103.83-6.1 23.71 27.3 18.4 53 18.4 175z"></svg></a><a href="mailto:jonathan@jonreeve.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M400 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48
+48 48h352c26.51 0 48-21.49 48-48V80c0-26.51-21.49-48-48-48zM178.117
+262.104C87.429 196.287 88.353 196.121 64 177.167V152c0-13.255 10.745-24
+24-24h272c13.255 0 24 10.745 24 24v25.167c-24.371 18.969-23.434 19.124-114.117
+84.938-10.5 7.655-31.392 26.12-45.883
+25.894-14.503.218-35.367-18.227-45.883-25.895zM384 217.775V360c0 13.255-10.745
+24-24 24H88c-13.255 0-24-10.745-24-24V217.775c13.958 10.794 33.329 25.236 95.303
+70.214 14.162 10.341 37.975 32.145 64.694 32.01 26.887.134 51.037-22.041
+64.72-32.025 61.958-44.965 81.325-59.406 95.283-70.199z"></svg></a></div></div></div><script data-goatcounter="https://jonreeve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/assets/js/jquery-3.5.1.min.js"></script><script src="/assets/js/main.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/highlight.min.js"></script><script>if(!window.__mathjaxLoaded){window.__mathjaxLoaded=true;var s=document.createElement('script');s.id='MathJax-script';s.async=true;s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';s.onload=function(){s.remove();};document.head.appendChild(s);}else if(window.MathJax&&window.MathJax.typesetPromise){window.MathJax.typesetPromise();}</script><script>if(window.hljs){hljs.initHighlightingOnLoad();}</script><script src="/assets/js/charts.js"></script></div></footer></body></html>

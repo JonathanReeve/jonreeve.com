@@ -1,0 +1,701 @@
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="robots" content="noindex, nofollow"><title>Open Bookshelves: Mapping Literary Connections in RDF
+</title><base href="/"><link rel="stylesheet" href="/assets/css/spectre.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat|Raleway"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/styles/default.min.css"><link rel="icon" href="/images/favicon.svg" sizes="any" type="image/svg+xml"><link rel="alternate" type="application/atom+xml" title="Jonathan Reeve: Computational Literary Analysis" href="/feed.xml"><style type="text/css">
+
+@media screen and (min-width: 1200px)
+{
+html
+{
+  font-size : 23px;
+}
+
+}
+@media screen and (min-width: 992px)
+{
+html
+{
+  font-size : 24px;
+}
+
+}
+@media screen and (min-width: 768px)
+{
+html
+{
+  font-size : 25px;
+}
+
+}
+@media screen and (min-width: 576px)
+{
+html
+{
+  font-size : 27px;
+}
+
+}
+body
+{
+  font-family : "Raleway", sans-serif;
+}
+
+body.has-docked-nav #main-header
+{
+  width    : 100%;
+  opacity  : 0.94999;
+  z-index  : 2;
+  position : fixed;
+}
+
+#headerWrapper
+{
+  background-color : #ffffff;
+  border-top       : 2px solid #494e8e;
+  border-bottom    : 2px solid #494e8e;
+}
+
+#headerWrapper header
+{
+  padding-top    : 0;
+  padding-bottom : 0;
+  padding-left   : 1em;
+  padding-right  : 2em;
+  min-height     : 4em;
+  margin         : auto auto auto auto;
+  max-width      : 65em;
+}
+
+#headerWrapper header .nav
+{
+  flex-direction : row;
+}
+
+#headerWrapper header .nav li
+{
+  margin-top : 0;
+}
+
+.container
+{
+  max-width : 55em;
+  padding   : 3em 3em 3em 3em;
+}
+
+.header
+{
+  margin-bottom : 2em;
+}
+
+li.pages
+{
+  list-style-type : none;
+  margin-top      : 1em;
+}
+
+h1,
+h2,
+h3,
+h4
+{
+  margin-top : 1em;
+}
+
+b
+{
+  font-size : 1.19999em;
+}
+
+main
+{
+  font-family : "Raleway", sans-serif;
+}
+
+main li
+{
+  list-style-position : outside;
+}
+
+.csl-entry
+{
+  margin-left : 2em;
+  text-indent : -2em;
+}
+
+figure
+{
+  text-align : center;
+}
+
+figure figcaption
+{
+  text-align : center;
+}
+
+figure img
+{
+  max-width : 80%;
+}
+
+
+article img
+{
+  max-width : 80%;
+}
+
+span.update p
+{
+  display : inline;
+}
+
+.chip
+{
+  margin           : 0.1rem 0.29999rem 0.1rem 0.29999rem;
+  background-color : rgba(87,85,221,0.2588);
+}
+
+.draft-chip
+{
+  background-color : #b45309;
+  color            : #ffffff;
+  font-weight      : bold;
+  font-size        : 0.71999rem;
+  letter-spacing   : 0.05999em;
+}
+
+.draft-banner
+{
+  background-color : #fef3c7;
+  border-left      : 4px solid #d97706;
+  color            : #78350f;
+  padding          : 0.75em 1em 0.75em 1em;
+  margin           : 1em 0 1em 0;
+  border-radius    : 4px 4px 4px 4px;
+}
+
+.draft-banner p
+{
+  margin-bottom : 0;
+}
+
+.info-box
+{
+  background-color : #eef2ff;
+  border-left      : 4px solid #494e8e;
+  color            : #1e293b;
+  font-size        : 0.92em;
+  padding          : 0.84999em 1.1em 0.84999em 1.1em;
+  margin           : 1.19999em 0 1.19999em 0;
+  border-radius    : 4px 4px 4px 4px;
+}
+
+.info-box p
+{
+  margin-bottom : 0;
+}
+
+figure.interactive-chart
+{
+  background-color : #ffffff;
+  border           : 1px solid #e2e8f0;
+  border-radius    : 8px 8px 8px 8px;
+  padding          : 0.9em 0.9em 0.9em 0.9em;
+  margin           : 1.8em 0 1.8em 0;
+  text-align       : left;
+}
+
+figure.interactive-chart figcaption
+{
+  margin-top : 0.75em;
+  font-size  : 0.84999em;
+  color      : #475569;
+  text-align : left;
+}
+
+.plotly-chart
+{
+  width       : 100%;
+  min-height  : 460px;
+  font-size   : 13px;
+  line-height : 1.39999;
+}
+
+.plotly-chart .svg-container
+{
+  position : relative;
+}
+
+.plotly-chart .main-svg
+{
+  position       : absolute;
+  top            : 0;
+  left           : 0;
+  pointer-events : none;
+}
+
+.plotly-chart .main-svg .draglayer
+{
+  pointer-events : all;
+}
+
+.plotly-chart .main-svg .legend
+{
+  pointer-events : all;
+}
+
+.plotly-chart .main-svg .updatemenu-container
+{
+  pointer-events : all;
+}
+
+.plotly-chart .modebar-container
+{
+  position       : absolute;
+  top            : 0;
+  right          : 0;
+  width          : 100%;
+  pointer-events : none;
+}
+
+.plotly-chart .modebar
+{
+  position       : absolute;
+  top            : 2px;
+  right          : 2px;
+  pointer-events : all;
+}
+
+.plotly-chart .modebar-group
+{
+  display      : inline-block;
+  padding-left : 6px;
+}
+
+.plotly-chart .modebar-btn
+{
+  display : inline-block;
+  cursor  : pointer;
+  padding : 3px 3px 3px 3px;
+}
+
+.chart-loading
+{
+  color      : #64748b;
+  font-style : italic;
+  text-align : center;
+  padding    : 3em 0 3em 0;
+}
+
+
+article table
+{
+  width           : 100%;
+  border-collapse : collapse;
+  margin          : 1.5em 0 1.5em 0;
+  font-size       : 0.84999em;
+}
+
+article table th,
+article table td
+{
+  border-bottom : 1px solid #e2e8f0;
+  padding       : 0.45em 0.65em 0.45em 0.65em;
+  text-align    : left;
+}
+
+article table th
+{
+  border-bottom : 2px solid #494e8e;
+  font-weight   : bold;
+}
+
+footer
+{
+  background-color : #494e8e;
+  color            : #fafafa;
+}
+
+footer a
+{
+  color : #ddddec;
+}
+
+footer a.icon img
+{
+  width : 3em;
+}
+
+footer .column
+{
+  display         : flex;
+  justify-content : center;
+  align-content   : center;
+}
+
+footer p
+{
+  margin-bottom : 0;
+}
+
+footer .icons
+{
+  color      : #fafafa;
+  font-size  : 2em;
+  display    : flex;
+  align-self : center;
+}
+
+footer .icons svg:hover
+{
+  opacity : 0.8;
+}
+
+@media screen and (min-width: 576px)
+{
+footer .icons
+{
+  flex-direction : column;
+}
+
+}
+@media screen and (min-width: 992px)
+{
+footer .icons
+{
+  flex-direction : row;
+}
+
+}
+section#greeting
+{
+  margin-top    : 4em;
+  margin-bottom : 2em;
+  font-size     : 2em;
+}
+
+section#greeting .icons
+{
+  display         : flex;
+  justify-content : space-between;
+}
+
+section#greeting .icons img
+{
+  height     : 4em;
+  margin-top : 2em;
+}
+
+
+section#postList li.post
+{
+  margin-top        : 5em;
+  list-style-type   : none;
+  scroll-margin-top : 1.5rem;
+}
+
+section#postList .postTitle
+{
+  font-size : 2em;
+}
+
+@media print
+{
+
+html
+{
+  font-size : 0.9rem;
+}
+
+button
+{
+  display : none;
+}
+
+#headerWrapper
+{
+  display : none;
+}
+
+footer
+{
+  display : none;
+}
+
+.container
+{
+  max-width : none;
+  padding   : 0em 0em 0em 0em;
+}
+
+table
+{
+  font-size : 0.8rem;
+}
+
+}
+
+/* Generated with Clay, http://fvisser.nl/clay */</style><style type="text/css">@page{margin: 3cm;}</style></head><body><div id="headerWrapper"><header class="navbar"><section class="navbar-section"><a class="navbar-brand" href>Jonathan Reeve: <span>Computational Literary Analysis</span></a></section><section class="navbar-section"><ul class="nav"><li class="nav-item"><a href="/#posts">posts</a></li><li class="nav-item"><a href="cv">cv</a></li><li class="nav-item"><a href="tags.html">tags</a></li><li class="nav-item"><a href="feed.xml">feed</a></li></ul></section></header></div><div class="container"><h1>Open Bookshelves: Mapping Literary Connections in RDF
+</h1><article><aside class="draft-banner"><span class="chip draft-chip">DRAFT</span> This post is an unpublished draft and has not yet been reviewed or finalized.</aside><p>Posted 2027-01-02</p><p>Since around 2017, I’ve been dreaming of building a linked open data
+graph of books—not just a flat catalog of titles and authors, but a
+graph of how books connect to one another. Literature already has its
+own living recommendation engine. Characters read and argue over books
+inside novels; writers recommend favorite works in letters, interviews,
+and essays; critics trace lineages across centuries; and historical
+library catalogs record what actually sat on an author’s shelves.</p>
+<p>I’ve finally started building it. The project is called <a
+href="https://open-bookshelves.org">Open Bookshelves</a> (source code on
+<a href="https://github.com/JonathanReeve/bookshelves">GitHub</a>), and
+it sits alongside my sibling projects <a
+href="https://corpus-db.org">Corpus-DB</a> and <a
+href="https://open-editions.org">Open Editions</a>. It’s still early
+days—at the moment, the store holds 62 RDF graphs, 10,833 intertextual
+and library relations, and 189,298 triples—and I’m ingesting new
+datasets all the time. Even at this modest scale, though, it’s already
+fun to wander around in, and the really interesting part to me is the
+stack of technologies underneath it and how they fit together.</p>
+<p>Here, for instance, is the interactive Explorer centered on John
+Milton’s <a
+href="https://open-bookshelves.org/explorer?node=Paradise_Lost"><em>Paradise
+Lost</em></a>:</p>
+<figure>
+<img src="../../../images/bookshelves/paradise-lost-explorer.png"
+alt="The Open Bookshelves Explorer centered on Paradise Lost, showing 8 of 33 connections across intertextuality, influence, and literary criticism." />
+<figcaption aria-hidden="true">The Open Bookshelves Explorer centered on
+<em>Paradise Lost</em>, showing 8 of 33 connections across
+intertextuality, influence, and literary criticism.</figcaption>
+</figure>
+<p>In the center sits <em>Paradise Lost</em> (1667), and arrayed around
+it are eight of its 33 current connections: Mary Shelley reworking it in
+<em>Frankenstein</em>, George Eliot citing Milton six times across
+<em>Middlemarch</em>, W. H. Auden comparing Tolkien’s <em>The Lord of
+the Rings</em> to it, and Milton’s own debts to Homer’s <em>Iliad</em>,
+Virgil’s <em>Aeneid</em>, Spenser’s <em>The Faerie Queene</em>,
+Shakespeare, and Marlowe. Clicking any of those edge cards expands the
+verbatim quotation and its source citation; clicking any surrounding
+book recenters the graph on that book so you can keep hopping through
+literary history. Across the top, scope filters let you isolate a single
+slice of the graph—just intertextual references inside novels, just
+historical writers’ libraries, just literary criticism, or all 62
+sources combined.</p>
+<h1 id="why-rdf">Why RDF?</h1>
+<p>Algorithmic “customers also bought” recommendations flatten literary
+history into co-purchase statistics, and even curated reading lists on
+blogs usually strip away context until all you have left is a bare
+title. A few years ago, I experimented with <a
+href="file:///2021/05/notetaking-in-semantic-triples/">writing my own
+Org-roam notes as semantic triples</a> so I could link authors, texts,
+and Wikidata IDs together. Open Bookshelves takes that same Linked Open
+Data idea and builds a proper bibliographic graph around it.</p>
+<p>The main advantage of RDF here is that you don’t have to lump every
+relationship into a vague “related to” edge. Not every link between a
+writer and a book is a recommendation. Owning a volume in a personal
+library—like James Joyce’s Trieste shelves, Virginia Woolf’s books at
+Monks House, Thomas Jefferson’s 1815 Monticello catalog, or the 1818
+Godmersham Park library used by Jane Austen—tells you a great deal about
+a writer’s intellectual milieu, but ownership is not endorsement.
+Similarly, a writer might reread a book obsessively (Samuel Beckett
+crying his way through a fourth reread of <em>Effi Briest</em>), put it
+on an unread to-read list (like Henry Miller’s Appendix II in <em>The
+Books in My Life</em>), critique it harshly (T. S. Eliot calling
+<em>Hamlet</em> “most certainly an artistic failure”), or simply be
+compared to another writer in a reference work.</p>
+<p>To keep those distinctions straight, Open Bookshelves combines
+several established humanities and semantic-web vocabularies:</p>
+<ul>
+<li><strong>INTRO (<code
+class="verbatim">intro:INT31_IntertextualRelation</code>):</strong>
+Reified intertextual nodes linking a referring entity (<code
+class="verbatim">intro:R13_hasReferringEntity</code>) to a referred-to
+entity (<code class="verbatim">intro:R12_hasReferredToEntity</code>),
+which lets every edge carry its own verbatim quote (<code
+class="verbatim">bs:quote</code>), chapter context, and brief
+explanation.</li>
+<li><strong>CiTO (<code
+class="verbatim">cito:citesAsRecommendedReading</code>, <code
+class="verbatim">cito:critiques</code>):</strong> Explicit
+recommendations, endorsements, and critical assessments.</li>
+<li><strong>Schema.org and CIDOC-CRM (<code
+class="verbatim">schema:owns</code>, <code
+class="verbatim">crm:P51_has_former_or_current_owner</code>):</strong>
+Historical library ownership, kept strictly separate from
+recommendations.</li>
+<li><strong>PROV-O (<code class="verbatim">prov:hadPrimarySource</code>,
+<code class="verbatim">prov:wasDerivedFrom</code>):</strong> Provenance
+tracking so every edge points back to a primary book, letter, catalog,
+or TEI edition rather than just a secondary web list.</li>
+</ul>
+<p>In Turtle syntax, a single intertextual link—say, Mr. Collins
+declining to read novels in <em>Pride and Prejudice</em> and picking up
+James Fordyce’s <em>Sermons to Young Women</em> instead—looks like
+this:</p>
+<pre class="turtle"><code>bs:corpus_db_tei_007 a intro:INT31_IntertextualRelation ;
+    bs:chapter &quot;TEI XML (pride-and-prejudice-1817.xml)&quot;@en ;
+    bs:provenanceCitation &quot;Jane Austen, Pride and Prejudice (1813) — Corpus-DB Annotated TEI P5 Edition&quot;@en ;
+    bs:quote &quot;…read novels. Kitty stared at him, and Lydia exclaimed.—Other books were produced, and after some deliberation he chose Fordyce&#39;s Sermons. Lydia gaped as he opened the volume…&quot;@en ;
+    bs:relationType &quot;reads&quot; ;
+    prov:wasDerivedFrom dbr:Pride_and_Prejudice ;
+    intro:R12_hasReferredToEntity dbr:Sermons_to_Young_Women ;
+    intro:R13_hasReferringEntity dbr:Pride_and_Prejudice .
+</code></pre>
+<p>Because the relation itself is a first-class RDF node rather than a
+bare triple, it can hold the exact passage, the chapter, the kind of
+reading act, and the source edition—all queryable via SPARQL.</p>
+<h1 id="from-tei-texts-to-the-graph">From TEI Texts to the Graph</h1>
+<p>One of the pieces I’m most excited about is feeding TEI P5 XML
+editions directly into the graph. In a well-encoded TEI novel,
+book-to-book relationships can be marked up right inside the text
+itself, whether they are explicit or implicit.</p>
+<p>An explicit mention—a character naming or reading a book aloud—is
+tagged with a <code class="verbatim">&lt;title&gt;</code> element
+anchored to a Wikidata URI, as when Captain Benwick and Anne Elliot
+debate Walter Scott and Lord Byron in <em>Persuasion</em>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">title</span><span class="ot"> type=</span><span class="st">&quot;poem&quot;</span><span class="ot"> ref=</span><span class="st">&quot;https://www.wikidata.org/wiki/Q3849689&quot;</span>&gt;Marmion&lt;/<span class="kw">title</span>&gt;</span></code></pre></div>
+<p>Implicit connections work just as cleanly. In Oscar Wilde’s <em>The
+Picture of Dorian Gray</em>, the decadent “yellow book” that Lord Henry
+sends Dorian is never named outright in the novel, though literary
+historians have long tied it to Joris-Karl Huysmans’s <em>À
+rebours</em>. In TEI, we can link that exact phrase to its Wikidata
+entity without altering a letter of Wilde’s text:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">title</span><span class="ot"> type=</span><span class="st">&quot;book&quot;</span><span class="ot"> ref=</span><span class="st">&quot;https://www.wikidata.org/wiki/Q249218&quot;</span>&gt;yellow book&lt;/<span class="kw">title</span>&gt;</span></code></pre></div>
+<p>And when Clarissa Dalloway silently recalls an unattributed line from
+Shakespeare’s <em>Cymbeline</em> in Virginia Woolf’s <em>Mrs.
+Dalloway</em>, a <code class="verbatim">&lt;quote&gt;</code> tag
+captures the allusion directly:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">quote</span><span class="ot"> source=</span><span class="st">&quot;https://www.wikidata.org/wiki/Q637959&quot;</span>&gt;Fear no more the heat o&#39; the sun&lt;/<span class="kw">quote</span>&gt;</span></code></pre></div>
+<p>Once those annotations are in the XML—drawing from my <a
+href="https://open-editions.org">Open Editions</a> TEI corpora (such as
+Joyce’s <em>Ulysses</em>, including Leopold Bloom’s bookshelf in
+“Ithaca” and the Shakespeare debates in “Scylla and Charybdis”) as well
+as annotated editions from <a
+href="https://corpus-db.org">Corpus-DB</a>—a parser walks each TEI
+document, extracts the surrounding <code
+class="verbatim">&lt;p&gt;</code> element verbatim, resolves the
+Wikidata QIDs to canonical URIs, and emits a Turtle graph. That graph
+then merges seamlessly into the same triplestore as Henry Miller’s
+<em>The Books in My Life</em>, Erich Auerbach’s <em>Mimesis</em>,
+<em>The Norton Anthology of English Literature</em>, and Thomas
+Jefferson’s library catalog.</p>
+<h1 id="entity-resolution-libroj-and-oxigraph">Entity Resolution,
+Libroj, and Oxigraph</h1>
+<p>The hard, unglamorous work behind any literary knowledge graph is
+entity reconciliation. A 19th-century novel might refer to “Fordyce’s
+Sermons,” a French critic might cite <em>L’Éducation sentimentale</em>,
+and a 1950s book list might name “Flaubert’s Sentimental Education.” If
+those strings don’t land on the same URI, the graph falls apart into
+disconnected islands.</p>
+<p>To keep entities converging cleanly, the ingestion parsers run
+through a cache-backed batched entity resolver that queries Wikipedia,
+Wikidata, and Open Library (batching up to 40 titles per request and
+filtering out films, TV series, albums, and disambiguation pages so a
+book mention doesn’t accidentally link to a movie adaptation). Canonical
+works resolve to DBpedia and Wikidata URIs so mentions across languages
+and centuries meet at the same node.</p>
+<p>Under the hood, the whole graph runs on <a
+href="https://github.com/JonathanReeve/libroj">Libroj</a> (Esperanto for
+“books”), a companion Python metadata engine I built around Oxigraph, an
+embedded RDF triplestore written in Rust with full SPARQL 1.1 support.
+Every ingested dataset—all 62 <code class="verbatim">.ttl</code>
+files—lives in Git as plain text and loads into its own named graph
+inside Oxigraph. When I add a new source or fix a parser, a single
+command (<code class="verbatim">open-bookshelves build-store</code>)
+deterministically rebuilds and compacts the Oxigraph store from
+scratch.</p>
+<p>In production at <a
+href="https://open-bookshelves.org">open-bookshelves.org</a>, the server
+runs in strict read-only mode (<code
+class="verbatim">Store.read_only()</code>), packaged with Nix Flakes and
+<code class="verbatim">uv2nix</code>, and co-hosted on the same NixOS
+VPS as <a href="https://corpus-db.org">corpus-db.org</a> and <a
+href="https://macro-etym.org">macro-etym.org</a> behind Caddy and
+CrowdSec via <code class="verbatim">deploy-rs</code>. Because the
+compacted store is read-only and small (~450 MB on disk, including
+cached book covers), startup takes less than a second and the systemd
+service runs with no disk writes at all.</p>
+<h1 id="designing-the-radial-explorer">Designing the Radial
+Explorer</h1>
+<p>Anyone who has tried to visualize a large RDF graph with a standard
+force-directed hairball knows how quickly it becomes unreadable. For
+Open Bookshelves, I went the opposite direction: a fixed 9-node compass
+layout showing one focal book in the center and eight neighbors around
+it, with a “Browse all” drawer when a node has more connections (like
+<em>Paradise Lost</em>’s 33).</p>
+<p>To keep the eight visible slots interesting, the backend ranks
+neighboring connections by predicate rarity and scholarly richness
+rather than raw link count. A verbatim intertextual quotation from a
+novel or a critic’s specific comparison floats to the top ahead of
+generic anthology inclusions or bare bibliographic metadata. Alongside
+the Explorer, there’s also a <a
+href="https://open-bookshelves.org/works">Works</a> section with longer
+intertextual dossiers for landmark books (<em>Ulysses</em>,
+<em>Middlemarch</em>, <em>Moby-Dick</em>, <em>Frankenstein</em>,
+<em>Northanger Abbey</em>, and others), and a live <a
+href="https://open-bookshelves.org/sources">Sources</a> page tracking
+every ingested graph and the roadmap of datasets I plan to add next.</p>
+<h1 id="whats-next">What’s Next</h1>
+<p>Right now Open Bookshelves is still small—62 graphs is a drop in the
+bucket compared to literary history—but the plumbing is finally in
+place, which means adding a new TEI edition, a writer’s personal library
+catalog, or a book of criticism is mostly a matter of writing a clean
+parser and rebuilding the store. I’m especially interested in scaling up
+semi-automated TEI book-mention tagging across more of the Corpus-DB
+catalog so that scenes of reading across hundreds of novels can join the
+graph.</p>
+<p>Go poke around at <a
+href="https://open-bookshelves.org">open-bookshelves.org</a>, try
+jumping from <a
+href="https://open-bookshelves.org/explorer?node=Paradise_Lost"><em>Paradise
+Lost</em></a> to <em>Frankenstein</em> or <em>Middlemarch</em>, and
+check out the <a href="https://open-bookshelves.org/sources">Sources
+page</a> to see what’s in the store so far. If you spot a bad entity
+match, have a favorite dataset or personal library catalog I should
+ingest, or have thoughts on the ontology design, I’d love to hear from
+you—feel free to leave comments and annotations using the Hypothes.is
+sidebar to the right.</p></article></div><footer><div class="container"><div class="columns"><div class="column col-8"><p>I believe in openness. This work is licensed under a <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License</a>, unless otherwise stated. All content ©Jonathan Reeve 2025.
+Hand-coded with love, using exclusively free and open-source software,
+including <a href="https://github.com/srid/ema">Ema</a> and <a
+href="https://haskell.org/">Haskell</a>. Hosted on <a
+href="https://github.com">GitHub</a> and served with <a
+href="https://netlify.com">Netlify</a>. Icons by Nhor, via <a
+href="https://thenounproject.com">The Noun Project</a>. <a
+href="https://www.buymeacoffee.com/vaIVQZH">Buy me a coffee</a> or
+support me <a href="https://liberapay.com/JonathanReeve/donate">via
+Libera Pay</a>.</p></div><div class="column col-4"><div class="icons"><a href="http://github.com/JonathanReeve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48
+48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM277.3 415.7c-8.4
+1.5-11.5-3.7-11.5-8 0-5.4.2-33 .2-55.3 0-15.6-5.2-25.5-11.3-30.7 37-4.1 76-9.2
+76-73.1 0-18.2-6.5-27.3-17.1-39 1.7-4.3 7.4-22-1.7-45-13.9-4.3-45.7 17.9-45.7
+17.9-13.2-3.7-27.5-5.6-41.6-5.6-14.1 0-28.4 1.9-41.6 5.6 0
+0-31.8-22.2-45.7-17.9-9.1 22.9-3.5 40.6-1.7 45-10.6 11.7-15.6 20.8-15.6 39 0
+63.6 37.3 69 74.3 73.1-4.8 4.3-9.1 11.7-10.6 22.3-9.5 4.3-33.8
+11.7-48.3-13.9-9.1-15.8-25.5-17.1-25.5-17.1-16.2-.2-1.1 10.2-1.1 10.2 10.8 5
+18.4 24.2 18.4 24.2 9.7 29.7 56.1 19.7 56.1 19.7 0 13.9.2 36.5.2 40.6 0 4.3-3
+9.5-11.5 8-66-22.1-112.2-84.9-112.2-158.3 0-91.8 70.2-161.5 162-161.5S388 165.6
+388 257.4c.1 73.4-44.7 136.3-110.7
+158.3zm-98.1-61.1c-1.9.4-3.7-.4-3.9-1.7-.2-1.5 1.1-2.8 3-3.2 1.9-.2 3.7.6 3.9
+1.9.3 1.3-1 2.6-3 3zm-9.5-.9c0 1.3-1.5 2.4-3.5 2.4-2.2.2-3.7-.9-3.7-2.4 0-1.3
+1.5-2.4 3.5-2.4 1.9-.2 3.7.9 3.7 2.4zm-13.7-1.1c-.4 1.3-2.4 1.9-4.1
+1.3-1.9-.4-3.2-1.9-2.8-3.2.4-1.3 2.4-1.9 4.1-1.5 2 .6 3.3 2.1 2.8
+3.4zm-12.3-5.4c-.9 1.1-2.8.9-4.3-.6-1.5-1.3-1.9-3.2-.9-4.1.9-1.1 2.8-.9 4.3.6
+1.3 1.3 1.8 3.3.9 4.1zm-9.1-9.1c-.9.6-2.6 0-3.7-1.5s-1.1-3.2 0-3.9c1.1-.9 2.8-.2
+3.7 1.3 1.1 1.5 1.1 3.3 0
+4.1zm-6.5-9.7c-.9.9-2.4.4-3.5-.6-1.1-1.3-1.3-2.8-.4-3.5.9-.9 2.4-.4 3.5.6 1.1
+1.3 1.3 2.8.4 3.5zm-6.7-7.4c-.4.9-1.7 1.1-2.8.4-1.3-.6-1.9-1.7-1.5-2.6.4-.6
+1.5-.9 2.8-.4 1.3.7 1.9 1.8 1.5 2.6z"></svg></a><a href="https://hcommons.social/@JonathanReeve" rel="me" aria-label="Mastodon (@JonathanReeve@hcommons.social)" title="@JonathanReeve@hcommons.social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M433 179.11c0-97.2-63.71-125.7-63.71-125.7-62.52-28.7-228.56-28.4-290.48 0
+0 0-63.72 28.5-63.72 125.7 0 115.7-6.6 259.4 105.63 289.1 40.51 10.7 75.32 13
+103.33 11.4 50.81-2.8 79.32-18.1 79.32-18.1l-1.7-36.9s-36.31 11.4-77.12
+10.1c-40.41-1.4-83-4.4-89.63-54a102.54 102.54 0 0 1-.9-13.9c85.63 20.9 158.65
+9.1 178.75 6.7 56.12-6.7 105-41.3 111.23-72.9 9.8-49.8 9-121.5 9-121.5zm-75.12
+125.2h-46.63v-114.2c0-49.7-64-51.6-64 6.9v62.5h-46.33V197c0-58.5-64-56.6-64-6.9v114.2H90.19c0-122.1-5.2-147.9
+18.41-175 25.9-28.9 79.82-30.8 103.83 6.1l11.6 19.5 11.6-19.5c24.11-37.1
+78.12-34.8 103.83-6.1 23.71 27.3 18.4 53 18.4 175z"></svg></a><a href="mailto:jonathan@jonreeve.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fafafa" width="3em" height="3em"><path d="M400 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48
+48 48h352c26.51 0 48-21.49 48-48V80c0-26.51-21.49-48-48-48zM178.117
+262.104C87.429 196.287 88.353 196.121 64 177.167V152c0-13.255 10.745-24
+24-24h272c13.255 0 24 10.745 24 24v25.167c-24.371 18.969-23.434 19.124-114.117
+84.938-10.5 7.655-31.392 26.12-45.883
+25.894-14.503.218-35.367-18.227-45.883-25.895zM384 217.775V360c0 13.255-10.745
+24-24 24H88c-13.255 0-24-10.745-24-24V217.775c13.958 10.794 33.329 25.236 95.303
+70.214 14.162 10.341 37.975 32.145 64.694 32.01 26.887.134 51.037-22.041
+64.72-32.025 61.958-44.965 81.325-59.406 95.283-70.199z"></svg></a></div></div></div><script data-goatcounter="https://jonreeve.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script src="/assets/js/jquery-3.5.1.min.js"></script><script src="/assets/js/main.js"></script><script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/highlight.min.js"></script><script>if(!window.__mathjaxLoaded){window.__mathjaxLoaded=true;var s=document.createElement('script');s.id='MathJax-script';s.async=true;s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';s.onload=function(){s.remove();};document.head.appendChild(s);}else if(window.MathJax&&window.MathJax.typesetPromise){window.MathJax.typesetPromise();}</script><script>if(window.hljs){hljs.initHighlightingOnLoad();}</script></div></footer></body></html>
