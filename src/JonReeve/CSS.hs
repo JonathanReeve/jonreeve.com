@@ -220,6 +220,7 @@ pageStyle = do
     "li.post" ? do
       marginTop (em 5)
       listStyleType none
+      key "scroll-margin-top" ("1.5rem" :: Text)
     ".postTitle" ? fontSize (em 2)
   printCss
 

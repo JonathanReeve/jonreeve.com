@@ -22,13 +22,18 @@ data Post = Post
 toEntry :: Post -> Atom.Entry
 toEntry (Post date url content title) =
   ( Atom.nullEntry
-      url -- The ID field. Must be a link to validate.
-      -- (Atom.TextString (take 20 content)) -- Title
+      url -- The ID field. Must be a valid absolute URI.
       (Atom.TextString title)
       date
   )
     { Atom.entryAuthors = [Atom.nullPerson {Atom.personName = SiteData.name}],
-      Atom.entryLinks = [Atom.nullLink url],
+      Atom.entryPublished = Just date,
+      Atom.entryLinks =
+        [ (Atom.nullLink url)
+            { Atom.linkRel = Just (Left "alternate"),
+              Atom.linkType = Just "text/html"
+            }
+        ],
       Atom.entryContent = Just (Atom.HTMLContent content)
     }
 
@@ -37,7 +42,7 @@ feed posts =
   Atom.nullFeed
     (SiteData.domain <> "/feed.xml") -- ID
     (Atom.TextString SiteData.siteName) -- Title
-    ( case posts of -- Updated
+    ( case posts of -- Updated (posts are sorted newest-first)
         Post latestPostDate _ _ _ : _ -> latestPostDate
         _ -> ""
     )
@@ -49,8 +54,18 @@ renderFeed posts =
       elementToDoc $
         Export.xmlFeed $
           (feed posts)
-            { Atom.feedEntries = fmap toEntry posts,
-              Atom.feedLinks = [Atom.nullLink SiteData.domain]
+            { Atom.feedAuthors = [Atom.nullPerson {Atom.personName = SiteData.name}],
+              Atom.feedEntries = fmap toEntry posts,
+              Atom.feedLinks =
+                [ (Atom.nullLink (SiteData.domain <> "/feed.xml"))
+                    { Atom.linkRel = Just (Left "self"),
+                      Atom.linkType = Just "application/atom+xml"
+                    },
+                  (Atom.nullLink (SiteData.domain <> "/"))
+                    { Atom.linkRel = Just (Left "alternate"),
+                      Atom.linkType = Just "text/html"
+                    }
+                ]
             }
 
 elementToDoc :: XML.Element -> Maybe C.Document

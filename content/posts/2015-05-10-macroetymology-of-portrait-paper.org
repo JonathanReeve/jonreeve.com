@@ -3,7 +3,7 @@
 #+keywords: etymology; Joyce; paper; modernism
 
 #+begin_infobox
-*Update:* This paper uses an earlier version of the Macro-Etymological Analyzer. The tool has since been rebuilt from the ground up with Wiktionary/Kaikki and Glottolog data at [[https://macro-etym.org][macro-etym.org]]—see my latest post, [[/2026/12/macroetymology-of-24021-novels/][Macroetymology of 108,864 Novels in the HathiTrust Dataset]], for the new architecture and three centuries of results.
+*Update:* This paper uses an earlier version of the Macro-Etymological Analyzer. The tool has since been rebuilt from the ground up with Wiktionary/Kaikki and Glottolog data at [[https://macro-etym.org][macro-etym.org]]—see my latest post, [[/2026/12/macroetymology-hathitrust/][More Viking than Jane Austen: A Macro-Etymology of 108,864 Novels]], for the new architecture and three centuries of results.
 #+end_infobox
 
 [This is a preprint of my paper, published in [[http://www.palgrave.com/us/book/9781137595683#otherversion=9781137595690][/Reading Modernism with Machines/]], by Palgrave Macmillan in December 2016, reposted from the original draft.]

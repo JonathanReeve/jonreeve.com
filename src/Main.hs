@@ -67,7 +67,8 @@ instance EmaSite SR where
           doc <- liftIO $ Pandoc.parse Pandoc.readOrg fp
           let docWithMeta = setMeta (T.pack "bibliography") (T.pack "content/bibliography.bib") doc :: Pandoc
           let docWithMeta' = setMeta (T.pack "csl") (T.pack "content/modern-language-association.csl") docWithMeta :: Pandoc
-          docProcessed <- liftIO $ runIO $ processCitations docWithMeta'
+          let docWithMeta'' = setMeta (T.pack "link-citations") True docWithMeta' :: Pandoc
+          docProcessed <- liftIO $ runIO $ processCitations docWithMeta''
           -- liftIO $ print docProcessed
           liftIO $ handleError docProcessed
   siteOutput rp m r = pure $ render rp m r

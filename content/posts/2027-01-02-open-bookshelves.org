@@ -1,5 +1,5 @@
 #+TITLE: Open Bookshelves: Mapping Literary Connections in RDF
-#+DATE: 2026-12-24
+#+DATE: 2027-01-02
 #+KEYWORDS: rdf; linked data; tei; intertextuality; books; python; rust
 #+DRAFT: true
 

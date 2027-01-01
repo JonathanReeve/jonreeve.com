@@ -3,7 +3,7 @@
 #+keywords: text analysis; corpus linguistics; corpora; open source
 
 #+begin_infobox
-*Update:* Many of the ideas in this 2015 proposal eventually grew into [[https://corpus-db.org][Corpus-DB]], now rebuilt as a Rust + Oxigraph RDF literary archive spanning 107k+ canonical works across 65 sources with REST, SPARQL, and Apache Parquet exports. See my latest post, [[/2026/12/revisiting-corpus-db/][Revisiting Corpus-DB]], for the full update.
+*Update:* Many of the ideas in this 2015 proposal eventually grew into [[https://corpus-db.org][Corpus-DB]], now rebuilt as a Rust + Oxigraph RDF literary archive spanning 107k+ canonical works across 65 sources with REST, SPARQL, and Apache Parquet exports. See my latest post, [[/2027/01/revisiting-corpus-db/][Revisiting Corpus-DB]], for the full update.
 #+end_infobox
 
 Digital humanists working in computational text analysis need a better way to share corpora. Following is a rough sketch of a way to share texts in way that facilitates collaboration, provides for easy error correction, and adheres as much as possible to decentralized, open-source, and open-access models.

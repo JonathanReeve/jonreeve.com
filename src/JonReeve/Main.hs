@@ -55,20 +55,28 @@ draftPosts :: Model -> Map BlogPostR (FilePath, Pandoc)
 draftPosts = Map.filter (isDraftPost . snd) . modelPosts
 
 -- | Convert the published posts we've read into Post types that can be read
--- by the RSS/Atom module.
+-- by the RSS/Atom module, sorted newest-first with canonical URLs and RFC 3339 timestamps.
 toPosts :: Prism' FilePath SR -> Model -> [RSS.Post]
 toPosts rp model =
-  flip fmap (Map.toList $ publishedPosts model) $ \(br, (_, doc)) ->
-    let r = R_BlogPost br
-     in toPost r doc
+  List.reverse $
+    sortOn RSS._postedOn $
+      flip fmap (Map.toList $ publishedPosts model) $ \(br, (_, doc)) ->
+        let r = R_BlogPost br
+         in toPost r doc
   where
     toPost :: R -> Pandoc -> RSS.Post
     toPost r doc = RSS.Post postDate postUrl postContent postTitle
       where
-        postDate = date (getMeta doc)
-        postUrl = SiteData.domain <> Ema.routeUrl rp (SR_Html r)
+        postDate = formatRfc3339 $ T.strip $ date (getMeta doc)
+        relUrl = Ema.routeUrl rp (SR_Html r)
+        normRel = if "/" `T.isPrefixOf` relUrl then relUrl else "/" <> relUrl
+        postUrl = SiteData.domain <> normRel <> (if "/" `T.isSuffixOf` normRel then "" else "/")
         postContent = pandocToText doc
-        postTitle = title (getMeta doc)
+        postTitle = T.unwords $ T.words $ title (getMeta doc)
+    formatRfc3339 :: Text -> Text
+    formatRfc3339 d
+      | T.length d == 10 && not ("T" `T.isInfixOf` d) = d <> "T00:00:00Z"
+      | otherwise = d
     pandocToText :: Pandoc -> T.Text
     pandocToText doc = LT.toStrict $ Lucid.renderText $ Pandoc.render doc
 
@@ -94,6 +102,12 @@ renderPage rp route val = html_ [lang_ "en"] $ do
         "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.2.0/build/styles/default.min.css"
       ]
     link_ [rel_ "icon", href_ "/images/favicon.svg", sizes_ "any", type_ "image/svg+xml"]
+    link_
+      [ rel_ "alternate",
+        type_ "application/atom+xml",
+        makeAttribute "title" SiteData.siteName,
+        href_ "/feed.xml"
+      ]
     -- <link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
     style_ [type_ "text/css"] $ C.render CSS.pageStyle
     style_ [type_ "text/css"] ("@page{margin: 3cm;}" :: Html ())
@@ -106,7 +120,7 @@ renderPage rp route val = html_ [lang_ "en"] $ do
             span_ [] "Computational Literary Analysis"
         section_ [class_ "navbar-section"] $ do
           ul_ [class_ "nav"] $ do
-            navItem (SR_Html R_Index) "posts"
+            li_ [class_ "nav-item"] $ a_ [href_ "/#posts"] "posts"
             navItem (SR_Html R_CV) "cv"
             navItem (SR_Html R_Tags) "tags"
             navItem SR_Feed "feed"
@@ -119,7 +133,13 @@ renderPage rp route val = html_ [lang_ "en"] $ do
           div_ [class_ "column col-4"] $ do
             div_ [class_ "icons"] $ do
               a_ [href_ "http://github.com/JonathanReeve"] gitHubIcon
-              a_ [href_ "http://twitter.com/j0_0n"] twitterIcon
+              a_
+                [ href_ "https://hcommons.social/@JonathanReeve",
+                  rel_ "me",
+                  makeAttribute "aria-label" "Mastodon (@JonathanReeve@hcommons.social)",
+                  makeAttribute "title" "@JonathanReeve@hcommons.social"
+                ]
+                mastodonIcon
               a_ [href_ "mailto:jonathan@jonreeve.com"] emailIcon
         -- a_ [href_ "https://matrix.to/#/@jon.reeve:matrix.org"] chatIcon
         script_
@@ -176,9 +196,9 @@ renderPage rp route val = html_ [lang_ "en"] $ do
             img_ [src_ "assets/images/equal.svg"]
             img_ [src_ "assets/images/noun_education_1909997.svg"]
         main_ [class_ "container"] $
-          forM_ (List.reverse $ Map.toList $ publishedPosts val) $ \(r, (_, src)) -> do
+          forM_ (zip [0 :: Int ..] $ List.reverse $ Map.toList $ publishedPosts val) $ \(idx, (r, (_, src))) -> do
             section_ [id_ "postList"] $ do
-              li_ [class_ "post"] $ do
+              li_ ([class_ "post"] <> [id_ "posts" | idx == 0]) $ do
                 let meta = getMeta src
                 div_ [vocab_ "https://schema.org", typeof_ "blogPosting"] $ do
                   h2_ [class_ "postTitle", property_ "headline"] $ a_ [href_ (Ema.routeUrl rp $ SR_Html $ R_BlogPost r)] $ toHtml $ title meta
@@ -313,17 +333,17 @@ svgIcon_ svgPath =
     ]
     $ path_ [d_ svgPath]
 
-twitterIcon :: Html ()
-twitterIcon =
+mastodonIcon :: Html ()
+mastodonIcon =
   svgIcon_
-    [fmt|M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48
-48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-48.9 158.8c.2 2.8.2
-5.7.2 8.5 0 86.7-66 186.6-186.6 186.6-37.2 0-71.7-10.8-100.7-29.4 5.3.6 10.4.8
-15.8.8 30.7 0 58.9-10.4 81.4-28-28.8-.6-53-19.5-61.3-45.5 10.1 1.5 19.2 1.5
-29.6-1.2-30-6.1-52.5-32.5-52.5-64.4v-.8c8.7 4.9 18.9 7.9 29.6 8.3a65.447 65.447
-0 0 1-29.2-54.6c0-12.2 3.2-23.4 8.9-33.1 32.3 39.8 80.8 65.8 135.2 68.6-9.3-44.5
-24-80.6 64-80.6 18.9 0 35.9 7.9 47.9 20.7 14.8-2.8 29-8.3 41.6-15.8-4.9
-15.2-15.2 28-28.8 36.1 13.2-1.4 26-5.1 37.8-10.2-8.9 13.1-20.1 24.7-32.9 34z|]
+    [fmt|M433 179.11c0-97.2-63.71-125.7-63.71-125.7-62.52-28.7-228.56-28.4-290.48 0
+0 0-63.72 28.5-63.72 125.7 0 115.7-6.6 259.4 105.63 289.1 40.51 10.7 75.32 13
+103.33 11.4 50.81-2.8 79.32-18.1 79.32-18.1l-1.7-36.9s-36.31 11.4-77.12
+10.1c-40.41-1.4-83-4.4-89.63-54a102.54 102.54 0 0 1-.9-13.9c85.63 20.9 158.65
+9.1 178.75 6.7 56.12-6.7 105-41.3 111.23-72.9 9.8-49.8 9-121.5 9-121.5zm-75.12
+125.2h-46.63v-114.2c0-49.7-64-51.6-64 6.9v62.5h-46.33V197c0-58.5-64-56.6-64-6.9v114.2H90.19c0-122.1-5.2-147.9
+18.41-175 25.9-28.9 79.82-30.8 103.83 6.1l11.6 19.5 11.6-19.5c24.11-37.1
+78.12-34.8 103.83-6.1 23.71 27.3 18.4 53 18.4 175z|]
 
 gitHubIcon :: Html ()
 gitHubIcon =
